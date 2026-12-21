@@ -274,7 +274,7 @@ function simulate (qc, get, shots)
 end
 --------- 3qv survival ---------
 num_qubits=3
-circuit_depth=5
+circuit_depth=3
 shots=16
 states={"000","001","010","011","100","101","110","111"}
 
@@ -284,89 +284,35 @@ states={"000","001","010","011","100","101","110","111"}
 -- top-level block.x/y + local element offset
 layout={
   controller={
-    anchor="bottom_right",
-    x=86,
-    y=78,
-    w=42,
-    h=50,
-
-    grid={
-      x=13,
-      y=1,
-      cell_w=6,
-      cell_h=6,
-      col_pitch=8,
-      row_pitch=8
-    },
-
-    depth_index={
-      x=37,
-      y=2,
-      text_dy=0
-    },
-
-    qubit_index={
-      x=13,
-      y=41
-    },
-
-    qubit_selector={
-      x=15,
-      y=47,
-      w=3,
-      h=2,
-      style="pixel_caret"
-    }
+    anchor="bottom_right",x=91,y=88,w=37,h=40,
+    grid={x=1,y=1,cell_w=6,cell_h=6,col_pitch=8,row_pitch=8},
+    depth_index={x=25,y=2,text_dy=0},
+    qubit_index={x=1,y=25},
+    qubit_selector={x=0,y=31,w=8,h=8,style="sprite",sprite_id=6}
   },
-
   key_map={
-    x=0,
-    y=110,
-    w=86,
-    h=18,
-    color=6,
-
+    x=84,y=41,w=44,h=29,color=15,
     items={
-      {text="❎",x=2,y=2},
-      {text="🅾️",x=30,y=2},
-      {text="⬆️",x=59,y=2},
-      {text="❎⬅️/❎➡️",x=2,y=10},
-      {text="⬇️",x=59,y=10}
+      {text="❎",x=0,y=2},
+      {text="🅾️",x=23,y=2},
+      {text="❎⬅️/➡️",x=0,y=12},
+      {text="⬆️",x=0,y=22},
+      {text="⬇️",x=23,y=22}
     },
-
     control_examples={
-      color=13,
-      x={x=10,y=1},
-      h={x=39,y=1},
-      cx={control_x=39,target_x=47,y=9},
-      run={text="run",x=69,y=2},
-      clear={text="clr",x=69,y=10}
+      color=4,
+      x={x=9,y=1},h={x=32,y=1},
+      cx={control_x=29,target_x=37,y=11},
+      run={text="run",x=9,y=22},
+      clear={text="clr",x=32,y=22}
     }
   },
-
-  operation_feedback={
-    x=0,
-    y=104,
-    w=86,
-    h=6
-  },
-
-  mission={
-    x=0,
-    y=78,
-    w=86,
-    h=26
-  },
-
-  -- full response canvas: x=0..127, y=0..77.
-  response={
-    x=0,
-    y=0,
-    w=128,
-    h=78,
-
-  }
+  operation_feedback={x=84,y=75,w=44,h=6},
+  mission={x=84,y=0,w=44,h=40},
+  response={x=0,y=0,w=80,h=128}
 }
+
+
 function blank_grid()
   local grid={}
   for q=0,num_qubits-1 do
@@ -517,9 +463,6 @@ function append_gate(grid,q,gate)
   if d>0 then grid[q+1][d]=gate end
   return d
 end
-function visual_q(q)
-  return num_qubits-q
-end
 
 function gate_label(gate)
   if gate=="x" then
@@ -572,6 +515,7 @@ function mark_fresh_gate(q,d,gate)
   fresh_q=q
   fresh_d=d
   fresh_gate=gate
+  message_timer=0
   fresh_timer=42
   blocked_timer=0
 end
@@ -579,16 +523,11 @@ end
 function mark_blocked(q,target)
   blocked_q=q
   blocked_target=target
+  message_timer=0
   blocked_timer=36
   fresh_timer=0
 
-  if target>=0 then
-    blocked_text=
-      "no free d q"..visual_q(q)..
-      ">q"..visual_q(target)
-  else
-    blocked_text="no free d q"..visual_q(q)
-  end
+  blocked_text="q"..q.." full"
 end
 
 function try_add_gate(q,gate)
@@ -687,6 +626,7 @@ function resolve_attack(mask,enemies)
    local e=enemies[i]
    if not e.dead and e.mask==mask then
     e.dead=true
+    e.age=0
     kills=kills+1
    end
   end
@@ -733,12 +673,12 @@ function start_survival()
  enemies={}
  stars={}
  for i=1,16 do
-  add(stars,{x=rnd(128),y=rnd(68),d=1+rnd(2),c=5+flr(rnd(2))})
+  add(stars,{x=2+rnd(76),y=2+rnd(124),d=1+rnd(2),c=5+flr(rnd(2))})
  end
  killed,missed,phase,elapsed=0,0,0,0
  laser_mask,beam=0,0
  speed=0.2
- message="up to fire"
+ message,message_timer="",0
  restart=false
  spawn()
 end
@@ -747,7 +687,7 @@ function measure_circuit()
  local hits=fire_grid(enemies)
  fresh_timer,blocked_timer,h_q=0,0,-1
  beam=0
- message="unstable: no beam"
+ message,message_timer="no beam",30
  if laser_mask==0 then return end
  beam=7
  sfx(2,2)
@@ -755,7 +695,7 @@ function measure_circuit()
  if hits>0 then
   sfx(3,3)
   killed=killed+min(32767-killed,hits)
-  message="destroyed +"..hits
+  message="hit +"..hits
   if killed>best then
    best=killed
    dset(0,best)
@@ -766,9 +706,13 @@ end
 function tick_world()
  phase=(phase+1)%60
  beam=max(0,beam-1)
+ if message_timer>0 then
+  message_timer=message_timer-1
+  if message_timer==0 then message="" end
+ end
  for st in all(stars) do
   st.y=st.y+st.d
-  if st.y>=68 then st.y=0 st.x=rnd(128) end
+  if st.y>=126 then st.y=2 st.x=2+rnd(76) end
  end
  speed=0.2
  for i=1,6 do
@@ -780,11 +724,12 @@ function tick_world()
   elapsed=0
   spawn()
  end
- -- keep the original 107-unit clock, scale only at draw time
+ -- Keep the original 107px travel. Dead formations only animate.
  for i=#enemies,1,-1 do
   local e=enemies[i]
   if e.dead then
-   del(enemies,e)
+   e.age=e.age+1
+   if e.age>=12 then del(enemies,e) end
   else
    e.y=e.y+e.dy
    if e.y>=107 then
@@ -816,48 +761,69 @@ function cycle_family()
  begin_input_handoff()
 end
 
+-- Eight original 8px lanes, from 111 on the left to 000 on the right.
+function lane(n)
+ return 8+8*n
+end
+
 function draw_survival()
- clip(0,0,128,78)
+ rectfill(0,0,79,127,6)
+ rectfill(2,2,77,125,0)
+ clip(2,2,76,124)
  for st in all(stars) do pset(st.x,st.y,st.c) end
+ pal(14,4)
+ pal(7,15)
+ for i=0,7 do
+  for y=8,104,16 do spr(80+i,lane(i),y) end
+  spr(96+i,lane(i),120)
+ end
+ pal()
+ clip(2,2,76,118)
  for e in all(enemies) do
-  local x,y=4+16*e.a,flr(e.y*60/107)
   if not e.dead then
+   local x,y=lane(e.a),2+flr(e.y)
    if e.b then
-    local r=4+16*e.b
+    local r=lane(e.b)
     spr(1,x,y)
     spr(1,r,y,1,1,true)
-    sspr(32,0,8,8,x+8,y,r-x-8,8,phase%4>=2)
+    if r>x+8 then
+     sspr(32,0,8,8,x+8,y,r-x-8,8,phase%4>=2)
+    end
    else
     spr(2,x,y)
    end
   end
  end
- line(0,68,127,68,1)
- for i=0,7 do
-  local x=4+16*i
-  local lit=beam>0 and band(laser_mask,2^(7-i))>0
-  if lit then
-   local y=68-(8-beam)*23
-   clip(0,0,128,68)
-   sspr(64,8,8,8,x,y,8,96)
-   clip(0,0,128,78)
+ -- Combat resolves once on Up. The beam and bursts are visual only.
+ if beam>0 then
+  for i=0,7 do
+   if band(laser_mask,2^(7-i))>0 then
+    sspr(64,8,8,8,lane(i),120-(8-beam)*36,8,127)
+   end
   end
-  print(states[8-i],x-2,71,lit and 10 or 6)
+ end
+ for e in all(enemies) do
+  if e.dead then
+   local sp=8+flr(e.age/2)
+   local y=2+flr(e.y)
+   spr(sp,lane(e.a),y)
+   if e.b then spr(sp,lane(e.b),y) end
+  end
  end
  clip()
- print("killed "..killed,2,79,11)
- print("missed "..missed,2,87,8)
- print("best "..best,2,95,10)
- print("qilin",60,79,7)
- print(families[family],60,87,6)
- print("16shot",60,95,13)
- if restart then
-  rectfill(17,25,110,48,1)
-  print("restart survival?",30,29,7)
-  print("o yes    x cancel",30,39,6)
- end
 end
 
+function draw_mission()
+ local x=layout.mission.x
+ pal(8,2)
+ spr(112,x+2,1,5,1)
+ pal()
+ for i=0,2 do
+  local t=tostr(({killed,missed,best})[i+1])
+  print(({"kill","miss","best"})[i+1],x+5,13+i*9,4)
+  print(t,x+39+max(0,#t-4)*2-4*#t,13+i*9,15)
+ end
+end
 
 
 function _update()
@@ -923,7 +889,7 @@ function _update()
     elseif cx_target!=cx_control then
       try_add_gate(cx_control,"c"..cx_target)
     else
-      blocked_text="cx cancelled"
+      blocked_text="cx cancel"
       blocked_timer=30
     end
 
@@ -981,14 +947,14 @@ function draw_circuit()
       (q==blocked_q or q==blocked_target)
     )
     local label="q"..q
-    local label_color=visual_col%2==0 and 13 or 6
+    local label_color=visual_col%2==0 and 2 or 4
 
     if selected then
-      label_color=10
+      label_color=7
     end
 
     if blocked then
-      label_color=8
+      label_color=15
     end
 
     print(
@@ -1003,9 +969,7 @@ function draw_circuit()
       local selector_x=controller_x+qubit_selector.x+
         visual_col*grid_layout.col_pitch
       local selector_y=controller_y+qubit_selector.y
-      pset(selector_x+1,selector_y,label_color)
-      pset(selector_x,selector_y+1,label_color)
-      pset(selector_x+2,selector_y+1,label_color)
+      spr(qubit_selector.sprite_id,selector_x,selector_y)
     end
   end
 
@@ -1023,7 +987,7 @@ function draw_circuit()
       depth_index_y+
         visual_row*grid_layout.row_pitch+
         depth_index.text_dy,
-      6
+      4
     )
 
     for visual_col=0,num_qubits-1 do
@@ -1035,8 +999,8 @@ function draw_circuit()
       local is_control=(target>=0)
       local is_target=(incoming>=0)
 
-      local symbol_color=1
-      local cell_color=visual_col%2==0 and 13 or 6
+      local symbol_color=7
+      local cell_color=visual_col%2==0 and 2 or 4
 
       rectfill(
         x,
@@ -1071,9 +1035,9 @@ function draw_circuit()
         local target_x=grid_x+
           (num_qubits-1-target)*grid_layout.col_pitch
 
-        line(control_x+3,y+3,target_x+3,y+3,1)
-        draw_control_dot(control_x,y,1)
-        draw_target_plus(target_x,y,1)
+        line(control_x+3,y+3,target_x+3,y+3,7)
+        draw_control_dot(control_x,y,7)
+        draw_target_plus(target_x,y,7)
       end
     end
   end
@@ -1082,7 +1046,7 @@ function draw_circuit()
     local gate="c"..cx_target
     local d=find_gate_depth(grid,cx_control,gate)
     if d>0 then
-      local preview_color=7
+      local preview_color=15
       local visual_row=circuit_depth-d
       local y=grid_y+visual_row*grid_layout.row_pitch
       local control_x=grid_x+
@@ -1144,61 +1108,46 @@ function draw_key_hint()
   draw_target_plus(key_x+cx.target_x,key_y+cx.y,color)
 end
 
-function _draw()
-  cls(0)
-  draw_key_hint()
-
-  local op_feedback=layout.operation_feedback
-  local op_feedback_x=op_feedback.x
-  local op_feedback_y=op_feedback.y
-
+function draw_feedback()
+  local text=""
   if btn(5) and cx_control>=0 then
-    local text="x q"..visual_q(cx_control).." on release"
-    if cx_moved and cx_target==cx_control then
-      text="cx cancel on release"
-    elseif cx_moved then
-      text="cx q"..visual_q(cx_control)..
-        ">q"..visual_q(cx_target).." on release"
+    text="x q"..cx_control
+    if cx_moved then
+      text=cx_target==cx_control and "cx cancel" or "cx q"..cx_control..">q"..cx_target
     end
-    print_centered_in_region(text,op_feedback_x,op_feedback_y,op_feedback.w,13)
   elseif btn(4) and h_q>=0 then
-    print_centered_in_region(
-      "h q"..visual_q(h_q).." on release",
-      op_feedback_x,op_feedback_y,op_feedback.w,13
-    )
+    text="h q"..h_q
   elseif blocked_timer>0 then
-    print_centered_in_region(blocked_text,op_feedback_x,op_feedback_y,op_feedback.w,8)
+    text=blocked_text
   elseif fresh_timer>0 then
     local target=cx_target_of(fresh_gate)
-
-    if target>=0 then
-      print_centered_in_region(
-        "cx q"..visual_q(fresh_q)..
-        ">q"..visual_q(target)..
-        " d"..fresh_d,
-        op_feedback_x,
-        op_feedback_y,
-        op_feedback.w,
-        13
-      )
-    else
-      print_centered_in_region(
-        gate_label(fresh_gate)..
-        " > q"..visual_q(fresh_q)..
-        " d"..fresh_d,
-        op_feedback_x,
-        op_feedback_y,
-        op_feedback.w,
-        13
-      )
-    end
+    text=gate_label(fresh_gate).." q"..fresh_q
+    if target>=0 then text=text..">q"..target end
+    text=text.." d"..fresh_d
+  elseif message_timer>0 then
+    text=message
   end
-  draw_circuit()
-  draw_survival()
-  if fresh_timer==0 and blocked_timer==0 and cx_control<0 and h_q<0 then
-    print_centered_in_region(message,0,104,86,13)
+  if text!="" then
+    local f=layout.operation_feedback
+    print_centered_in_region(text,f.x,f.y,f.w,15)
   end
 end
+
+function _draw()
+  cls(0)
+  draw_survival()
+  draw_mission()
+  draw_key_hint()
+  draw_feedback()
+  draw_circuit()
+  if restart then
+    rectfill(3,48,76,70,0)
+    rect(3,48,76,70,4)
+    print("restart survival?",6,53,15)
+    print("o yes    x cancel",6,62,15)
+  end
+end
+
 __gfx__
 1111000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008a980000000000
 1f7100000033330000333300000000000000000000333300008882000000000000000000000000000a09a090090a90a00909a0a00900a0a00089a80000000000

@@ -7,7 +7,9 @@ continues as the enemies speed up. Beat your saved best across runs.
 ## Play
 
 Use the PICO-8 buttons. The selected column starts on the right, at the
-least significant bit. Build from the bottom row toward the top.
+least significant bit. The character marks the selected column. Build
+from the bottom row up to three depths. The right sidebar shows the
+controls and temporarily displays feedback above the grid.
 
 | Input | Action |
 | --- | --- |
@@ -22,12 +24,15 @@ least significant bit. Build from the bottom row toward the top.
 ## Aim
 
 Read the lanes from **111** on the left to **000** on the right.
+Each group of three bars is one address. A tall bar means 1 and a
+short bar means 0. The brighter bottom row repeats the same addresses.
 Up alone hits 000. Tap X on the starting column and fire for 001.
 For a linked 000 and 011 pair, tap O, hold X, tap Left, release X and fire.
 
 Each run takes 16 samples. Every address with four or more samples gets
 a laser. A formation must match the entire set of active lanes exactly.
-One shot can destroy several identical formations. If no lane qualifies,
+One shot can destroy several identical formations. Hits resolve instantly.
+The laser and the six-frame bursts are visual effects only. If no lane qualifies,
 the shot produces no beam. Sampling can change the outcome even when you
 repeat the same circuit.
 
