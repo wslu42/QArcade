@@ -1,24 +1,29 @@
 <a name="english"></a>
 
-# Optional modules · M2.0–M2.2 review
+# Optional modules · M2.0–M2.5 review
 
 [English](#english) · [台灣正體中文](#zh-tw)
 
-Build a local two-exercise Qilin cartridge from the framework directory.
+Build a local Qilin cartridge from the framework directory.
 Use an unused output path. The assembler refuses overwrites.
 
 ```sh
-python tools/assemble_modules.py ../ex_qilin_remastered_/ex_qilin_remastered.p8 .qilin-cache/PLAY_M22.p8 --dialogue --tutorial --adapter ../ex_qilin_remastered_/training.lua --native
-pico8 -run .qilin-cache/PLAY_M22.p8
+python tools/assemble_modules.py ../ex_qilin_remastered_/ex_qilin_remastered.p8 .qilin-cache/PLAY_M25.p8 --dialogue --tutorial --adapter ../ex_qilin_remastered_/training.lua --native
+pico8 -run .qilin-cache/PLAY_M25.p8
 ```
 
-Use PICO-8 O (keyboard Z) to reveal a page, then press again to advance.
-Release all buttons before practice. The bottom panel now shows instructions.
-Tap X, then Up to hit 001. In the second exercise try Up alone to see PARTIAL.
-After retry, tap O on q0, hold X, tap Left, release X and press Up. If the
-correct circuit samples poorly, confirm and fire the restored grid again.
-Use Pause to retry the step or exit. Finishing returns to Survival.
-The menu there offers training again. No training score or BEST writes.
+Use Up/Down and press O (keyboard Z) once to select. Pause → Main Menu
+returns to the title. The base cart still starts directly in Survival.
+
+- Training runs from Daedalus's welcome (00) through graduation (09).
+  Press O to reveal text, then again to continue. Release before editing.
+  Run with Up. Lesson 03 starts with a stray X to clear using Down.
+  In 06 and 07, follow the prompts to observe PARTIAL and EXTRA.
+  If sampling falls short, confirm and run the restored circuit again.
+  Lesson 08 hides the guide for three stationary targets. Completing 09
+  starts a clean Survival run. Pause to retry a step or exit early.
+- Practice keeps one stationary target until a hit. Pause → New Target skips it.
+- Survival alone advances enemies, counts escapes and saves BEST.
 
 ## Assembly and ownership
 
@@ -29,8 +34,7 @@ module definitions, before asset sections. It supplies all game behavior.
 Omit `--native` to retain headerless output. Keep generated copies local.
 See [scope](../LICENSE_SCOPE.md), [Qilin provenance](../../ex_qilin_remastered_/LICENSE_SCOPE.md)
 and the [training plan](../../ex_qilin_remastered_/PLAN.md#english).
-The original DTB code is excluded. The two exercises are integration checks.
-The ten-lesson campaign and main menu remain future work.
+The original DTB code is excluded.
 
 ## Dialogue API
 
@@ -78,34 +82,37 @@ probe. It assumes the standard INFO layout. Use trusted local inputs only.
 
 ```sh
 python -m unittest discover -s tests -v
-python tools/check_module_budget.py /path/to/pico8 ../ex_qilin_remastered_/ex_qilin_remastered.p8 --adapter ../ex_qilin_remastered_/training.lua --limit 7200
+python tools/check_module_budget.py /path/to/pico8 ../ex_qilin_remastered_/ex_qilin_remastered.p8 --adapter ../ex_qilin_remastered_/training.lua --limit 7503
 ```
 
 Measured on this branch against Qilin Survival. Core 5,367 tokens,
-Dialogue +531, Director +314, both 6,212, acceptance build 7,001 of 8,192.
-The demo adapter accounts for 789 and will need consolidation before the
-full campaign. Recheck all limits on the final cart.
-
----
+Dialogue +531, Director +314, both 6,212, M2.5 build 7,503 of 8,192.
+The game-specific campaign and menu use 1,291 tokens. The build exceeds the
+7,200 design target by 303 and leaves 689 tokens. The native PNG export
+reports 39,712 code bytes and 13,161 compressed bytes. Check limits again
+after asset or code changes.
 
 <a name="zh-tw"></a>
 
-# 選配模組 · M2.0–M2.2 驗收
+# 選配模組 · M2.0–M2.5 驗收
 
 [English](#english) · [台灣正體中文](#zh-tw)
 
-在框架目錄執行以下指令，產生含兩個練習的本機 Qilin 卡匣。請使用新檔名，組裝工具拒絕覆寫。
+在框架目錄執行以下指令，產生含三種模式的本機 Qilin 卡匣。請使用新檔名，組裝工具拒絕覆寫。
 
 ```sh
-python tools/assemble_modules.py ../ex_qilin_remastered_/ex_qilin_remastered.p8 .qilin-cache/PLAY_M22.p8 --dialogue --tutorial --adapter ../ex_qilin_remastered_/training.lua --native
-pico8 -run .qilin-cache/PLAY_M22.p8
+python tools/assemble_modules.py ../ex_qilin_remastered_/ex_qilin_remastered.p8 .qilin-cache/PLAY_M25.p8 --dialogue --tutorial --adapter ../ex_qilin_remastered_/training.lua --native
+pico8 -run .qilin-cache/PLAY_M25.p8
 ```
 
-按 PICO-8 的 O（鍵盤 Z）顯示整頁，再按一次前進。放開所有按鍵後開始練習。
-底部對話框會改成常駐指令。先短按 X，再按上擊中 001。第二題可先空電路按上觀察 PARTIAL。
-重試時在 q0 短按 O，按住 X、短按左、放開 X，再按上。若正確電路取樣未達標，
-確認後會還原電路，可再次按上。暫停選單可重試當前步驟或離開。完成後回到 Survival，
-可從暫停選單重新進入訓練。練習期間不計分、不寫入 BEST。
+上下選擇，短按 O（鍵盤 Z）進入。暫停選單的 Main Menu 可回到標題。原卡匣仍直接進入 Survival。
+
+- Training 從 00 歡迎詞到 09 結業。按 O 顯示整頁，再按一次繼續。放開按鍵後再編輯，按上發射。
+  第 03 課先按下清掉預放的 X。第 06、07 課依提示觀察 PARTIAL 與 EXTRA。
+  若取樣不足，確認後可用還原的電路再試。第 08 課收起提示，獨立擊破三組靜止目標。
+  完成 09 後開始全新生存局。暫停可重試當前步驟或提前離開。
+- Practice 每次出現一組靜止目標，擊破後更換。暫停選單的 New Target 可跳過目標。
+- 只有 Survival 的敵人會下落，並計算漏接和儲存 BEST。
 
 ## 組裝與權責
 
@@ -114,7 +121,6 @@ pico8 -run .qilin-cache/PLAY_M22.p8
 接在模組定義之後、素材之前。省略 `--native` 可保留無標頭格式。匯出檔留在本機。
 請見[框架授權範圍](../LICENSE_SCOPE.md)、[遊戲來源](../../ex_qilin_remastered_/LICENSE_SCOPE.md)
 與[教學計畫](../../ex_qilin_remastered_/PLAN.md#zh-tw)。未移植原版 DTB。
-兩道練習供整合驗收，完整十課及主選單留待後續版本。
 
 ## 對話 API
 
@@ -155,9 +161,9 @@ restart 重試當前步驟，exit 離開。遊戲管理時間、操作權、計�
 
 ```sh
 python -m unittest discover -s tests -v
-python tools/check_module_budget.py /path/to/pico8 ../ex_qilin_remastered_/ex_qilin_remastered.p8 --adapter ../ex_qilin_remastered_/training.lua --limit 7200
+python tools/check_module_budget.py /path/to/pico8 ../ex_qilin_remastered_/ex_qilin_remastered.p8 --adapter ../ex_qilin_remastered_/training.lua --limit 7503
 ```
 
 本分支實測 Survival 核心 5,367 tokens、對話 +531、教學控制器 +314、兩者合計 6,212，
-加上驗收轉接程式後為 7,001／8,192。驗收轉接程式占 789 tokens，實作完整課程前須整併。
-正式卡匣發行前重新檢查各項容量。
+加上課程、選單與整合程式 1,291，共 7,503／8,192。比設計目標多 303，剩餘 689 tokens。
+原生 PNG 卡匣程式碼 39,712 位元組，壓縮後 13,161 位元組。修改後請重新量測。

@@ -25,11 +25,12 @@ class NativeModules(unittest.TestCase):
         adapter = (folder / "training.lua").read_bytes()
         tests = (ROOT / "tests" / "training_checks.lua").read_bytes()
         # Compile independent groups so test instrumentation fits the cartridge.
-        common, rest = tests.split(b"-- controls")
+        common, rest = tests.split(b"-- palette")
+        palette, rest = rest.split(b"-- controls")
         controls, rest = rest.split(b"-- campaign")
         campaign, rest = rest.split(b"-- modes")
         modes, finish = rest.split(b"-- finish")
-        for group, minimum in [(controls + modes, 25), (campaign, 55)]:
+        for group, minimum in [(controls, 17), (palette + modes, 12), (campaign, 55)]:
             with self.subTest(group=group[:30]):
                 code = adapter + b"\n" + common + group + finish
                 cart = assemble(game, ["dialogue", "tutorial"], code, True)

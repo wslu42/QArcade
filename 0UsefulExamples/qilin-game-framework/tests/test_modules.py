@@ -46,4 +46,4 @@ class ModuleTests(unittest.TestCase):
         source = (folder / "ex_qilin_remastered.p8").read_bytes()
         result = assemble(source, ["dialogue", "tutorial"], (folder / "training.lua").read_bytes())
         self.assertEqual(source.split(b"__gfx__")[1], result.split(b"__gfx__")[1])
-        self.assertIn(b"function training_start()", result)
+        self.assertIn(b"function training_start(sandbox)", result)

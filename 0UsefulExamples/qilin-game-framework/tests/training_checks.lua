@@ -15,17 +15,6 @@ function _init()
  local function tap(v) frame(v) frame(0) end
  local function log(s) printh(s,"results.txt") end
  local function check(ok,s) log((ok and "ok " or "FAIL ")..s) end
- local function snap(name)
-  local buf=""
-  for y=0,127 do
-   for x=0,127 do
-    local c=1+pget(x,y)
-    buf..=sub("0123456789abcdef",c,c)
-   end
-   buf..="\n"
-  end
-  printh(buf,name..".txt",true)
- end
  local function advance()
   for i=1,12 do
    if not coach or coach.state=="practice" then return end
@@ -35,11 +24,25 @@ function _init()
  printh("start","results.txt",true)
  boot()
  frame(0)
- snap("menu")
+
  check(menu,"title")
- tap(16)
  local initial=dget(0)
+-- palette
+ local function logo(x,y,k)
+  for u=0,39 do
+   for v=0,7 do
+    local c=sget(u,56+v)
+    if c!=0 and pget(x+k*u,y+k*v)!=(c==8 and 2 or c) then return false end
+   end
+  end
+  return true
+ end
+ check(logo(44,24,1),"menu palette")
+ tap(16)
+ frame(0)
+ check(logo(86,1,1),"training palette")
 -- controls
+ tap(16)
  local d=qa_say({x=1,y=1,w=32,h=12,bg=0,edge=6,ink=7},"abc❎ de")
  check(#d.p==2 and d.p[1][1]=="abc❎","pixel wrap")
  qa_box(d)
@@ -57,7 +60,7 @@ function _init()
  check(pget(102,92)!=0 and pget(0,90)==6,"right portrait")
  frame(0,100)
  check(coach.state=="intro","intro")
- snap("intro")
+
  frame(16,40)
  check(coach.state=="intro" and not welcome,"held confirm")
  frame(0)
@@ -65,7 +68,7 @@ function _init()
  check(grid[1][1]=="-","handoff")
  frame(0,250)
  check(#enemies==1 and enemies[1].y==26,"freeze")
- snap("first")
+
  check(box.passive and not qa_read(box,true),"passive prompt")
  local test=qa_begin({{check=function() return "sample" end}})
  qa_event(test,"dialogue_complete")
@@ -89,6 +92,7 @@ function _init()
  check(coach.state=="feedback" and coach.result=="fail","wrong")
  advance()
 -- campaign
+ tap(16)
  advance()
  for i=1,12 do
   check(coach.i==i and coach.state=="practice","step "..i)
@@ -100,7 +104,7 @@ function _init()
   elseif i==5 or i==7 or i==12 then
    if i==12 then tap(1) end
    tap(16)
-   if i==5 then snap("bell") end
+
    frame(32) frame(33) frame(0)
    check(grid[cursor_q+1][2]=="c"..(cursor_q+1),"cnot")
   elseif i==10 then tap(1) tap(32)
@@ -145,20 +149,23 @@ function _init()
  frame(0)
  tap(4)
  check(choice==3,"wrap up")
+ tap(4)
+ check(choice==2,"practice selected")
  tap(16)
  check(not input_handoff and grid[1][1]=="-","practice handoff")
  frame(0,200)
  check(free and not box and enemies[1].y==26,"practice")
- snap("practice")
+
  tap(4)
  frame(0,35)
  check(coach.state=="practice" and killed==0 and dget(0)==initial,"free run")
  home()
  frame(0)
- tap(4)
+ tap(8)
  tap(16)
  frame(0,5)
  check(not coach and not menu and enemies[1].y>0,"survival")
+ check(logo(86,1,1),"survival palette")
 -- finish
  log("done")
 end

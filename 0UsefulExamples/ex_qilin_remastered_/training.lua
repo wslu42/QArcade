@@ -23,7 +23,7 @@ local function validate(g,r)
  for row in all(g) do
   for gate in all(row) do code..=gate end
  end
- if free or lesson[1]==8 and r=="hit" then return "pass" end
+ if lesson[1]==8 and r=="hit" then return "pass" end
  if code!=lesson[5] then return "fail" end
  return r==(lesson[8] or "hit") and "pass" or "sample"
 end
@@ -36,6 +36,7 @@ end
 
 local function prepare()
  reset_controller()
+ beam,message_timer,message=0,0,""
  lesson=coach.steps[coach.i]
  if free then
   enemies={}
@@ -49,14 +50,13 @@ local function prepare()
  lesson.mask=2^(7-a)+(b and 2^(7-b) or 0)
  enemies={{a=a,b=b,mask=lesson.mask,y=26,dy=0}}
  if lesson[1]==3 then grid[1][1]="x" end
- beam,message_timer,elapsed=0,0,0
- message=""
 end
 
-local function intro()
- welcome=false
+local function intro(first)
+ welcome=first
  prepare()
- if lesson[7] then speak(lesson[7])
+ if welcome then speak("welcome to qdav. i'm daedalus. let's calibrate qilin.")
+ elseif lesson[7] then speak(lesson[7])
  else
   box=nil
   qa_event(coach,"dialogue_complete")
@@ -73,11 +73,9 @@ local function leave()
  begin_input_handoff()
  menuitem(1,"restart survival",function() restart=true cancel_controller_input() end)
  menuitem(2,"enemy: "..families[family],cycle_family)
-
 end
 
 local function practice()
- beam,message_timer,message=0,0,""
  prepare()
  coach.state="practice"
  begin_input_handoff()
@@ -86,7 +84,6 @@ end
 function training_start(sandbox)
  free=sandbox
  start_survival()
- restart=false
  local steps={}
  for line in all(split(course,"\n")) do
   local l=split(line,"|")
@@ -102,9 +99,7 @@ function training_start(sandbox)
  end
  menuitem(1,"retry step",function() qa_event(coach,"restart") intro() end)
  menuitem(2,"exit training",leave)
- intro()
- welcome=true
- speak("welcome to qdav. i'm daedalus. let's calibrate qilin.")
+ intro(true)
 end
 
 local function home()
@@ -135,7 +130,7 @@ function measure_circuit()
  if not coach then return fire() end
  qa_event(coach,"circuit_run",grid)
  fire_grid(enemies)
- qa_event(coach,"measurement_ready",result)
+ if not free then qa_event(coach,"measurement_ready",result) end
  fresh_timer,blocked_timer=0,0
  message,message_timer=result=="hit" and "hit +1" or result,30
  if laser_mask!=0 then beam=7 sfx(2,2) end
@@ -143,11 +138,12 @@ end
 
 function _update()
  if menu then
+  for st in all(stars) do st.y=(st.y+st.d)%128 end
   if btnp(2) then choice=(choice+1)%3+1 end
   if btnp(3) then choice=choice%3+1 end
   if not held and modal_confirm_pressed() then
    menu=false
-   if choice==2 then leave() else training_start(choice==3) end
+   if choice==3 then leave() else training_start(choice==2) end
   end
   held=btn(4)
   return
@@ -184,7 +180,7 @@ function _update()
    elseif coach.result=="sample" then
     msg="correct circuit. sample again with ⬆️."
    elseif coach.tries>=3 then msg=lesson[6]
-   elseif coach.tries==2 then msg="check the marked bit. q0 is on the right."
+   elseif coach.tries==2 then msg="read bits from right to left: q0, q1, q2."
    elseif result=="partial" then msg="the link absorbed it. hit both ends at once."
    elseif result=="extra" then msg="extra lanes weaken the shot. match exactly."
    elseif result=="no beam" then msg="no lane reached four counts. try fewer gates."
@@ -197,7 +193,7 @@ function _update()
  local advance=modal_confirm_pressed() and not held
  held=btn(4)
  if qa_read(box,advance) then
-  if welcome then welcome=false intro() return end
+  if welcome then intro() return end
   qa_event(coach,"dialogue_complete")
   if coach.state=="complete" then leave()
   elseif coach.state=="intro" then intro()
@@ -216,14 +212,23 @@ end
 function _draw()
  if menu then
   cls()
-  for st in all(stars) do pset(st.x,st.y,st.c) end
-  sspr(0,56,40,8,24,16,80,16)
-  rect(22,40,105,92,4)
-  for i,v in ipairs({"training","survival","practice"}) do
-   print((i==choice and "> " or "  ")..v,43,35+15*i,i==choice and 15 or 6)
+  for st in all(stars) do pset(st.x*1.6,st.y,st.c) end
+  -- Original Qilin menu palette and tile positions (sprite,x,y).
+  pal({1,2,5,4,1,1,13,2,2,4,3,3})
+  rectfill(16,32,111,92,4)
+  spr(112,44,24,5,1)
+  spr(80,48,112,8,1)
+  for tile in all(split("1,48,8|4,56,8|4,64,8|4,72,8|5,80,8|2,104,14|1,72,96|4,80,96|4,88,96|5,96,96|10,72,104|10,80,104|19,32,96|16,16,104|19,24,104|17,32,104|6,32,112|26,16,25|26,24,25|26,32,25|26,88,25|26,96,25|26,104,25","|")) do
+   local t=split(tile)
+   spr(t[1],t[2],t[3])
   end
-  print("⬆️⬇️ select  🅾️ start",24,103,7)
-  print("best "..best,47,116,15)
+  pal()
+  for i,v in ipairs({"training","practice","survival"}) do
+   print(v,i==choice and 36 or 32,32+10*i,i==choice and 15 or 2)
+  end
+  spr(22,24,32+10*choice)
+  print("press 🅾️ to begin",30,76,2)
+  print("best "..best,44,85,2)
   return
  end
  if not coach then return draw_game() end
@@ -234,9 +239,10 @@ function _draw()
  pal()
  if free then print("practice",88,13,15)
  else
- print("lesson 0"..(welcome and 0 or coach.state=="feedback" and coach.i==12 and coach.result=="pass" and 9 or lesson[1]),88,13,15)
- print(lesson[2],88,22,7)
- print("step "..coach.i.."/12",88,31,6)
+  local done=coach.result=="pass" and coach.state=="feedback"
+  print("lesson 0"..(welcome and 0 or done and 9 or lesson[1]),88,13,15)
+  print(welcome and "welcome" or done and "ready" or lesson[2],88,22,7)
+  print("step "..coach.i.."/12",88,31,6)
  end
  draw_feedback()
  draw_circuit()
@@ -244,8 +250,8 @@ function _draw()
   for j=1,9 do
    if sub(lesson[5],j,j)!="-" then
     local q=flr((j-1)/3)
-    local d=grid[q+1][1]=="h" and 2 or 1
-    qa_focus(107-q*8,73-d*8,9,9,phase,15)
+    local d=grid[q+1][1]=="h" and sub(lesson[5],j+1,j+1)=="c" and 2 or 1
+    if grid[q+1][d]=="-" then qa_focus(107-q*8,73-d*8,9,9,phase,15) end
     break
    end
   end
