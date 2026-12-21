@@ -624,14 +624,17 @@ function resolve_attack(mask,enemies)
  local kills=0
  local partial,extra=false,false
  beam_top=2
+ stops={}
  for e in all(enemies) do
   e.pulse=nil
   local common=band(mask,e.mask)
   if not e.dead and common!=0 then
+   local y=6+flr(e.y)
    if common==mask and common==e.mask then
     e.dead=true
-    e.age=0
-    local y=6+flr(e.y)
+    -- Negative ages cover travel and three frames of contact flash.
+    e.age=-3-flr((119-y)/36)
+
     beam_top=kills==0 and y or min(beam_top,y)
     kills+=1
    elseif common==e.mask then
@@ -639,8 +642,12 @@ function resolve_attack(mask,enemies)
    else
     -- Exactly one end of this pair was addressed.
     partial=true
-    e.pulse=15
     e.reverse=common==2^(7-e.b)
+    local n=e.reverse and e.b or e.a
+
+    stops[n]=min(stops[n] or 120,y)
+    -- Begin the flash when the rising beam reaches this endpoint.
+    e.pulse=24+flr((119-y)/36)
    end
   end
  end
@@ -657,6 +664,9 @@ function resolve_attack(mask,enemies)
  end
  return kills
 end
+
+
+
 
 
 function fire_grid(enemies)
@@ -718,7 +728,6 @@ function measure_circuit()
  sfx(2,2)
  message=result
  if hits>0 then
-  sfx(3,3)
   killed=killed+min(32767-killed,hits)
   message="hit +"..hits
   if killed>best then
@@ -754,6 +763,7 @@ function tick_world()
   local e=enemies[i]
   if e.dead then
    e.age=e.age+1
+   if e.age==0 then sfx(3,3) end
    if e.age>=12 then del(enemies,e) end
   else
    if e.pulse then
@@ -795,47 +805,79 @@ function lane(n)
  return 8+8*n
 end
 
--- All lanes use the same clip and palette in each band.
-function beam_band(top,bottom)
- clip(2,top,76,bottom-top)
- for i=0,7 do
-  if band(laser_mask,2^(7-i))>0 then
-   sspr(64,8,8,8,lane(i),120-(8-beam)*36,8,127)
-  end
- end
-end
-
+-- Extra states share the same faded palette and dropout on every lane.
 function draw_attack()
  if beam==0 then return end
+ local top=beam_top
+ local step,length=36,127
  if result=="extra" then
-  -- A single shared dropout before the dim tail reappears.
   if beam==4 then return end
-  beam_band(84,120)
-  pal(8,2) pal(9,4) pal(10,4) pal(15,9)
-  beam_band(56,84)
+  -- Half of the old 88px reach, keeping the dropout midway.
+  top=76
+  step,length=18,64
   pal(8,0) pal(9,2) pal(10,2) pal(15,4)
-  beam_band(32,56)
+ end
+ for i=0,7 do
+  if band(laser_mask,2^(7-i))>0 then
+   local limit=result=="partial" and stops[i] or top
+   clip(2,limit,76,120-limit)
+   sspr(64,8,8,8,lane(i),120-(8-beam)*step,8,length)
+  end
+ end
+ pal()
+ clip(2,2,76,118)
+end
+
+function flash_enemy(sp,x,y,flip,color)
+ pal(3,color) pal(11,color) pal(10,color) pal(9,color)
+ spr(sp,x,y,1,1,flip)
+ pal()
+end
+
+function draw_pulse(e)
+ local l,r=lane(e.a),lane(e.b)
+ local y=2+flr(e.y)
+ local t=24-e.pulse
+ if t<0 and result=="partial" then return end
+ t=max(0,t)
+ local dir=e.reverse and -1 or 1
+ if t<3 or (t>=11 and t<=13) then
+  local first=t<3
+  local color=first and 7 or 10
+  local right=first==e.reverse
+  pal(3,color) pal(11,color) pal(10,color)
+  spr(1,right and r or l,y,1,1,right)
   pal()
- else
-  beam_band(beam_top,120)
+ end
+ -- Scroll the orange/yellow stripe every frame towards the missing end.
+ -- Include the short joint between adjacent sprites.
+ local x0,x1=l+6,r+1
+ clip(x0,y+3,x1-x0+1,3)
+ local distance=min(t,24-t)
+ local shift=(dir*distance*3)%10
+ line(x0,y+5,x1,y+5,9)
+ for x=x0+shift-10,x1,10 do
+  line(x,y+5,x+4,y+5,10)
+ end
+ -- Narrow travelling core with a trailing glow, confined to the arm.
+ if t>=2 then
+  -- Reach the far end on frame 11, pause, then return by frame 22.
+  local start=dir==1 and x0 or x1
+  local x=start+dir*flr((x1-x0)*min(9,max(0,distance-2))/9)
+  if t>12 then dir=-dir end
+  local tail=min(8,2*(24-t))
+  line(x-tail*dir,y+4,x,y+4,9)
+  if t<23 then
+   line(x-min(tail,5)*dir,y+4,x,y+4,10)
+   line(x-3*dir,y+5,x,y+5,10)
+  end
+  if t<21 then line(x-2*dir,y+4,x,y+4,7) end
  end
  clip(2,2,76,118)
 end
 
-function draw_pulse(e)
- local a,b=lane(e.a),lane(e.b)
- if e.reverse then a,b=b,a end
- local y=2+flr(e.y)
- if e.pulse>12 or e.pulse<5 then
-  local first=e.pulse>12
-  local color=first and 7 or 10
-  pal(3,color) pal(11,color) pal(10,color)
-  spr(1,first and a or b,y,1,1,first==e.reverse)
-  pal()
- else
-  circfill(a+3+(b-a)*(12-e.pulse)/7,y+3,1,7)
- end
-end
+
+
 
 
 function draw_survival()
@@ -852,7 +894,7 @@ function draw_survival()
  pal()
  clip(2,2,76,118)
  for e in all(enemies) do
-  if not e.dead then
+  if not e.dead or e.age<0 then
    local x,y=lane(e.a),2+flr(e.y)
    if e.b then
     local r=lane(e.b)
@@ -870,7 +912,11 @@ function draw_survival()
  draw_attack()
  for e in all(enemies) do
   if e.pulse and result!="hit" then draw_pulse(e) end
-  if e.dead then
+  if e.dead and e.age>=-3 and e.age<0 then
+   local y=2+flr(e.y)
+   flash_enemy(e.b and 1 or 2,lane(e.a),y,false,7)
+   if e.b then flash_enemy(1,lane(e.b),y,true,7) end
+  elseif e.dead and e.age>=0 then
    local sp=8+flr(e.age/2)
    local y=2+flr(e.y)
    spr(sp,lane(e.a),y)

@@ -43,10 +43,12 @@ the current score. The best score is shared across families.
 ## Reading a shot
 
 - HIT +N means an exact match. Beams stop at the farthest matching formation.
-- PARTIAL means one end of a linked pair was addressed. Follow the white
-  pulse toward the yellow endpoint. Both ends must be hit in the same run.
+  Each hit flashes white for three frames before bursting.
+- PARTIAL means one end of a linked pair was addressed. The beam stops at the
+  struck end. A pulse travels along the link to the yellow endpoint and back.
+  Both ends must be hit in the same run.
 - EXTRA means a whole formation was covered along with unwanted lanes.
-  All beams fade with distance and blink together. Remove the extra lanes.
+  All beams go dim, reach at most 44 pixels and blink together. Remove the extra lanes.
 - MISS means no overlap. NO BEAM means no address reached four samples.
 
 A hit takes priority over mismatch effects. Without a hit, EXTRA takes
