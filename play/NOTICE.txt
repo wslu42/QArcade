@@ -1,0 +1,39 @@
+QArcade web demos
+=================
+
+Web builds of the following QArcade sources at 9bd2cf61c10e073e4fdfd980773cfa7057817505
+https://github.com/wslu42/QArcade/tree/9bd2cf61c10e073e4fdfd980773cfa7057817505/0UsefulExamples/
+
+qilin    ex_qilin_remastered_/ex_qilin_remastered.p8
+3Qv      qilin-game-framework/framework/qilin_game_framework_3Qv.p8
+4Qv      qilin-game-framework/framework/qilin_game_framework_4Qv.p8
+4Qh      qilin-game-framework/framework/qilin_game_framework_4Qh.p8
+pvp      qilin-game-framework/framework/qilin_game_framework_3Qv_pvp.p8
+orchard  ex_quantum_orchard_/ex_quantum_orchard.p8
+photon   photon_runner/photon_runner.p8
+pong     ex_qpong_pvp_/ex_qpong_pvp.p8
+
+Web packaging adds a version 32 envelope to each source and a solid
+placeholder label to unlabeled carts. Game logic and assets are unchanged.
+Export each native copy with PICO-8 using -export play/<id>/index.html.
+Use PLAY_<id>.p8 for the local input, PLAY_qilin_portal.p8 for Qilin.
+Review the generated files, check the controller in a browser and publish
+only the named index.html and index.js pairs with their notices.
+
+The generated PICO-8 HTML shell carries its own CC0 notice excluding the
+embedded cartridge and artwork. The web runtime remains subject to Lexaloffle
+terms. No PICO-8 editor is distributed. Game content and portal illustrations
+are reserved. Web access does not grant a new license to reuse them.
+
+See the repository LICENSE, NOTICE, 0UsefulExamples/LICENSE_SCOPE.md and
+0UsefulExamples/qilin-game-framework/LICENSE_SCOPE.md. Applicable reusable
+framework code and MicroQiskit (Qiskit, IBM 2020) retain Apache-2.0 terms.
+See play/qilin/LICENSE-CODE for the full text. The fixed-width as_bits
+adaptation credits jpjacobs, https://stackoverflow.com/a/9080080 under
+https://creativecommons.org/licenses/by-sa/3.0/ (CC BY-SA 3.0).
+See play/qilin/NOTICE for original Qilin by Wen-Sen (Vincent), MIT,
+and the source scope for asset and simulator provenance.
+https://github.com/wslu42/QArcade/blob/9bd2cf61c10e073e4fdfd980773cfa7057817505/0UsefulExamples/ex_qilin_remastered_/LICENSE_SCOPE.md
+
+OpenAI Codex assisted with portal code, illustrations, localization, web
+packaging and browser tests. Existing source-specific review caveats remain.
