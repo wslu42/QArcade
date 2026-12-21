@@ -284,14 +284,14 @@ states={"000","001","010","011","100","101","110","111"}
 -- top-level block.x/y + local element offset
 layout={
   controller={
-    anchor="bottom_right",x=91,y=88,w=37,h=40,
+    anchor="bottom_right",x=91,y=49,w=37,h=40,
     grid={x=1,y=1,cell_w=6,cell_h=6,col_pitch=8,row_pitch=8},
     depth_index={x=25,y=2,text_dy=0},
     qubit_index={x=1,y=25},
     qubit_selector={x=0,y=31,w=8,h=8,style="sprite",sprite_id=6}
   },
   key_map={
-    x=84,y=41,w=44,h=29,color=7,
+    x=84,y=90,w=44,h=29,color=7,
     items={
       {text="❎",x=0,y=2},
       {text="🅾️",x=23,y=2},
@@ -307,7 +307,7 @@ layout={
       clear={text="clr",x=32,y=22}
     }
   },
-  operation_feedback={x=84,y=75,w=44,h=6},
+  operation_feedback={x=84,y=42,w=44,h=6},
   mission={x=84,y=0,w=44,h=40},
   response={x=0,y=0,w=80,h=128}
 }
