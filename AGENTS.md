@@ -36,23 +36,15 @@ and the relevant layout, input and preview contracts.
 
 ## Maintain bilingual creator documents
 
-Keep the root README onboarding section, the five creator guides linked there
-and templates/game in English followed by Taiwan Traditional Chinese.
-For each Markdown section use an open details block with a summary labelled
-台灣正體中文. Update both languages together. Share code blocks, commands
-and images. Keep identifiers, paths and URLs unchanged. In plain-text
-NOTICE templates translate only the instructions. Preserve legal originals
-and third-party notices verbatim. Check links, rendering and meaning in both
-languages before publication.
+Keep one Markdown file per topic. For the root README, five creator guides,
+game Markdown templates and Qilin Remastered player guide, put the entire
+English text first and Taiwan Traditional Chinese second. Use named anchors
+english and zh-tw with both language links near each title. Do not interleave
+translations or hide sections in details blocks. Keep AGENTS.md in English.
 
-<details open>
-<summary>台灣正體中文</summary>
-
-### 維護雙語創作者文件
-
-根目錄 README 的入門區、其中連結的五份創作者指南與 templates/game 均採英文在前、台灣正體中文在後。
-每節 Markdown 使用預設展開的 details 區塊，摘要標為「台灣正體中文」。兩種語言同步更新，
-共用程式碼區塊、指令與圖片。識別名稱、路徑與網址保持原樣。純文字 NOTICE 範本只翻譯填寫指引。
-法律文件與第三方聲明逐字保留原文。發布前檢查連結、顯示效果及雙語語意。
-
-</details>
+Update both halves together. Repeat exact code fences in context. Keep paths
+and commands intact. Link Chinese readers to #zh-tw in other bilingual files.
+Use data-doc for portal links to bilingual Markdown. Leave source links,
+legal originals and third-party notices intact. Translate only instructions
+in plain-text NOTICE templates. Review meaning and rendered layout, stage
+changes and run python .github/scripts/check_languages.py plus hygiene tests.
