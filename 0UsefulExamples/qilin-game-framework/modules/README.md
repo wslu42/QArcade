@@ -4,6 +4,8 @@
 
 [English](#english) · [台灣正體中文](#zh-tw)
 
+The examples use Full. See [Full and Lite](../docs/MICROQISKIT_PROFILES.md#english) to compare profiles.
+
 Build a local Qilin cartridge from the framework directory.
 Use an unused output path. The assembler refuses overwrites.
 
@@ -96,6 +98,8 @@ after asset or code changes.
 # 選配模組 · M2.0–M2.5 驗收
 
 [English](#english) · [台灣正體中文](#zh-tw)
+
+範例預設使用 Full。版本比較請見 [Full 與 Lite](../docs/MICROQISKIT_PROFILES.md#zh-tw)。
 
 在框架目錄執行以下指令，產生含三種模式的本機 Qilin 卡匣。請使用新檔名，組裝工具拒絕覆寫。
 

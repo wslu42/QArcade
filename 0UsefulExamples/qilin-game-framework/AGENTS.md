@@ -82,6 +82,14 @@ Follow the framework-owned versus game-owned boundary documented in
 `docs/QILIN_AGENT_PREVIEW_WORKFLOW.md`. Do not add preview-only metadata or
 behavior to the cartridge.
 
+## MicroQiskit profiles
+
+Keep the Full engine in source. Prefer --profile lite for new X/H/CX games.
+Use --profile full for additional gates, custom states or composition.
+Existing commands default to Full. Apply the same profile when assembling
+and measuring. Check dynamic dependencies manually and compare seeded
+outputs after a switch. See docs/MICROQISKIT_PROFILES.md.
+
 ## Cartridge budget and tests
 
 Follow the root capacity guidance. Prefer external tests where practical.
