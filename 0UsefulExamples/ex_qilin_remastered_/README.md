@@ -40,6 +40,19 @@ The game starts in mixed Survival. The pause menu also offers single,
 Hada, Bell, GHZ and random-pair practice families. Changing family resets
 the current score. The best score is shared across families.
 
+## Reading a shot
+
+- HIT +N means an exact match. Beams stop at the farthest matching formation.
+- PARTIAL means one end of a linked pair was addressed. Follow the white
+  pulse toward the yellow endpoint. Both ends must be hit in the same run.
+- EXTRA means a whole formation was covered along with unwanted lanes.
+  All beams fade with distance and blink together. Remove the extra lanes.
+- MISS means no overlap. NO BEAM means no address reached four samples.
+
+A hit takes priority over mismatch effects. Without a hit, EXTRA takes
+priority in the text, and other partially covered pairs can still pulse.
+Missed counts formations that escape, not shots that miss.
+
 ## Cartridge
 
 This example uses the QArcade single-player 3Qv Controller and embedded

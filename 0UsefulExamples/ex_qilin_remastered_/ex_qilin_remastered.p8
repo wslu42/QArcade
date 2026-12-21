@@ -291,7 +291,7 @@ layout={
     qubit_selector={x=0,y=31,w=8,h=8,style="sprite",sprite_id=6}
   },
   key_map={
-    x=84,y=41,w=44,h=29,color=15,
+    x=84,y=41,w=44,h=29,color=7,
     items={
       {text="❎",x=0,y=2},
       {text="🅾️",x=23,y=2},
@@ -300,7 +300,7 @@ layout={
       {text="⬇️",x=23,y=22}
     },
     control_examples={
-      color=4,
+      color=6,
       x={x=9,y=1},h={x=32,y=1},
       cx={control_x=29,target_x=37,y=11},
       run={text="run",x=9,y=22},
@@ -619,20 +619,45 @@ function attack_mask(result)
  return mask
 end
 
+-- One result per run. Every matching formation scores exactly once.
 function resolve_attack(mask,enemies)
  local kills=0
- if mask~=0 then
-  for i=1,#enemies do
-   local e=enemies[i]
-   if not e.dead and e.mask==mask then
+ local partial,extra=false,false
+ beam_top=2
+ for e in all(enemies) do
+  e.pulse=nil
+  local common=band(mask,e.mask)
+  if not e.dead and common!=0 then
+   if common==mask and common==e.mask then
     e.dead=true
     e.age=0
-    kills=kills+1
+    local y=6+flr(e.y)
+    beam_top=kills==0 and y or min(beam_top,y)
+    kills+=1
+   elseif common==e.mask then
+    extra=true
+   else
+    -- Exactly one end of this pair was addressed.
+    partial=true
+    e.pulse=15
+    e.reverse=common==2^(7-e.b)
    end
   end
  end
+ if kills>0 then
+  result="hit"
+ elseif mask==0 then
+  result="no beam"
+ elseif extra then
+  result="extra"
+ elseif partial then
+  result="partial"
+ else
+  result="miss"
+ end
  return kills
 end
+
 
 function fire_grid(enemies)
  counts=run_grid(grid)
@@ -691,7 +716,7 @@ function measure_circuit()
  if laser_mask==0 then return end
  beam=7
  sfx(2,2)
- message="no match"
+ message=result
  if hits>0 then
   sfx(3,3)
   killed=killed+min(32767-killed,hits)
@@ -731,6 +756,10 @@ function tick_world()
    e.age=e.age+1
    if e.age>=12 then del(enemies,e) end
   else
+   if e.pulse then
+    e.pulse-=1
+    if e.pulse==0 then e.pulse=nil end
+   end
    e.y=e.y+e.dy
    if e.y>=107 then
     del(enemies,e)
@@ -766,6 +795,49 @@ function lane(n)
  return 8+8*n
 end
 
+-- All lanes use the same clip and palette in each band.
+function beam_band(top,bottom)
+ clip(2,top,76,bottom-top)
+ for i=0,7 do
+  if band(laser_mask,2^(7-i))>0 then
+   sspr(64,8,8,8,lane(i),120-(8-beam)*36,8,127)
+  end
+ end
+end
+
+function draw_attack()
+ if beam==0 then return end
+ if result=="extra" then
+  -- A single shared dropout before the dim tail reappears.
+  if beam==4 then return end
+  beam_band(84,120)
+  pal(8,2) pal(9,4) pal(10,4) pal(15,9)
+  beam_band(56,84)
+  pal(8,0) pal(9,2) pal(10,2) pal(15,4)
+  beam_band(32,56)
+  pal()
+ else
+  beam_band(beam_top,120)
+ end
+ clip(2,2,76,118)
+end
+
+function draw_pulse(e)
+ local a,b=lane(e.a),lane(e.b)
+ if e.reverse then a,b=b,a end
+ local y=2+flr(e.y)
+ if e.pulse>12 or e.pulse<5 then
+  local first=e.pulse>12
+  local color=first and 7 or 10
+  pal(3,color) pal(11,color) pal(10,color)
+  spr(1,first and a or b,y,1,1,first==e.reverse)
+  pal()
+ else
+  circfill(a+3+(b-a)*(12-e.pulse)/7,y+3,1,7)
+ end
+end
+
+
 function draw_survival()
  rectfill(0,0,79,127,6)
  rectfill(2,2,77,125,0)
@@ -795,14 +867,9 @@ function draw_survival()
   end
  end
  -- Combat resolves once on Up. The beam and bursts are visual only.
- if beam>0 then
-  for i=0,7 do
-   if band(laser_mask,2^(7-i))>0 then
-    sspr(64,8,8,8,lane(i),120-(8-beam)*36,8,127)
-   end
-  end
- end
+ draw_attack()
  for e in all(enemies) do
+  if e.pulse and result!="hit" then draw_pulse(e) end
   if e.dead then
    local sp=8+flr(e.age/2)
    local y=2+flr(e.y)
@@ -820,8 +887,8 @@ function draw_mission()
  pal()
  for i=0,2 do
   local t=tostr(({killed,missed,best})[i+1])
-  print(({"kill","miss","best"})[i+1],x+5,13+i*9,4)
-  print(t,x+39+max(0,#t-4)*2-4*#t,13+i*9,15)
+  print(({"kill","miss","best"})[i+1],x+5,13+i*9,6)
+  print(t,x+39+max(0,#t-4)*2-4*#t,13+i*9,7)
  end
 end
 
