@@ -2,6 +2,8 @@
 
 A reusable PICO-8 quantum-game controller framework and fast P8SCII preview workflow.
 
+[Dialogue and Tutorial modules](modules/README.md#english) · [台灣正體中文](modules/README.md#zh-tw)
+
 ## Source-of-truth contract
 
 This project contains one default framework cartridge, supported layout

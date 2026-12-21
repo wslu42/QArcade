@@ -4,6 +4,8 @@
 
 [English](#english) · [台灣正體中文](#zh-tw)
 
+[Build the two-exercise M2 review cart](../qilin-game-framework/modules/README.md#english). The base cart opens Survival.
+
 Stop descending formations before they reach the eight binary addresses.
 Each matching formation scores one kill. Misses accumulate, and the game
 continues as the enemies speed up. Beat your saved best across runs.
@@ -85,6 +87,8 @@ The game includes components with different reuse terms.
 [English](#english) · [台灣正體中文](#zh-tw)
 
 阻止敵方編隊抵達底部的八個二進位位址。每擊破一組編隊得一分。漏掉的編隊會累計，敵人也會逐漸加速。挑戰自己保存的最高分！
+
+[組裝 M2 兩關驗收卡匣](../qilin-game-framework/modules/README.md#zh-tw)。原卡匣仍直接進入 Survival。
 
 操作對照表位於電路編輯器下方。後續功能請見 [M2 訓練規劃](PLAN.md#zh-tw)。
 
