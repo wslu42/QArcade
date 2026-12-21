@@ -2,6 +2,7 @@
 -- Campaign rows: id, title, left lane, right lane, circuit, prompt, briefing, expected effect.
 local init_game,play_game,draw_game=_init,_update,_draw
 local fire,place,erase=measure_circuit,try_add_gate,clear_qubit_gates
+local menu,free,choice=false,false,1
 local welcome,coach,box,lesson,held
 local style={x=0,y=90,w=128,h=28,face=75,size=24,bg=0,edge=6,ink=7,voice=11,nextfx=12}
 
@@ -22,7 +23,7 @@ local function validate(g,r)
  for row in all(g) do
   for gate in all(row) do code..=gate end
  end
- if lesson[1]==8 and r=="hit" then return "pass" end
+ if free or lesson[1]==8 and r=="hit" then return "pass" end
  if code!=lesson[5] then return "fail" end
  return r==(lesson[8] or "hit") and "pass" or "sample"
 end
@@ -36,6 +37,13 @@ end
 local function prepare()
  reset_controller()
  lesson=coach.steps[coach.i]
+ if free then
+  enemies={}
+  spawn()
+  enemies[1].y,enemies[1].dy=26,0
+  box=nil
+  return
+ end
  local a,b=lesson[3],lesson[4]
  if b=="" then b=nil end
  lesson.mask=2^(7-a)+(b and 2^(7-b) or 0)
@@ -58,16 +66,26 @@ local function intro()
 end
 
 local function leave()
- qa_event(coach,"exit")
+ if coach then qa_event(coach,"exit") end
+ free=false
  coach,box,lesson=nil,nil,nil
  start_survival()
  begin_input_handoff()
  menuitem(1,"restart survival",function() restart=true cancel_controller_input() end)
  menuitem(2,"enemy: "..families[family],cycle_family)
- menuitem(3,"try training",training_start)
+
 end
 
-function training_start()
+local function practice()
+ beam,message_timer,message=0,0,""
+ prepare()
+ coach.state="practice"
+ begin_input_handoff()
+end
+
+function training_start(sandbox)
+ free=sandbox
+ start_survival()
  restart=false
  local steps={}
  for line in all(split(course,"\n")) do
@@ -76,17 +94,30 @@ function training_start()
   add(steps,l)
  end
  coach=qa_begin(steps)
+ if free then
+  menuitem(1,"new target",practice)
+  menuitem(2,"survival",leave)
+  practice()
+  return
+ end
  menuitem(1,"retry step",function() qa_event(coach,"restart") intro() end)
  menuitem(2,"exit training",leave)
- menuitem(3)
  intro()
  welcome=true
  speak("welcome to qdav. i'm daedalus. let's calibrate qilin.")
 end
 
+local function home()
+ menu=true
+ held=true
+ menuitem(1)
+ menuitem(2)
+end
+
 function _init()
  init_game()
- training_start()
+ menuitem(3,"main menu",home)
+ home()
 end
 
 function try_add_gate(q,g)
@@ -111,6 +142,16 @@ function measure_circuit()
 end
 
 function _update()
+ if menu then
+  if btnp(2) then choice=(choice+1)%3+1 end
+  if btnp(3) then choice=choice%3+1 end
+  if not held and modal_confirm_pressed() then
+   menu=false
+   if choice==2 then leave() else training_start(choice==3) end
+  end
+  held=btn(4)
+  return
+ end
  if not coach then return play_game() end
  -- Preserve the effect clock but keep the automatic spawn timer at zero.
  elapsed=0
@@ -125,6 +166,11 @@ function _update()
  if state=="resolve" then
   local e=enemies[1]
   if message_timer==0 and (not e or not (e.pulse or e.dead)) then
+   if free then
+    if not e then practice()
+    else coach.state="practice" begin_input_handoff() end
+    return
+   end
    qa_event(coach,"effect_complete")
    local msg="match the target bits."
    if coach.result=="pass" then
@@ -168,15 +214,30 @@ function _update()
 end
 
 function _draw()
+ if menu then
+  cls()
+  for st in all(stars) do pset(st.x,st.y,st.c) end
+  sspr(0,56,40,8,24,16,80,16)
+  rect(22,40,105,92,4)
+  for i,v in ipairs({"training","survival","practice"}) do
+   print((i==choice and "> " or "  ")..v,43,35+15*i,i==choice and 15 or 6)
+  end
+  print("⬆️⬇️ select  🅾️ start",24,103,7)
+  print("best "..best,47,116,15)
+  return
+ end
  if not coach then return draw_game() end
  cls()
  draw_survival()
  pal(8,2)
  spr(112,86,1,5,1)
  pal()
+ if free then print("practice",88,13,15)
+ else
  print("lesson 0"..(welcome and 0 or coach.state=="feedback" and coach.i==12 and coach.result=="pass" and 9 or lesson[1]),88,13,15)
  print(lesson[2],88,22,7)
  print("step "..coach.i.."/12",88,31,6)
+ end
  draw_feedback()
  draw_circuit()
  if coach.state=="practice" and box then

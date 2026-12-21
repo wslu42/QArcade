@@ -24,11 +24,19 @@ class NativeModules(unittest.TestCase):
         game = (folder / "ex_qilin_remastered.p8").read_bytes()
         adapter = (folder / "training.lua").read_bytes()
         tests = (ROOT / "tests" / "training_checks.lua").read_bytes()
-        cart = assemble(game, ["dialogue", "tutorial"], adapter + b"\n" + tests, True)
-        lines = self.run_cart(cart)
-        self.assertEqual(lines[-1], "done", lines)
-        self.assertFalse([line for line in lines if line.startswith("FAIL")], lines)
-        self.assertGreaterEqual(sum(line.startswith("ok ") for line in lines), 29)
+        # Compile independent groups so test instrumentation fits the cartridge.
+        common, rest = tests.split(b"-- controls")
+        controls, rest = rest.split(b"-- campaign")
+        campaign, rest = rest.split(b"-- modes")
+        modes, finish = rest.split(b"-- finish")
+        for group, minimum in [(controls + modes, 25), (campaign, 55)]:
+            with self.subTest(group=group[:30]):
+                code = adapter + b"\n" + common + group + finish
+                cart = assemble(game, ["dialogue", "tutorial"], code, True)
+                lines = self.run_cart(cart)
+                self.assertEqual(lines[-1], "done", lines)
+                self.assertFalse([line for line in lines if line.startswith("FAIL")], lines)
+                self.assertGreaterEqual(sum(line.startswith("ok ") for line in lines), minimum, lines)
 
     def test_native_matrix(self):
         for variant in sorted((ROOT / "framework").glob("qilin_game_framework_*.p8")):
