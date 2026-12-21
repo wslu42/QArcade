@@ -76,7 +76,7 @@ modules with tools/assemble_modules.py. Keep lessons and controls in game code.
 Leave base carts untouched. The Oli414 Dialogue Text Box (DTB) in
 reference/qilin.p8 uses 29-character wrapping. Keep that implementation
 for historical reference only and exclude it from assembled builds.
-Run native module tests with PICO8_EXE and measure the assembled token budget.
+Play the assembled cart in native PICO-8 and measure the assembled token budget.
 
 Follow the framework-owned versus game-owned boundary documented in
 `docs/QILIN_AGENT_PREVIEW_WORKFLOW.md`. Do not add preview-only metadata or

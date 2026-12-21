@@ -75,8 +75,7 @@ actual layout coordinates for the selected player and orientation.
 
 ## Verification
 
-Set PICO8_EXE to the absolute executable path for native tests. Without it
-the two native tests skip. Replace /path/to/pico8 below. The budget tool
+Run the framework suite and play all three modes in native PICO-8. Replace /path/to/pico8 below. The budget tool
 reads the native INFO screen in an isolated directory and subtracts an empty
 probe. It assumes the standard INFO layout. Use trusted local inputs only.
 
@@ -156,7 +155,7 @@ restart 重試當前步驟，exit 離開。遊戲管理時間、操作權、計�
 
 ## 驗證
 
-將 PICO8_EXE 設為執行檔絕對路徑，否則會略過兩項原生測試。請替換下方 /path/to/pico8。
+執行框架測試，並在原生 PICO-8 試玩三種模式。請替換下方 /path/to/pico8。
 容量工具在隔離目錄讀取標準 INFO 畫面，扣除空白量測程序的成本。僅使用可信的本機輸入。
 
 ```sh
