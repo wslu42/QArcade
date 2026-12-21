@@ -1,10 +1,53 @@
+# QArcade
+
+Build a quantum game for a tabletop arcade. Start with a playable example,
+then make a circuit change what happens on screen. The PICO-8 examples
+simulate measurements locally with MicroQiskit.
+
+<details open>
+<summary>台灣正體中文</summary>
+
+在桌上型街機上打造量子遊戲。先試玩範例，再讓電路改變畫面上的結果。PICO-8 範例透過 MicroQiskit 在本機模擬量測。
+
+</details>
+
+## Start here
+
+| I want to… | First step |
+| --- | --- |
+| Play | [Set up a local cartridge](docs/GETTING_STARTED.md) and try [Photon Runner](0UsefulExamples/photon_runner/README.md). |
+| Learn | Compare Photon Runner's persistent routes with [Qilin Remastered](0UsefulExamples/ex_qilin_remastered_/README.md) and its instant attacks. |
+| Create | [Build a two-level game](docs/CREATE_YOUR_FIRST_GAME.md) using a [design brief](templates/game/GAME_DESIGN_BRIEF.md). |
+| Work with AI | [Use a starter prompt and review each milestone](docs/AI_COLLABORATION_GUIDE.md). |
+| Contribute | [Check game and asset permissions](docs/GAME_LICENSE_GUIDE.md), then [prepare a pull request](docs/GAME_CONTRIBUTION_GUIDE.md). |
+
+For four-qubit play see [Quantum Orchard](0UsefulExamples/ex_quantum_orchard_/README.md).
+For two players see [Quantum Pong](0UsefulExamples/ex_qpong_pvp_/README.md).
+Start new work from the [Qilin framework](0UsefulExamples/qilin-game-framework/README.md).
+Read the [license map](LICENSE) before reusing code, art or audio.
+
+<details open>
+<summary>台灣正體中文</summary>
+
+### 從這裡開始
+
+| 我想要… | 第一步 |
+| --- | --- |
+| 試玩 | [準備本機卡匣](docs/GETTING_STARTED.md)，試玩 [Photon Runner](0UsefulExamples/photon_runner/README.md)。 |
+| 學習 | 比較 Photon Runner 持續生效的路線與 [Qilin Remastered](0UsefulExamples/ex_qilin_remastered_/README.md) 的即時攻擊。 |
+| 創作 | 填寫[遊戲設計簡報](templates/game/GAME_DESIGN_BRIEF.md)，跟著[雙關卡教學](docs/CREATE_YOUR_FIRST_GAME.md)動手做。 |
+| 與 AI 協作 | 使用[起始提示詞並逐步驗收](docs/AI_COLLABORATION_GUIDE.md)。 |
+| 貢獻作品 | [確認遊戲與素材授權](docs/GAME_LICENSE_GUIDE.md)，再[準備合併請求（PR）](docs/GAME_CONTRIBUTION_GUIDE.md)。 |
+
+四量子位元玩法請看 [Quantum Orchard](0UsefulExamples/ex_quantum_orchard_/README.md)，雙人玩法請看 [Quantum Pong](0UsefulExamples/ex_qpong_pvp_/README.md)。新作從 [Qilin 框架](0UsefulExamples/qilin-game-framework/README.md)開始。重用程式、美術或音訊前，先讀[授權範圍總覽](LICENSE)。
+
+</details>
+
+## Project history
+
 ![summary](https://user-images.githubusercontent.com/29524895/116581996-e7cd5180-a8e2-11eb-9f8c-9eb2a2d01344.png)
 
 ![logo_QArcade_new_light](https://user-images.githubusercontent.com/29524895/116025019-8032b000-a61d-11eb-9128-deb792fcc031.png)
-
-# QArcade
-
-A table-top arcade machine for quantum game developers, including open-sourcing the entire tutorials from coding to arcade schematics.
 
 ## Proposal presentations
 - [Pitching the idea](https://youtu.be/jsbgksutqb0) @2021/04/25
