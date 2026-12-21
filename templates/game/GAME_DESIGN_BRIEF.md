@@ -1,4 +1,8 @@
+<a name="english"></a>
+
 # <Working title> design brief
+
+[English](#english) · [台灣正體中文](#zh-tw)
 
 - Creator and intended players — <names, solo or multiplayer, experience>
 - One turn — <player action, measurement, visible consequence>
@@ -11,10 +15,23 @@
 - Sources — <original, reused and generated components, permission gaps>
 - Collaboration — <AI tasks, human reviewer, publication boundaries>
 
-<details open>
-<summary>台灣正體中文</summary>
+## Acceptance tests
 
-### 〈暫定名稱〉遊戲設計簡報
+| Starting state | Inputs | Expected display and state |
+| --- | --- | --- |
+| Empty grid | <run> | <baseline> |
+| Deterministic | <sequence> | <exact outcome> |
+| Sampled | <sequence and repeats> | <allowed outcomes> |
+| Failure | <sequence> | <feedback and recovery> |
+| Completion | <hold, release, restart> | <reset and no stray input> |
+
+---
+
+<a name="zh-tw"></a>
+
+# 〈暫定名稱〉遊戲設計簡報
+
+[English](#english) · [台灣正體中文](#zh-tw)
 
 - 創作者與目標玩家 — 〈姓名、單人或多人、經驗〉
 - 一回合 — 〈操作、量測、畫面反應〉
@@ -27,22 +44,7 @@
 - 來源 — 〈原創、重用、生成元件與缺少的許可〉
 - 協作 — 〈AI 工作、人工審查者、發布權限〉
 
-</details>
-
-## Acceptance tests
-
-| Starting state | Inputs | Expected display and state |
-| --- | --- | --- |
-| Empty grid | <run> | <baseline> |
-| Deterministic | <sequence> | <exact outcome> |
-| Sampled | <sequence and repeats> | <allowed outcomes> |
-| Failure | <sequence> | <feedback and recovery> |
-| Completion | <hold, release, restart> | <reset and no stray input> |
-
-<details open>
-<summary>台灣正體中文</summary>
-
-### 驗收測試
+## 驗收測試
 
 | 起始狀態 | 輸入 | 預期畫面與狀態 |
 | --- | --- | --- |
@@ -51,5 +53,3 @@
 | 取樣 | 〈順序及重複次數〉 | 〈允許結果〉 |
 | 失敗 | 〈順序〉 | 〈回饋與復原〉 |
 | 完成 | 〈按住、放開、重玩〉 | 〈重設且無多餘輸入〉 |
-
-</details>

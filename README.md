@@ -1,15 +1,12 @@
+<a name="english"></a>
+
 # QArcade
+
+[English](#english) · [台灣正體中文](#zh-tw)
 
 Build a quantum game for a tabletop arcade. Start with a playable example,
 then make a circuit change what happens on screen. The PICO-8 examples
 simulate measurements locally with MicroQiskit.
-
-<details open>
-<summary>台灣正體中文</summary>
-
-在桌上型街機上打造量子遊戲。先試玩範例，再讓電路改變畫面上的結果。PICO-8 範例透過 MicroQiskit 在本機模擬量測。
-
-</details>
 
 ## Start here
 
@@ -25,23 +22,6 @@ For four-qubit play see [Quantum Orchard](0UsefulExamples/ex_quantum_orchard_/RE
 For two players see [Quantum Pong](0UsefulExamples/ex_qpong_pvp_/README.md).
 Start new work from the [Qilin framework](0UsefulExamples/qilin-game-framework/README.md).
 Read the [license map](LICENSE) before reusing code, art or audio.
-
-<details open>
-<summary>台灣正體中文</summary>
-
-### 從這裡開始
-
-| 我想要… | 第一步 |
-| --- | --- |
-| 試玩 | [準備本機卡匣](docs/GETTING_STARTED.md)，試玩 [Photon Runner](0UsefulExamples/photon_runner/README.md)。 |
-| 學習 | 比較 Photon Runner 持續生效的路線與 [Qilin Remastered](0UsefulExamples/ex_qilin_remastered_/README.md) 的即時攻擊。 |
-| 創作 | 填寫[遊戲設計簡報](templates/game/GAME_DESIGN_BRIEF.md)，跟著[雙關卡教學](docs/CREATE_YOUR_FIRST_GAME.md)動手做。 |
-| 與 AI 協作 | 使用[起始提示詞並逐步驗收](docs/AI_COLLABORATION_GUIDE.md)。 |
-| 貢獻作品 | [確認遊戲與素材授權](docs/GAME_LICENSE_GUIDE.md)，再[準備合併請求（PR）](docs/GAME_CONTRIBUTION_GUIDE.md)。 |
-
-四量子位元玩法請看 [Quantum Orchard](0UsefulExamples/ex_quantum_orchard_/README.md)，雙人玩法請看 [Quantum Pong](0UsefulExamples/ex_qpong_pvp_/README.md)。新作從 [Qilin 框架](0UsefulExamples/qilin-game-framework/README.md)開始。重用程式、美術或音訊前，先讀[授權範圍總覽](LICENSE)。
-
-</details>
 
 ## Project history
 
@@ -64,12 +44,6 @@ Read the [license map](LICENSE) before reusing code, art or audio.
 - iR/Voi @ 交通大學
 - Haley @ UEIS (United Education International School)
 - Leo, YuChao, Willy @ 精誠高中
-
-## 量子街機
-我們是一群台灣南北，地球東西的量子人，在學習量子資訊的路上偶然相遇，相濡以沫。有感於自身學習量子電路之困頓經驗，希望藉由開發量子遊戲，降低國內中小學在量子教育上的興趣門檻、技術門檻、乃至經費門檻。量子電腦中關鍵的兩個概念：疊加(superposition)與纏結(entanglement)，對古典程式設計來說是全新的元素，我們期望藉由量子模擬模組 micro-Qiskit 與 Raspberry pi 微處理器的結合，提供開源教學素材，讓中小學教師、同學、乃至創客們也能享受使用量子電腦帶來的編程樂趣，進而與我們一起學習量子電腦及量子硬體。
-如果您有興趣，請與文森 Vincent 聯絡(wslu42@gmail.com)！
-
-註：本計畫前半部以[學生量子電腦交流會(SQCS)](https://discord.gg/KjWMRewQB2)名義同步投稿至Qiskit Hackathon Europe
 
 # Introducing QArcade: A coding friendly platform for quantum game developers
 
@@ -131,3 +105,31 @@ This licensing structure is preparatory and remains subject to final legal,
 contributor-ownership, and third-party review. See
 [`docs/LICENSE_AUDIT.md`](docs/LICENSE_AUDIT.md) and
 [`docs/LICENSE_STRATEGY.md`](docs/LICENSE_STRATEGY.md) for details.
+
+---
+
+<a name="zh-tw"></a>
+
+# QArcade 量子街機
+
+[English](#english) · [台灣正體中文](#zh-tw)
+
+在桌上型街機上打造量子遊戲。先試玩範例，再讓電路改變畫面上的結果。PICO-8 範例透過 MicroQiskit 在本機模擬量測。
+
+## 從這裡開始
+
+| 我想要… | 第一步 |
+| --- | --- |
+| 試玩 | [準備本機卡匣](docs/GETTING_STARTED.md#zh-tw)，試玩 [Photon Runner](0UsefulExamples/photon_runner/README.md)。 |
+| 學習 | 比較 Photon Runner 持續生效的路線與 [Qilin Remastered](0UsefulExamples/ex_qilin_remastered_/README.md#zh-tw) 的即時攻擊。 |
+| 創作 | 填寫[遊戲設計簡報](templates/game/GAME_DESIGN_BRIEF.md#zh-tw)，跟著[雙關卡教學](docs/CREATE_YOUR_FIRST_GAME.md#zh-tw)動手做。 |
+| 與 AI 協作 | 使用[起始提示詞並逐步驗收](docs/AI_COLLABORATION_GUIDE.md#zh-tw)。 |
+| 貢獻作品 | [確認遊戲與素材授權](docs/GAME_LICENSE_GUIDE.md#zh-tw)，再[準備合併請求（PR）](docs/GAME_CONTRIBUTION_GUIDE.md#zh-tw)。 |
+
+四量子位元玩法請看 [Quantum Orchard](0UsefulExamples/ex_quantum_orchard_/README.md)，雙人玩法請看 [Quantum Pong](0UsefulExamples/ex_qpong_pvp_/README.md)。新作從 [Qilin 框架](0UsefulExamples/qilin-game-framework/README.md)開始。重用程式、美術或音訊前，先讀[授權範圍總覽](LICENSE)。
+
+## 量子街機
+我們是一群台灣南北，地球東西的量子人，在學習量子資訊的路上偶然相遇，相濡以沫。有感於自身學習量子電路之困頓經驗，希望藉由開發量子遊戲，降低國內中小學在量子教育上的興趣門檻、技術門檻、乃至經費門檻。量子電腦中關鍵的兩個概念：疊加(superposition)與纏結(entanglement)，對古典程式設計來說是全新的元素，我們期望藉由量子模擬模組 micro-Qiskit 與 Raspberry pi 微處理器的結合，提供開源教學素材，讓中小學教師、同學、乃至創客們也能享受使用量子電腦帶來的編程樂趣，進而與我們一起學習量子電腦及量子硬體。
+如果您有興趣，請與文森 Vincent 聯絡(wslu42@gmail.com)！
+
+註：本計畫前半部以[學生量子電腦交流會(SQCS)](https://discord.gg/KjWMRewQB2)名義同步投稿至Qiskit Hackathon Europe

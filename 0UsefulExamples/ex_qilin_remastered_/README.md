@@ -1,4 +1,8 @@
+<a name="english"></a>
+
 # Qilin Remastered · Survival
+
+[English](#english) · [台灣正體中文](#zh-tw)
 
 Stop descending formations before they reach the eight binary addresses.
 Each matching formation scores one kill. Misses accumulate, and the game
@@ -69,3 +73,52 @@ the Lua section marker to a local copy.
 See [license scope and sources](LICENSE_SCOPE.md) and [notices](NOTICE) for
 original Qilin assets, framework changes, MicroQiskit and AI assistance.
 The game includes components with different reuse terms.
+
+---
+
+<a name="zh-tw"></a>
+
+# Qilin 重製版・生存模式
+
+[English](#english) · [台灣正體中文](#zh-tw)
+
+阻止敵方編隊抵達底部的八個二進位位址。每擊破一組編隊得一分。漏掉的編隊會累計，敵人也會逐漸加速。挑戰自己保存的最高分！
+
+## 操作
+
+從最右側的最低有效位元開始，角色標示目前選取的欄位。電路由下往上建立，最多三層。右側顯示按鍵提示，射擊結果會短暫出現在電路上方。
+
+| PICO-8 按鍵 | 動作 |
+| --- | --- |
+| 左／右 | 選擇量子位元 |
+| 短按 X／O | 放開時加入 X／H 閘。網頁版鍵盤預設以 Z 對應 O |
+| 按住 X 再按左／右 | 循環選擇 CNOT 目標，放開 X 確認，回到控制位元可取消 |
+| 上 | 量測並射擊一次，清空電路但保留游標位置 |
+| 下 | 清除選取的量子位元 |
+| O + X | 保留組合鍵 |
+| 暫停選單 | 重新開始（O 確認、X 取消），或切換敵人類型並開新局 |
+
+## 瞄準
+
+航道從左側 **111** 排到右側 **000**。每三根柱子表示一個位址，長柱為 1，短柱為 0。底部較亮的一列重複標示相同位址。空電路直接按上會射向 000。在起始欄短按 X 再射擊會射向 001。若要同時命中相連的 000 和 011，先短按 O，按住 X、按一下左、放開 X，再射擊。
+
+每次執行量測 16 次，出現至少 4 次的位址各發出一道雷射。所有啟動的航道必須與編隊完全相符。一次可擊破多組相同編隊。命中立即判定，雷射與六幀爆破只用於視覺回饋。沒有位址達標時不會發射。同一電路重複取樣也可能得到不同結果。
+
+預設為混合生存模式。暫停選單另有單體、Hada、Bell、GHZ 與隨機雙體練習。切換類型會重設當局分數，各類型共用最高分。
+
+## 判讀射擊結果
+
+- HIT +N 表示完全符合。光束停在最遠的命中編隊，敵人閃白三幀後爆破。
+- PARTIAL 表示只命中相連雙體的一端。光束停在該端，脈衝沿連線到黃色端點再返回。兩端需在同一次執行中擊中。
+- EXTRA 表示涵蓋整組編隊卻多射了其他航道。全部光束變暗、縮短至最多 44 像素並同步閃爍。請移除多餘航道。
+- MISS 表示完全沒對上。NO BEAM 表示沒有位址達到四次。
+
+命中效果優先。未命中時文字優先顯示 EXTRA，其他部分命中的雙體仍可出現脈衝。漏失統計計算逃脫的編隊數，不計算射偏的次數。
+
+## 卡匣
+
+本例使用 QArcade 單人 3Qv 控制器和內嵌 MicroQiskit。美術、封面、地圖、旗標、音效、音樂與編隊樣式來自[原版 Qilin](https://github.com/wslu42/qilin)。儲存庫內的原始檔沒有標頭。原生遊玩請使用另行匯出的卡匣，或在本機副本開頭加上 PICO-8 標準標頭、版本 32 和 Lua 區段標記。
+
+## 致謝與重用
+
+原版素材、框架修改、MicroQiskit 與 AI 協助情形請見[授權範圍與來源](LICENSE_SCOPE.md)和[聲明](NOTICE)。各元件適用的重用條款不同。

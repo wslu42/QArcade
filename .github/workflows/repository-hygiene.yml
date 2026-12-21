@@ -40,3 +40,5 @@ jobs:
         run: python3 -m unittest discover -s .github/scripts -p "test_*.py" -v
       - name: Check tracked files and game sources
         run: python3 .github/scripts/check_hygiene.py
+      - name: Check bilingual guides and portal links
+        run: python3 .github/scripts/check_languages.py

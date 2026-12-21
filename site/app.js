@@ -20,7 +20,11 @@ function controls(id){
   const keys=id==='4Qh'?'↑↓ / → / ←':'←→ / ↑ / ↓'
   return t('Select / fire or run / clear','選位／執行或射擊／清除')+'　'+keys+'　·　X → X　 Z → H　·　'+t('Hold X + select for CNOT','按住 X 並選位加入 CNOT')
 }
+function languageAnchor(){
+  return t('#english','#zh-tw')
+}
 function render(){
+  document.querySelectorAll('a[data-doc]').forEach(a=>a.hash=languageAnchor())
   document.documentElement.lang=zh?'zh-TW':'en'
   $('#lang').textContent=zh?'EN':'繁中'
   document.querySelectorAll('[data-zh]').forEach(el=>{
@@ -66,7 +70,7 @@ document.addEventListener('click',e=>{
   const id=e.target.closest('[data-game]')?.dataset.game
   if(!id)return
   $('#title').textContent=label(id)
-  $('#source').href=source(id)
+  $('#source').href=id==='qilin'?$('.guide').href:source(id)
   $('#keys').textContent=t('Click ▶ inside the player. ','點播放器內的 ▶ 開始。')+(id==='pong'?t('Press Z to start. ','按 Z 開始。'):'')+controls(id)
   const frame=document.createElement('iframe')
   frame.title=label(id)
