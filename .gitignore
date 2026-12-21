@@ -1,0 +1,16 @@
+# Local environments and credentials
+.env
+.env.*
+!.env.example
+!.env.sample
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.qilin-cache/
+.DS_Store
+Thumbs.db
+
+# Local playable exports. Do not hide source .p8 files or canonical previews.
+*.p8.png
+PLAY_*.p8

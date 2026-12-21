@@ -4,6 +4,15 @@ Thank you for helping build QArcade. This repository uses directory-level
 license scopes. Before contributing, read `LICENSE`, `NOTICE`, and the nearest
 `LICENSE_SCOPE.md` for every path you plan to change.
 
+## Git workflow
+
+Follow the [agent instructions](AGENTS.md) and [Git workflow](docs/GIT_WORKFLOW.md).
+Start from a freshly fetched base, publish a focused feature branch and use
+the [PR template](.github/pull_request_template.md) for review into main.
+Run the staged checks and task-specific tests before publishing. The
+repository hygiene check covers file conventions, not runtime correctness,
+rights clearance or approval to merge.
+
 ## General expectations
 
 - Submit only work you created or have the right to contribute.
