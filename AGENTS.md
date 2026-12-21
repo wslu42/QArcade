@@ -34,6 +34,18 @@ and the relevant layout, input and preview contracts.
 - Report branch, commit, changed paths, validation and gaps, remote status,
   PR URL and merge status. Verify remote results before claiming success.
 
+## PICO-8 capacity
+
+For new games, major features, engine profile changes or a tight fit, a
+one-line estimate of current tokens, change and remaining space is enough.
+Skip estimates for small edits. Below 7,200 develop normally. At 7,200–7,800
+watch headroom. Above 7,800 suggest ways to save space. These thresholds
+require no extra approval or CI gate.
+
+Keep tests and debug code out of production by default. Before release,
+measure the final cartridge's tokens, characters and compressed size in
+PICO-8. Resolve any hard-limit overflow before shipping (8,192 tokens max).
+
 ## Maintain bilingual creator documents
 
 Keep one Markdown file per topic. For the root README, five creator guides,

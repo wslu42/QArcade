@@ -7,6 +7,7 @@
 - Creator and intended players — <names, solo or multiplayer, experience>
 - One turn — <player action, measurement, visible consequence>
 - Base — <framework path, revision, variant and reason>
+- Token plan (optional) — <current + estimated change = total, remaining out of 8,192>
 - Constraints — <qubits, depth, bit order, shots, reserved buttons>
 - Layout — <128×128 regions, contrast, timing and feedback>
 - State — <what persists during editing, after Run and on reset>
@@ -36,6 +37,7 @@
 - 創作者與目標玩家 — 〈姓名、單人或多人、經驗〉
 - 一回合 — 〈操作、量測、畫面反應〉
 - 基底 — 〈框架路徑、版本、變體與理由〉
+- Token 預算（選填）— 〈目前用量＋預估增減＝總量，距離 8,192 還剩多少〉
 - 限制 — 〈量子位元數、深度、位元順序、量測次數、保留按鍵〉
 - 版面 — 〈128×128 區域、對比、時序與回饋〉
 - 狀態 — 〈編輯時、執行後、重設後保留的內容〉
