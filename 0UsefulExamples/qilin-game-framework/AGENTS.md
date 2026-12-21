@@ -82,6 +82,14 @@ Follow the framework-owned versus game-owned boundary documented in
 `docs/QILIN_AGENT_PREVIEW_WORKFLOW.md`. Do not add preview-only metadata or
 behavior to the cartridge.
 
+## Cartridge budget and tests
+
+Follow the root capacity guidance. Prefer external tests where practical.
+For native checks, inject instrumentation into temporary copies and split
+large suites into batches that fit. Keep gameplay intact. No per-function
+quota or fixed test reserve applies. Use tools/check_module_budget.py for
+token comparisons and verify the actual release build without probes.
+
 ## Creating derived game examples
 
 When asked to create a game based on this framework, do not copy this entire
