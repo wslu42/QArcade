@@ -4,6 +4,13 @@ Build a quantum game for a tabletop arcade. Start with a playable example,
 then make a circuit change what happens on screen. The PICO-8 examples
 simulate measurements locally with MicroQiskit.
 
+<details open>
+<summary>台灣正體中文</summary>
+
+在桌上型街機上打造量子遊戲。先試玩範例，再讓電路改變畫面上的結果。PICO-8 範例透過 MicroQiskit 在本機模擬量測。
+
+</details>
+
 ## Start here
 
 | I want to… | First step |
@@ -19,7 +26,22 @@ For two players see [Quantum Pong](0UsefulExamples/ex_qpong_pvp_/README.md).
 Start new work from the [Qilin framework](0UsefulExamples/qilin-game-framework/README.md).
 Read the [license map](LICENSE) before reusing code, art or audio.
 
-**第一次使用？** 從[本機試玩](docs/GETTING_STARTED.md)開始，再跟著[第一款遊戲教學](docs/CREATE_YOUR_FIRST_GAME.md)做出兩個關卡。想回饋作品，請先確認[授權範圍](docs/GAME_LICENSE_GUIDE.md)。
+<details open>
+<summary>台灣正體中文</summary>
+
+### 從這裡開始
+
+| 我想要… | 第一步 |
+| --- | --- |
+| 試玩 | [準備本機卡匣](docs/GETTING_STARTED.md)，試玩 [Photon Runner](0UsefulExamples/photon_runner/README.md)。 |
+| 學習 | 比較 Photon Runner 持續生效的路線與 [Qilin Remastered](0UsefulExamples/ex_qilin_remastered_/README.md) 的即時攻擊。 |
+| 創作 | 填寫[遊戲設計簡報](templates/game/GAME_DESIGN_BRIEF.md)，跟著[雙關卡教學](docs/CREATE_YOUR_FIRST_GAME.md)動手做。 |
+| 與 AI 協作 | 使用[起始提示詞並逐步驗收](docs/AI_COLLABORATION_GUIDE.md)。 |
+| 貢獻作品 | [確認遊戲與素材授權](docs/GAME_LICENSE_GUIDE.md)，再[準備合併請求（PR）](docs/GAME_CONTRIBUTION_GUIDE.md)。 |
+
+四量子位元玩法請看 [Quantum Orchard](0UsefulExamples/ex_quantum_orchard_/README.md)，雙人玩法請看 [Quantum Pong](0UsefulExamples/ex_qpong_pvp_/README.md)。新作從 [Qilin 框架](0UsefulExamples/qilin-game-framework/README.md)開始。重用程式、美術或音訊前，先讀[授權範圍總覽](LICENSE)。
+
+</details>
 
 ## Project history
 

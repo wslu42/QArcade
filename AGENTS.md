@@ -33,3 +33,26 @@ and the relevant layout, input and preview contracts.
   conflict that could overwrite user work. Report the specific risk.
 - Report branch, commit, changed paths, validation and gaps, remote status,
   PR URL and merge status. Verify remote results before claiming success.
+
+## Maintain bilingual creator documents
+
+Keep the root README onboarding section, the five creator guides linked there
+and templates/game in English followed by Taiwan Traditional Chinese.
+For each Markdown section use an open details block with a summary labelled
+台灣正體中文. Update both languages together. Share code blocks, commands
+and images. Keep identifiers, paths and URLs unchanged. In plain-text
+NOTICE templates translate only the instructions. Preserve legal originals
+and third-party notices verbatim. Check links, rendering and meaning in both
+languages before publication.
+
+<details open>
+<summary>台灣正體中文</summary>
+
+### 維護雙語創作者文件
+
+根目錄 README 的入門區、其中連結的五份創作者指南與 templates/game 均採英文在前、台灣正體中文在後。
+每節 Markdown 使用預設展開的 details 區塊，摘要標為「台灣正體中文」。兩種語言同步更新，
+共用程式碼區塊、指令與圖片。識別名稱、路徑與網址保持原樣。純文字 NOTICE 範本只翻譯填寫指引。
+法律文件與第三方聲明逐字保留原文。發布前檢查連結、顯示效果及雙語語意。
+
+</details>
