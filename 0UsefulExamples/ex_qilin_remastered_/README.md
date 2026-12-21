@@ -1,0 +1,45 @@
+# Qilin Remastered · Survival
+
+Stop descending formations before they reach the eight binary addresses.
+Each matching formation scores one kill. Misses accumulate, and the game
+continues as the enemies speed up. Beat your saved best across runs.
+
+## Play
+
+Use the PICO-8 buttons. The selected column starts on the right, at the
+least significant bit. Build from the bottom row toward the top.
+
+| Input | Action |
+| --- | --- |
+| Left / Right | Select a qubit |
+| Tap X / O | Append X / H on release |
+| Hold X, then Left / Right | Cycle the CNOT target. Release X to commit, or return to the control to cancel |
+| Up | Sample, fire once and clear the grid while keeping the cursor |
+| Down | Clear the selected qubit |
+| O + X | Reserved |
+| Pause menu | Restart (O confirms, X cancels), or change enemy family and start a new run |
+
+## Aim
+
+Read the lanes from **111** on the left to **000** on the right.
+Up alone hits 000. Tap X on the starting column and fire for 001.
+For a linked 000 and 011 pair, tap O, hold X, tap Left, release X and fire.
+
+Each run takes 16 samples. Every address with four or more samples gets
+a laser. A formation must match the entire set of active lanes exactly.
+One shot can destroy several identical formations. If no lane qualifies,
+the shot produces no beam. Sampling can change the outcome even when you
+repeat the same circuit.
+
+The game starts in mixed Survival. The pause menu also offers single,
+Hada, Bell, GHZ and random-pair practice families. Changing family resets
+the current score. The best score is shared across families.
+
+## Cartridge
+
+This example uses the QArcade single-player 3Qv Controller and embedded
+MicroQiskit. Art, label, map, flags, sounds, music and formation patterns
+come from the [original Qilin](https://github.com/wslu42/qilin).
+The repository source is headerless. For native play, use the separate
+PICO-8 export or prepend the standard PICO-8 header, version 32 and
+the Lua section marker to a local copy.
