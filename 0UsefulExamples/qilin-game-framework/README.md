@@ -159,9 +159,9 @@ The current controller iteration is documented in
 
 `framework/qilin_game_framework_3Qv_pvp.p8` provides two independent
 three-qubit, three-depth Controllers. Its `128 x 94` Response sits above a
-34-pixel control band composed of a `29 x 34` P1 Controller, `70 x 34` stacked
-Key Map, and `29 x 34` P2 Controller. P1 mirrors the Depth Index to the left;
-P2 keeps it on the right. Each player uses a separate PICO-8 player index and
+34-pixel control band composed of a `29 x 34` P2 Controller, `70 x 34` stacked
+Key Map, and `29 x 34` P1 Controller. P2 mirrors the Depth Index to the left;
+P1 keeps it on the right. Each player uses a separate PICO-8 player index and
 separate pending Controller state.
 
 See [`docs/QILIN_3QV_PVP_CONTRACT.md`](docs/QILIN_3QV_PVP_CONTRACT.md) for the

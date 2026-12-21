@@ -50,21 +50,24 @@ class GuidedOutputTest(unittest.TestCase):
             subprocess.run(command, check=True, text=True, capture_output=True)
 
             metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
+            names = metadata["layout_guides"]["label_names"]
+            self.assertEqual(names["controller_left"], "controller p2")
+            self.assertEqual(names["controller_right"], "controller p1")
             blocks = {
                 block["name"]: block
                 for block in metadata["layout_guides"]["blocks"]
             }
             self.assertEqual(
                 set(blocks),
-                {"controller_left", "controller_p2", "key_map", "response"},
+                {"controller_left", "controller_right", "key_map", "response"},
             )
             self.assertEqual(
                 blocks["controller_left"],
                 {"name": "controller_left", "x": 0, "y": 94, "w": 29, "h": 34},
             )
             self.assertEqual(
-                blocks["controller_p2"],
-                {"name": "controller_p2", "x": 99, "y": 94, "w": 29, "h": 34},
+                blocks["controller_right"],
+                {"name": "controller_right", "x": 99, "y": 94, "w": 29, "h": 34},
             )
             self.assertEqual(
                 blocks["key_map"],
