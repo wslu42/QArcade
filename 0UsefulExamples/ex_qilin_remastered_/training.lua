@@ -1,18 +1,30 @@
 -- requires dialogue tutorial
--- Qilin M2.2 acceptance cartridge. All overrides are local to this build.
+-- Campaign rows: id, title, left lane, right lane, circuit, prompt, briefing, expected effect.
 local init_game,play_game,draw_game=_init,_update,_draw
 local fire,place,erase=measure_circuit,try_add_gate,clear_qubit_gates
-local coach,box,lesson,held
+local welcome,coach,box,lesson,held
 local style={x=0,y=90,w=128,h=28,face=75,size=24,bg=0,edge=6,ink=7,voice=11,nextfx=12}
 
+local course=[[1|empty grid|7||---------|press ⬆️ to run the empty grid.|an empty grid sends all 16 shots to 000.
+2|flip bit|6||x--------|tap ❎ on q0. press ⬆️ to hit 001.|x flips a bit. q0 is the last bit on the right.
+3|clear|3||------x--|⬇️ clears q0. tap ⬅️ twice to q2. tap ❎ then ⬆️.|oops! clear my stray x. flip the first bit for 100.
+4|two lanes|6|7|h--------|tap 🅾️ on q0 for h. press ⬆️ to fire.|h splits the shots between 000 and 001. hit both.
+5|bell pair|4|7|hc1-------|tap 🅾️. hold ❎, tap ⬅️, release ❎. press ⬆️.|after h, cnot links q0 to q1. aim for 000 and 011.
+6|absorb|4|7|---------|press ⬆️ alone. watch the pulse return.|what if you hit only one end of the link?|partial
+6|sync|4|7|hc1-------|tap 🅾️. hold ❎, tap ⬅️, release ❎. press ⬆️.|the link absorbed it. hit both ends at once!
+7|extra|7||h--------|tap 🅾️ then ⬆️. watch both beams fade.|try h against just 000. an extra lane drains power.|extra
+7|exact|7||---------|fire the empty grid with ⬆️.|the grid cleared after firing. aim only at 000.
+8|test 1/3|5||---x-----|tap ⬅️ then ❎ then ⬆️.|three targets. take your time. first, hit 010.
+8|test 2/3|3|7|------h--|tap ⬅️ twice then 🅾️ then ⬆️.
+8|test 3/3|1|7|---hc2----|tap ⬅️ then 🅾️. hold ❎, tap ⬅️, release ❎. press ⬆️.]]
 local function validate(g,r)
- for q=1,3 do
-  for d=1,3 do
-   local want=q==1 and lesson.gates[d] or "-"
-   if g[q][d]!=want then return "fail" end
-  end
+ local code=""
+ for row in all(g) do
+  for gate in all(row) do code..=gate end
  end
- return r.shot=="hit" and "pass" or "sample"
+ if lesson[1]==8 and r=="hit" then return "pass" end
+ if code!=lesson[5] then return "fail" end
+ return r==(lesson[8] or "hit") and "pass" or "sample"
 end
 
 -- A modal consumes fresh presses. Practice uses the original controller.
@@ -24,14 +36,25 @@ end
 local function prepare()
  reset_controller()
  lesson=coach.steps[coach.i]
- enemies={{a=lesson.a,b=lesson.b,mask=lesson.mask,y=26,dy=0}}
+ local a,b=lesson[3],lesson[4]
+ if b=="" then b=nil end
+ lesson.mask=2^(7-a)+(b and 2^(7-b) or 0)
+ enemies={{a=a,b=b,mask=lesson.mask,y=26,dy=0}}
+ if lesson[1]==3 then grid[1][1]="x" end
  beam,message_timer,elapsed=0,0,0
  message=""
 end
 
 local function intro()
+ welcome=false
  prepare()
- speak(lesson.intro)
+ if lesson[7] then speak(lesson[7])
+ else
+  box=nil
+  qa_event(coach,"dialogue_complete")
+  qa_event(coach,"ready")
+  begin_input_handoff()
+ end
 end
 
 local function leave()
@@ -46,18 +69,19 @@ end
 
 function training_start()
  restart=false
- coach=qa_begin({
-  {name="flip bit",a=6,mask=2,gates={"x"},check=validate,
-   intro="welcome to qdav. i'm daedalus. flip the last bit to hit 001.",
-   hint="tap ❎ on q0 to flip it. press ⬆️ to fire."},
-  {name="bell pair",a=4,b=7,mask=9,gates={"h","c1"},check=validate,
-   intro="link 000 and 011. first use h on q0. then link q0 to q1 with cnot.",
-   hint="tap 🅾️ on q0 for h. hold ❎, tap ⬅️, release ❎. press ⬆️ to fire."}
- })
+ local steps={}
+ for line in all(split(course,"\n")) do
+  local l=split(line,"|")
+  l.check=validate
+  add(steps,l)
+ end
+ coach=qa_begin(steps)
  menuitem(1,"retry step",function() qa_event(coach,"restart") intro() end)
  menuitem(2,"exit training",leave)
  menuitem(3)
  intro()
+ welcome=true
+ speak("welcome to qdav. i'm daedalus. let's calibrate qilin.")
 end
 
 function _init()
@@ -80,7 +104,7 @@ function measure_circuit()
  if not coach then return fire() end
  qa_event(coach,"circuit_run",grid)
  fire_grid(enemies)
- qa_event(coach,"measurement_ready",{shot=result,counts=counts})
+ qa_event(coach,"measurement_ready",result)
  fresh_timer,blocked_timer=0,0
  message,message_timer=result=="hit" and "hit +1" or result,30
  if laser_mask!=0 then beam=7 sfx(2,2) end
@@ -104,14 +128,21 @@ function _update()
    qa_event(coach,"effect_complete")
    local msg="match the target bits."
    if coach.result=="pass" then
-    msg=coach.i==1 and "direct hit! now try a linked pair." or "both ends hit! training complete. next: survival."
+    if coach.i==#coach.steps then
+     msg="four of sixteen lights a lane. happy shooting!"
+    else
+     qa_event(coach,"dialogue_complete")
+     intro()
+     return
+    end
    elseif coach.result=="sample" then
     msg="correct circuit. sample again with ⬆️."
-   elseif coach.tries>=3 then msg=lesson.hint
-   elseif coach.tries==2 then msg="start at q0 on the right."
+   elseif coach.tries>=3 then msg=lesson[6]
+   elseif coach.tries==2 then msg="check the marked bit. q0 is on the right."
    elseif result=="partial" then msg="the link absorbed it. hit both ends at once."
    elseif result=="extra" then msg="extra lanes weaken the shot. match exactly."
    elseif result=="no beam" then msg="no lane reached four counts. try fewer gates."
+   elseif result=="miss" then msg="no overlap. check the target bits."
    elseif result=="hit" then msg="hit! now use the requested gates." end
    speak(msg)
   end
@@ -120,6 +151,7 @@ function _update()
  local advance=modal_confirm_pressed() and not held
  held=btn(4)
  if qa_read(box,advance) then
+  if welcome then welcome=false intro() return end
   qa_event(coach,"dialogue_complete")
   if coach.state=="complete" then leave()
   elseif coach.state=="intro" then intro()
@@ -127,7 +159,8 @@ function _update()
    local retry=coach.state=="retry" and coach.result=="sample"
    prepare()
    if retry then grid=coach.saved end
-   speak(retry and "same circuit. press ⬆️ to sample again." or lesson.hint,true)
+   if lesson[1]==8 and coach.tries<2 and not retry then box=nil
+   else speak(retry and "same circuit. press ⬆️ to sample again." or lesson[6],true) end
    qa_event(coach,"ready")
    begin_input_handoff()
   end
@@ -141,20 +174,23 @@ function _draw()
  pal(8,2)
  spr(112,86,1,5,1)
  pal()
- print("lesson 0"..coach.i,88,13,15)
- print(lesson.name,88,22,7)
- print("step  "..coach.i.."/2",88,31,6)
+ print("lesson 0"..(welcome and 0 or coach.state=="feedback" and coach.i==12 and coach.result=="pass" and 9 or lesson[1]),88,13,15)
+ print(lesson[2],88,22,7)
+ print("step "..coach.i.."/12",88,31,6)
  draw_feedback()
  draw_circuit()
- if coach.state=="practice" then
-  local d=grid[1][1]=="h" and coach.i==2 and 2 or 1
-  if coach.tries>=2 and cursor_q!=0 then qa_focus(107,73,9,8,phase,7) end
-  if grid[1][d]=="-" then
-   qa_focus(107,73-d*8,9,9,phase,15)
+ if coach.state=="practice" and box then
+  for j=1,9 do
+   if sub(lesson[5],j,j)!="-" then
+    local q=flr((j-1)/3)
+    local d=grid[q+1][1]=="h" and 2 or 1
+    qa_focus(107-q*8,73-d*8,9,9,phase,15)
+    break
+   end
   end
   for i=0,7 do
    if band(lesson.mask,2^(7-i))>0 then qa_focus(lane(i),119,8,8,phase,15) end
   end
  end
- qa_box(box)
+ if box then qa_box(box) else draw_key_hint() end
 end

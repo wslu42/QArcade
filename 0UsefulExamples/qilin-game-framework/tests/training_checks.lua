@@ -54,7 +54,7 @@ function _init()
  check(coach.state=="intro","intro")
  snap("intro")
  frame(16,40)
- check(coach.state=="practice" and input_handoff,"held confirm")
+ check(coach.state=="intro" and not welcome,"held confirm")
  frame(0)
  advance()
  check(grid[1][1]=="-","handoff")
@@ -78,54 +78,56 @@ function _init()
  check(coach.last=="gate_rejected","reject full")
  tap(8)
  check(coach.last=="qubit_cleared" and grid[1][1]=="-","clear")
+ tap(32)
  tap(4)
  frame(0,31)
  check(coach.state=="feedback" and coach.result=="fail","wrong")
  advance()
- tap(32)
- check(grid[1][1]=="x","x")
- tap(4)
- frame(0,31)
- check(coach.result=="pass","pass")
- advance()
- check(coach.i==2 and not coach.saved,"second")
- check(#box.p==1,"hint fits")
- tap(4)
- check(result=="partial" and enemies[1].pulse>0,"partial")
- frame(0,20)
- check(coach.state=="resolve","wait for pulse")
- frame(0,10)
- check(coach.state=="feedback" and not enemies[1].pulse,"pulse complete")
- advance()
- tap(16)
- snap("bell")
- frame(32) frame(33) frame(0)
- check(grid[1][2]=="c1","cnot")
- tap(4)
- frame(0,31)
- for j=1,8 do
-  if coach.result!="sample" then break end
+ for i=1,12 do
+  check(coach.i==i and coach.state=="practice","step "..i)
+  check(#qa_say(style,lesson[6],true).p==1,"prompt "..i)
+  if i>=10 then check(not box,"no prompts") end
+  if i==2 then tap(32)
+  elseif i==3 then tap(8) tap(1) tap(1) tap(32)
+  elseif i==4 or i==8 then tap(16)
+  elseif i==5 or i==7 or i==12 then
+   if i==12 then tap(1) end
+   tap(16)
+   if i==5 then snap("bell") end
+   frame(32) frame(33) frame(0)
+   check(grid[cursor_q+1][2]=="c"..(cursor_q+1),"cnot")
+  elseif i==10 then tap(1) tap(32)
+  elseif i==11 then tap(1) tap(1) tap(16) end
+  if i==2 then
+   local real=run_grid
+   run_grid=function() return blank_counts() end
+   tap(4)
+   run_grid=real
+   frame(0,31)
+   check(coach.result=="sample" and coach.tries==0,"sample distinct")
+   advance()
+   check(grid[1][1]=="x","grid restored")
+  end
+  for j=1,8 do
+   tap(4)
+   if i==6 then check(result=="partial" and enemies[1].pulse>0,"partial") end
+   frame(0,20)
+   check(coach.state=="resolve","wait for effect")
+   frame(0,11)
+   if coach.result!="sample" then break end
+   advance()
+  end
+  if i==8 then check(result=="extra","extra") end
+  check(coach.i==i+1 or i==12 and coach.result=="pass","passed "..i)
   advance()
-  tap(4)
-  frame(0,31)
  end
- check(coach.result=="pass" and killed==0 and missed==0 and best==initial and dget(0)==initial,"isolate")
- advance()
+ check(killed==0 and missed==0 and best==initial and dget(0)==initial,"isolate")
  check(not coach,"exit")
  frame(0,5)
  check(enemies[1].y>0,"motion restored")
  training_start()
  advance()
  tap(32)
- local real=run_grid
- -- Test-only fixture exercises the sampling retry branch.
- run_grid=function() return blank_counts() end
- tap(4)
- run_grid=real
- frame(0,31)
- check(coach.result=="sample" and coach.tries==0,"sample distinct")
- advance()
- check(grid[1][1]=="x","grid restored")
  qa_event(coach,"restart")
  intro()
  check(coach.i==1 and grid[1][1]=="-","restart step")
