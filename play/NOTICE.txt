@@ -5,7 +5,9 @@ All builds except Qilin use QArcade revision 9bd2cf61c10e073e4fdfd980773cfa70578
 https://github.com/wslu42/QArcade/tree/9bd2cf61c10e073e4fdfd980773cfa7057817505/0UsefulExamples/
 
 qilin    ex_qilin_remastered_/ex_qilin_remastered.p8
-         Unified layout, Git blob aca0fe9299ba43eaa63e3cedae4ec58750b06497
+         M2.5 at QArcade 97ef986e5e6a75e2bbfe6b337e547e7fb3f4fe10
+         Assemble with --dialogue --tutorial --adapter ../ex_qilin_remastered_/training.lua --native
+         from the framework directory using tools/assemble_modules.py.
 3Qv      qilin-game-framework/framework/qilin_game_framework_3Qv.p8
 4Qv      qilin-game-framework/framework/qilin_game_framework_4Qv.p8
 4Qh      qilin-game-framework/framework/qilin_game_framework_4Qh.p8
@@ -17,7 +19,7 @@ pong     ex_qpong_pvp_/ex_qpong_pvp.p8
 Web packaging adds a version 32 envelope to each source and a solid
 placeholder label to unlabeled carts. Game logic and assets are unchanged.
 Export each native copy with PICO-8 using -export play/<id>/index.html.
-Use PLAY_<id>.p8 for the local input, PLAY_qilin_portal.p8 for Qilin.
+Use PLAY_<id>.p8 for the local input, PLAY_M25.p8 for Qilin.
 Review the generated files, check the controller in a browser and publish
 only the named index.html and index.js pairs with their notices.
 
@@ -34,7 +36,7 @@ adaptation credits jpjacobs, https://stackoverflow.com/a/9080080 under
 https://creativecommons.org/licenses/by-sa/3.0/ (CC BY-SA 3.0).
 See play/qilin/NOTICE for original Qilin by Wen-Sen (Vincent), MIT,
 and the source scope for asset and simulator provenance.
-https://github.com/wslu42/QArcade/blob/9bd2cf61c10e073e4fdfd980773cfa7057817505/0UsefulExamples/ex_qilin_remastered_/LICENSE_SCOPE.md
+https://github.com/wslu42/QArcade/blob/97ef986e5e6a75e2bbfe6b337e547e7fb3f4fe10/0UsefulExamples/ex_qilin_remastered_/LICENSE_SCOPE.md
 
 OpenAI Codex assisted with portal code, illustrations, localization, web
 packaging and browser tests. Existing source-specific review caveats remain.

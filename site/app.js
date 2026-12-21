@@ -1,6 +1,6 @@
 const $=s=>document.querySelector(s)
 const games={
-  qilin:['Qilin Remastered','ex_qilin_remastered_','3Qv'],
+  qilin:['Qilin Remastered M2.5','ex_qilin_remastered_','3Qv'],
   photon:['Photon Runner','photon_runner','3Qv'],
   orchard:['Quantum Orchard','ex_quantum_orchard_','4Qv'],
   pong:['Quantum Pong','ex_qpong_pvp_','3Qv PVP']
@@ -71,7 +71,7 @@ document.addEventListener('click',e=>{
   if(!id)return
   $('#title').textContent=label(id)
   $('#source').href=id==='qilin'?$('.guide').href:source(id)
-  $('#keys').textContent=t('Click ▶ inside the player. ','點播放器內的 ▶ 開始。')+(id==='pong'?t('Press Z to start. ','按 Z 開始。'):'')+controls(id)
+  $('#keys').textContent=t('Click ▶ inside the player. ','點播放器內的 ▶ 開始。')+ (id==='qilin'?t('↑↓ choose a mode, Z to start or advance. ','↑↓ 選模式，按 Z 開始或繼續對話。'):id==='pong'?t('Press Z to start. ','按 Z 開始。'):'')+controls(id)
   const frame=document.createElement('iframe')
   frame.title=label(id)
   frame.allowFullscreen=true
