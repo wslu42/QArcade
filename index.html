@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QArcade · Quantum games</title>
+<link rel="stylesheet" href="site/style.css">
+<script defer src="site/art.js"></script>
+<script defer src="site/app.js"></script>
+</head>
+<body>
+<header><div class="wrap row">
+<a href="#home" class="brand"><svg viewBox="0 0 12 10" width="36" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M2 0h1v1H2zm7 0h1v1H9zM3 1h1v1h4V1h1v1h1v1h1v2h1v3h-2V6H9v2H3V6H2v2H0V5h1V3h1V2h1zm0 3v1h2V4zm4 0v1h2V4zM2 8h1v1h2v1H2zm7 0h1v2H7V9h2z"/></svg>QArcade</a>
+<nav><a href="#home" data-zh="街機館">Arcade</a><a href="#framework" data-zh="框架測試">Framework</a></nav>
+<button id="lang">繁中</button>
+</div></header>
+<main class="wrap">
+<section id="home">
+<div class="hero">
+<canvas id="sky" width="384" height="144" aria-hidden="true"></canvas>
+<div class="intro">
+<b data-zh="★ 精選遊戲">★ FEATURED GAME</b>
+<h1>QILIN</h1><strong>REMASTERED</strong>
+<p data-zh="用量子電路瞄準八條航道，在敵軍降落前擊破編隊。">Program your lasers with quantum gates. Match the falling formations before they land.</p>
+<button class="play" data-game="qilin" data-zh="▶　立即試玩">▶　Play now</button>
+<a class="guide" href="https://github.com/wslu42/QArcade/tree/main/0UsefulExamples/ex_qilin_remastered_" data-zh="玩法說明 ↗">How to play ↗</a>
+</div></div>
+<h2 data-zh="遊戲收藏">Game library</h2>
+<div class="grid" id="cards"></div>
+</section>
+<section id="framework" hidden>
+<b>QILIN / PICO-8</b>
+<h2 data-zh="框架測試">Framework lab</h2>
+<p data-zh="比較電路方向與深度。選擇框架試玩原生示範，或開啟採用此版型的遊戲。示意圖顯示電路區，遊戲可調整深度。">Compare circuit orientation and depth. Try the original demos or play a game built on each layout. Diagrams show the controller. Games can adjust its depth.</p>
+<div class="grid" id="layouts"></div>
+</section>
+<footer><a href="https://github.com/wslu42/QArcade" data-zh="儲存庫 ↗">GitHub ↗</a><a href="https://github.com/wslu42/QArcade/blob/main/docs/CREATE_YOUR_FIRST_GAME.md" data-zh="製作遊戲 ↗">Create a game ↗</a><a href="play/NOTICE.txt" data-zh="來源與授權">Credits &amp; licenses</a></footer>
+</main>
+<dialog aria-labelledby="title">
+<div class="row"><h2 id="title"></h2><button id="full" data-zh="全螢幕">Fullscreen</button><button id="close" aria-label="Close / 關閉">✕</button></div>
+<div id="screen"></div>
+<p id="keys"></p><a id="source" data-zh="操作與原始碼 ↗">Controls &amp; source ↗</a>
+</dialog>
+</body></html>
