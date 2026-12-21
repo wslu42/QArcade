@@ -8,6 +8,8 @@ Stop descending formations before they reach the eight binary addresses.
 Each matching formation scores one kill. Misses accumulate, and the game
 continues as the enemies speed up. Beat your saved best across runs.
 
+The key map sits below the Composer. See the [M2 training plan](PLAN.md#english) for upcoming features.
+
 ## Play
 
 Use the PICO-8 buttons. The selected column starts on the right, at the
@@ -83,6 +85,8 @@ The game includes components with different reuse terms.
 [English](#english) · [台灣正體中文](#zh-tw)
 
 阻止敵方編隊抵達底部的八個二進位位址。每擊破一組編隊得一分。漏掉的編隊會累計，敵人也會逐漸加速。挑戰自己保存的最高分！
+
+操作對照表位於電路編輯器下方。後續功能請見 [M2 訓練規劃](PLAN.md#zh-tw)。
 
 ## 操作
 

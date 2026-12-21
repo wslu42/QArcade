@@ -1,10 +1,11 @@
 QArcade web demos
 =================
 
-Web builds of the following QArcade sources at 9bd2cf61c10e073e4fdfd980773cfa7057817505
+All builds except Qilin use QArcade revision 9bd2cf61c10e073e4fdfd980773cfa7057817505
 https://github.com/wslu42/QArcade/tree/9bd2cf61c10e073e4fdfd980773cfa7057817505/0UsefulExamples/
 
 qilin    ex_qilin_remastered_/ex_qilin_remastered.p8
+         Unified layout, Git blob aca0fe9299ba43eaa63e3cedae4ec58750b06497
 3Qv      qilin-game-framework/framework/qilin_game_framework_3Qv.p8
 4Qv      qilin-game-framework/framework/qilin_game_framework_4Qv.p8
 4Qh      qilin-game-framework/framework/qilin_game_framework_4Qh.p8
