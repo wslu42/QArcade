@@ -63,3 +63,9 @@ come from the [original Qilin](https://github.com/wslu42/qilin).
 The repository source is headerless. For native play, use the separate
 PICO-8 export or prepend the standard PICO-8 header, version 32 and
 the Lua section marker to a local copy.
+
+## Credits and reuse
+
+See [license scope and sources](LICENSE_SCOPE.md) and [notices](NOTICE) for
+original Qilin assets, framework changes, MicroQiskit and AI assistance.
+The game includes components with different reuse terms.
