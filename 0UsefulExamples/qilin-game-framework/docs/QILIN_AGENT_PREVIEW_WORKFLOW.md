@@ -84,8 +84,8 @@ consume these layout values rather than reconstructing the former top-control
 and bottom-Response arrangement.
 
 The maintained PVP specialization deliberately uses a different shell:
-Response is `128 x 94`, followed by P1 Controller `29 x 34`, stacked Key Map
-`70 x 34`, and P2 Controller `29 x 34`. The renderer must parse both
+Response is `128 x 94`, followed by P2 Controller `29 x 34`, stacked Key Map
+`70 x 34`, and P1 Controller `29 x 34`. The renderer must parse both
 Controller tables and must not draw the inherited Mission/Operation Feedback
 metadata over the expanded Response. See `QILIN_3QV_PVP_CONTRACT.md`.
 

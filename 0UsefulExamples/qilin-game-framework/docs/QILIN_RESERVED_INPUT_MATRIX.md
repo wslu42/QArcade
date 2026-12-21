@@ -80,8 +80,13 @@ When two players share one QWERTY keyboard, recommend this `KEYCONFIG` layout:
 
 | Player | Directions | O | X |
 |---|---|---|---|
-| P1 / player index 0 | WASD | F | G |
-| P2 / player index 1 | Arrow keys | K | L |
+| P2 (left, index 1) | WASD | F | G |
+| P1 (right, index 0) | Arrow keys | N | M |
+
+The above is an optional native KEYCONFIG preset. The web demo uses
+EDSF with Q for H and W for X on the left, arrows with N/M or Z/X on
+the right. Only the PVP web shell swaps Q/W. Native defaults are W for H
+and Q for X.
 
 This separates the players into left and right keyboard zones while keeping
 each face-button pair adjacent for O+X and keeping X close enough for the

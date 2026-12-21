@@ -285,7 +285,7 @@ states={"000","001","010","011","100","101","110","111"}
 layout={
   controller_left={
     anchor="bottom_left",
-    player="p1",
+    player="p2",
     x=0,
     y=94,
     w=29,
@@ -324,7 +324,7 @@ layout={
   -- player-two controller remains anchored to the bottom right.
   controller={
     anchor="bottom_right",
-    player="p2",
+    player="p1",
     x=99,
     y=94,
     w=29,
@@ -377,11 +377,11 @@ layout={
         x=39,y=2,label_x=56
       },
       {
-        text="❎/a",action="x",
+        text="❎",action="x",
         x=2,y=13,symbol_x=19,symbol_y=12
       },
       {
-        text="🅾️/sf",action="h",
+        text="🅾️",action="h",
         x=39,y=13,symbol_x=56,symbol_y=12
       },
       {
@@ -1232,9 +1232,9 @@ end
 
 function draw_circuits()
   activate_player_state(1)
-  draw_controller(layout.controller_left,0)
+  draw_controller(layout.controller,0)
   activate_player_state(2)
-  draw_controller(layout.controller,1)
+  draw_controller(layout.controller_left,1)
   activate_player_state(1)
 end
 

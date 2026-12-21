@@ -4,13 +4,13 @@
 
 [English](#english) · [台灣正體中文](#zh-tw)
 
-The examples use Full. See [Full and Lite](../docs/MICROQISKIT_PROFILES.md#english) to compare profiles.
+Qilin Remastered ships with Lite. Use --profile full to reproduce the original engine. See [Full and Lite](../docs/MICROQISKIT_PROFILES.md#english) to compare profiles.
 
 Build a local Qilin cartridge from the framework directory.
 Use an unused output path. The assembler refuses overwrites.
 
 ```sh
-python tools/assemble_modules.py ../ex_qilin_remastered_/ex_qilin_remastered.p8 .qilin-cache/PLAY_M25.p8 --dialogue --tutorial --adapter ../ex_qilin_remastered_/training.lua --native
+python tools/assemble_modules.py ../ex_qilin_remastered_/ex_qilin_remastered.p8 .qilin-cache/PLAY_M25.p8 --dialogue --tutorial --profile lite --adapter ../ex_qilin_remastered_/training.lua --native
 pico8 -run .qilin-cache/PLAY_M25.p8
 ```
 
@@ -83,14 +83,13 @@ probe. It assumes the standard INFO layout. Use trusted local inputs only.
 
 ```sh
 python -m unittest discover -s tests -v
-python tools/check_module_budget.py /path/to/pico8 ../ex_qilin_remastered_/ex_qilin_remastered.p8 --adapter ../ex_qilin_remastered_/training.lua --limit 7503
+python tools/check_module_budget.py /path/to/pico8 ../ex_qilin_remastered_/ex_qilin_remastered.p8 --profile lite --adapter ../ex_qilin_remastered_/training.lua --limit 7091
 ```
 
-Measured on this branch against Qilin Survival. Core 5,367 tokens,
-Dialogue +531, Director +314, both 6,212, M2.5 build 7,503 of 8,192.
-The game-specific campaign and menu use 1,291 tokens. The build exceeds the
-7,200 design target by 303 and leaves 689 tokens. The native PNG export
-reports 39,712 code bytes and 13,161 compressed bytes. Check limits again
+Measured on this branch against Qilin Survival. Core 4,955 tokens,
+Dialogue +531, Director +314, both 5,800, M2.5 build 7,091 of 8,192.
+The game-specific campaign and menu use 1,291 tokens. The build leaves 1,101 tokens. The native PNG export
+reports 38,180 code bytes and 12,814 compressed bytes. Check limits again
 after asset or code changes.
 
 <a name="zh-tw"></a>
@@ -99,12 +98,12 @@ after asset or code changes.
 
 [English](#english) · [台灣正體中文](#zh-tw)
 
-範例預設使用 Full。版本比較請見 [Full 與 Lite](../docs/MICROQISKIT_PROFILES.md#zh-tw)。
+Qilin Remastered 發行版使用 Lite。若要還原完整引擎，請改用 --profile full。版本比較請見 [Full 與 Lite](../docs/MICROQISKIT_PROFILES.md#zh-tw)。
 
 在框架目錄執行以下指令，產生含三種模式的本機 Qilin 卡匣。請使用新檔名，組裝工具拒絕覆寫。
 
 ```sh
-python tools/assemble_modules.py ../ex_qilin_remastered_/ex_qilin_remastered.p8 .qilin-cache/PLAY_M25.p8 --dialogue --tutorial --adapter ../ex_qilin_remastered_/training.lua --native
+python tools/assemble_modules.py ../ex_qilin_remastered_/ex_qilin_remastered.p8 .qilin-cache/PLAY_M25.p8 --dialogue --tutorial --profile lite --adapter ../ex_qilin_remastered_/training.lua --native
 pico8 -run .qilin-cache/PLAY_M25.p8
 ```
 
@@ -164,9 +163,9 @@ restart 重試當前步驟，exit 離開。遊戲管理時間、操作權、計�
 
 ```sh
 python -m unittest discover -s tests -v
-python tools/check_module_budget.py /path/to/pico8 ../ex_qilin_remastered_/ex_qilin_remastered.p8 --adapter ../ex_qilin_remastered_/training.lua --limit 7503
+python tools/check_module_budget.py /path/to/pico8 ../ex_qilin_remastered_/ex_qilin_remastered.p8 --profile lite --adapter ../ex_qilin_remastered_/training.lua --limit 7091
 ```
 
-本分支實測 Survival 核心 5,367 tokens、對話 +531、教學控制器 +314、兩者合計 6,212，
-加上課程、選單與整合程式 1,291，共 7,503／8,192。比設計目標多 303，剩餘 689 tokens。
-原生 PNG 卡匣程式碼 39,712 位元組，壓縮後 13,161 位元組。修改後請重新量測。
+本分支實測 Survival 核心 4,955 tokens、對話 +531、教學控制器 +314、兩者合計 5,800，
+加上課程、選單與整合程式 1,291，共 7,091／8,192。剩餘 1,101 tokens。
+原生 PNG 卡匣程式碼 38,180 位元組，壓縮後 12,814 位元組。修改後請重新量測。

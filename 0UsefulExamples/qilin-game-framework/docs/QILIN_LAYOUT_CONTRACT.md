@@ -334,13 +334,13 @@ the remaining 34-pixel band as three edge-to-edge blocks:
 
 | Block | Origin | Size | Bounds |
 |---|---:|---:|---:|
-| P1 Controller | `(0,94)` | `29 x 34` | `x=0..28, y=94..127` |
+| P2 Controller | `(0,94)` | `29 x 34` | `x=0..28, y=94..127` |
 | Key Map | `(29,94)` | `70 x 34` | `x=29..98, y=94..127` |
-| P2 Controller | `(99,94)` | `29 x 34` | `x=99..127, y=94..127` |
+| P1 Controller | `(99,94)` | `29 x 34` | `x=99..127, y=94..127` |
 
 Both Controllers contain three qubits and three depths, with visible `7 x 7`
-cells on an 8-pixel pitch. P1 declares `anchor="bottom_left"` and places Depth
-Index at the far left. P2 declares `anchor="bottom_right"` and places Depth
+cells on an 8-pixel pitch. P2 declares `anchor="bottom_left"` and places Depth
+Index at the far left. P1 declares `anchor="bottom_right"` and places Depth
 Index at the far right. Qubit Index and Qubit Selector remain below both
 grids. The mirror changes label placement only; q0 remains q0 and both cursors
 initialize to it.

@@ -314,6 +314,8 @@ class PvpFrameworkContractTest(unittest.TestCase):
              layout["controller"]["x"], layout["controller"]["w"]),
             (0, 29, 29, 70, 99, 29),
         )
+        self.assertEqual(layout["controller_left"]["player"], "p2")
+        self.assertEqual(layout["controller"]["player"], "p1")
         self.assertEqual(layout["controller_left"]["anchor"], "bottom_left")
         self.assertEqual(layout["controller"]["anchor"], "bottom_right")
         for required in ("128 x 94", "29 x 34", "70 x 34", "P1", "P2"):

@@ -38,8 +38,8 @@ controls a compact instrument rather than the dominant screen content.
 
 The maintained `qilin_game_framework_3Qv_pvp.p8` is a deliberate multiplayer
 specialization rather than a sixth single-player block arrangement. It gives
-Response `128 x 94` pixels, then divides the final 34 rows into P1 Controller
-`29 x 34`, Key Map `70 x 34`, and P2 Controller `29 x 34`. Mission and
+Response `128 x 94` pixels, then divides the final 34 rows into P2 Controller
+`29 x 34`, Key Map `70 x 34`, and P1 Controller `29 x 34`. Mission and
 Operation Feedback are not drawn in that shell. See
 [Qilin 3Qv PVP Contract](QILIN_3QV_PVP_CONTRACT.md).
 
@@ -175,17 +175,22 @@ For two players sharing a QWERTY keyboard, the framework-recommended
 
 | Player | Directions | O | X |
 |---|---|---|---|
-| P1 (`player_index=0`) | WASD | F | G |
-| P2 (`player_index=1`) | Arrow keys | K | L |
+| P2 (left, index 1) | WASD | F | G |
+| P1 (right, index 0) | Arrow keys | N | M |
 
-The left/right separation reduces hand collisions, and adjacent F/G and K/L
+The above is an optional native KEYCONFIG preset. The web demo uses
+EDSF with Q for H and W for X on the left, arrows with N/M or Z/X on
+the right. Only the PVP web shell swaps Q/W. Native defaults are W for H
+and Q for X.
+
+The left/right separation reduces hand collisions, and adjacent F/G and N/M
 make the reserved O+X chord practical. This is documentation for host setup,
 not a reason to poll those letters directly in the cartridge.
 
 The maintained PVP cartridge demonstrates the portable implementation:
 independent three-qubit/three-depth grids and pending input state are read
 through player indices 0 and 1. Its compact center Key Map shows P1 button
-symbols alongside short P2 default-keyboard hints, then draws the same X, H,
+symbols alongside short P2 keyboard hints, then draws the same X, H,
 and CNOT notation used inside both Controllers. Those artwork hints do not
 override the recommended `KEYCONFIG` preset above.
 

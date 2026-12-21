@@ -58,14 +58,17 @@ PICO-8 `KEYCONFIG` for remapping. Raw/devkit keyboard input is optional only;
 never require it or use it to replace the portable Controller contract.
 Multiplayer modal handoff waits for every player's standard buttons to be up.
 When player-facing setup guidance is useful, recommend the shared-keyboard
-`KEYCONFIG` preset P1=`WASD + F(O)/G(X)` and
-P2=`Arrows + K(O)/L(X)`. Treat it as host configuration, never as hard-coded
+`KEYCONFIG` preset P1=`Arrows + N(O)/M(X)` and
+P2=`WASD + F(O)/G(X)`. Treat it as host configuration, never as hard-coded
 cartridge input.
+
+For the web demo show P2 left (EDSF, Q for H, W for X) and P1 right
+(arrows, N/M or Z/X). Keep the Q/W swap in the web host only.
 
 The maintained PVP specialization is
 `framework/qilin_game_framework_3Qv_pvp.p8`. It uses a `128 x 94` Response and
-a `29 + 70 + 29` pixel lower band containing P1 Controller, stacked Key Map,
-and P2 Controller. P1's explicit `bottom_left` anchor mirrors only the
+a `29 + 70 + 29` pixel lower band containing P2 Controller, stacked Key Map,
+and P1 Controller. P2's explicit `bottom_left` anchor mirrors only the
 Depth-Index side; it is an exception to the single-player bottom-right rule.
 Do not render the inherited Mission or Operation Feedback tables in this PVP
 shell. Preserve separate grids, cursors, held/release histories, and pending
@@ -143,7 +146,7 @@ internal `q0` (`cursor_q=0`); do not substitute the last qubit or a visual
 row/column index.
 Maintained single-player Controllers declare `anchor="bottom_right"`; the complete grid and
 label group must remain anchored to the Controller's lower-right corner.
-The PVP P1 Controller is the documented `bottom_left` mirror exception.
+The PVP P2 Controller is the documented `bottom_left` mirror exception.
 Whenever `num_qubits`, `circuit_depth`, cell dimensions, or grid pitch changes,
 recalculate Qubit Index, Qubit Selector, and Depth Index from the occupied grid
 bounds. Run the layout parser tests; they enforce the orientation-specific

@@ -29,8 +29,8 @@ MISSION_LEFT_LINE_WIDTH = 2
 
 DISPLAY_NAMES = {
     "controller": "controller",
-    "controller_left": "controller p1",
-    "controller_p2": "controller p2",
+    "controller_left": "controller p2",
+    "controller_right": "controller p1",
     "key_map": "key map",
     "operation_feedback": "feedback",
     "mission": "mission",
@@ -53,7 +53,7 @@ def _layout_blocks(layout: dict[str, Any]) -> list[dict[str, int | str]]:
                 "h": int(controller_left["h"]),
             },
             {
-                "name": "controller_p2",
+                "name": "controller_right",
                 "x": int(controller["x"]),
                 "y": int(controller["y"]),
                 "w": int(controller["w"]),
@@ -170,6 +170,16 @@ def _draw_scaled_label(
     image.alpha_composite(label, (min(max(x, 0), max_x), min(max(y, 0), max_y)))
 
 
+def _display_names(layout: dict[str, Any]) -> dict[str, str]:
+    labels = DISPLAY_NAMES.copy()
+    if "controller_left" in layout:
+        for key, field in (("controller_left", "controller_left"), ("controller_right", "controller")):
+            player = layout[field].get("player")
+            if player:
+                labels[key] = f"controller {player}"
+    return labels
+
+
 def _add_output_layout_guides(
     image: Image.Image,
     layout: dict[str, Any],
@@ -182,6 +192,7 @@ def _add_output_layout_guides(
     draw = ImageDraw.Draw(image)
     guide_color = PICO8_PALETTE[GUIDE_COLOR_INDEX]
     text_color = PICO8_PALETTE[LABEL_COLOR_INDEX]
+    labels = _display_names(layout)
     for block in blocks:
         box = _draw_output_box(
             draw,
@@ -207,7 +218,7 @@ def _add_output_layout_guides(
             image,
             x=label_x,
             y=label_y,
-            text=DISPLAY_NAMES.get(str(block["name"]), str(block["name"])),
+            text=labels.get(str(block["name"]), str(block["name"])),
             color=text_color,
         )
     return blocks
@@ -266,7 +277,7 @@ class GuidedRenderSession(render_preview.RenderSession):
             "enabled": True,
             "labels_enabled": True,
             "label_scale": LABEL_SCALE,
-            "label_names": DISPLAY_NAMES,
+            "label_names": _display_names(metadata["normalized_layout"]),
             "mission_left_line_width": MISSION_LEFT_LINE_WIDTH,
             "draw_stage": "after_scaling",
             "output_line_width": OUTPUT_LINE_WIDTH,

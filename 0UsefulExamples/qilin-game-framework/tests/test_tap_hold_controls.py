@@ -171,8 +171,8 @@ class TapHoldControlContractTest(unittest.TestCase):
         self.assertIn("btnp(3,player_id)", source)
         self.assertIn("player_states[1]", source)
         self.assertIn("player_states[2]", source)
-        self.assertIn("draw_controller(layout.controller_left,0)", source)
-        self.assertIn("draw_controller(layout.controller,1)", source)
+        self.assertIn("draw_controller(layout.controller,0)", source)
+        self.assertIn("draw_controller(layout.controller_left,1)", source)
         self.assertIn("function any_mode_chord_down()", source)
 
     def test_classical_face_button_actions_are_documented_as_chord_safe(self) -> None:

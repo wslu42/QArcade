@@ -17,6 +17,11 @@ const base='https://github.com/wslu42/QArcade/tree/main/0UsefulExamples/'
 const label=id=>games[id]?.[0]||(id==='pvp'?'3Qv PVP':id)
 const source=id=>base+(games[id]?.[1]||'qilin-game-framework/framework/qilin_game_framework_'+(id==='pvp'?'3Qv_pvp':id)+'.p8')
 function controls(id){
+  if(id==='pvp')return [
+    t('Left · 2P    S/F select · E run · D clear · Q = H · W = X','左側 2P　S/F 選位 · E 執行 · D 清除 · Q 放 H · W 放 X'),
+    t('Right · 1P    ←/→ select · ↑ run · ↓ clear · N/Z = H · M/X = X','右側 1P　←/→ 選位 · ↑ 執行 · ↓ 清除 · N/Z 放 H · M/X 放 X'),
+    t('CNOT · Hold W (2P) or M/X (1P), select a target and release.','CNOT　按住 W（2P）或 M/X（1P），選好目標後放開。')
+  ].join('\n')
   const keys=id==='4Qh'?'↑↓ / → / ←':'←→ / ↑ / ↓'
   return t('Select / fire or run / clear','選位／執行或射擊／清除')+'　'+keys+'　·　X → X　 Z → H　·　'+t('Hold X + select for CNOT','按住 X 並選位加入 CNOT')
 }
@@ -36,28 +41,50 @@ function render(){
   document.querySelectorAll('.card').forEach(el=>illustrate(el.firstChild,el.dataset.game))
   $('#layouts').innerHTML=Object.entries(variants).map(([id,[n,d,list]])=>
     `<article><b>${label(id)} · ${id==='4Qh'?t('Horizontal','橫向'):t('Vertical','縱向')} · ${t('Depth ','深度 ')}${d}</b>
-    <canvas width="180" height="76" id="${id}"></canvas>
+    ${layoutDiagram(id,n,d)}
     <a href="${source(id)}">${t('Source','原始碼')} ↗</a><p>${controls(id)}</p>
     <button class="play" data-game="${id}">▶ ${t('Test','測試')} ${label(id)}</button>
     <p>${list.length?t('Games','對應遊戲'):t('No linked game yet','目前沒有對應遊戲')}</p>
     ${list.map(key=>'<button data-game="'+key+'">▶ '+label(key)+'</button>').join('')}</article>`).join('')
-  for(const [id,[n,d]] of Object.entries(variants)){
-    const c=document.getElementById(id).getContext('2d'), horizontal=id==='4Qh'
-    c.font='9px monospace'
-    for(const center of id==='pvp'?[47,133]:[90]){
-      for(let i=0;i<n;i++){
-        const x=horizontal?center-30:center-10*n+i*20
-        const y=horizontal?12+i*15:60
-        c.fillStyle='#fff5df'
-        c.fillText('Q'+(n-i-1),horizontal?x-14:x+2,horizontal?y+8:74)
-        for(let j=0;j<d;j++){
-          c.fillStyle=i===n-1&&!j?'#54f4cb':'#69558b'
-          c.fillRect(horizontal?x+20*j:x,horizontal?y:y-12*j-8,17,10)
-        }
-      }
+}
+function layoutDiagram(id,n,depth){
+  const dual=id==='pvp', horizontal=id==='4Qh'
+  const title=label(id)+' · '+t('Screen layout','畫面配置')
+  const box=(x,y,w,h,fill,stroke='#6482a7')=>
+    `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" stroke="${stroke}" stroke-width=".36"/>`
+  const text=(x,y,value,size=4,color='#dcecff')=>
+    `<text x="${x}" y="${y}" font-size="${size}" fill="${color}">${value}</text>`
+  const h=dual?94:78, rows=n===4?4:2
+  let svg=box(0,0,128,h,'#101b35')+text(64,6,'RESPONSE · GAMEPLAY',4.3,'#c3d9ff')
+  for(let i=0;i<2**n;i++){
+    const x=4+i%4*30.7, pitch=(h-18)/rows, y=12+Math.floor(i/4)*pitch
+    svg+=box(x,y,27.2,pitch-3.5,'#1d344f','#45688f')
+    svg+=text(x+13.6,y+(pitch-3.5)/2,i.toString(2).padStart(n,'0'),4,'#88c7ff')
+  }
+  function grid(x,w,name){
+    const cols=horizontal?depth:n, lines=horizontal?n:depth
+    svg+=box(x,h,w,128-h,'#25324b','#9bb9ef')
+    svg+=text(x+w/2,h+5,name,dual?3.7:4)
+    const pitch=dual?7:7.2
+    for(let r=0;r<lines;r++)for(let c=0;c<cols;c++){
+      const left=x+(w-cols*pitch)/2, top=h+9+(119-h-lines*pitch)/2
+      svg+=box(left+c*pitch+.6,top+r*pitch+.6,pitch-1.2,pitch-1.2,(r+c)%2?'#3e5173':'#59799e','none')
     }
   }
+  if(dual){
+    grid(0,29,'2P · 3×3')
+    grid(99,29,'1P · 3×3')
+    svg+=box(29,94,70,34,'#1b263c')+text(64,101,'KEY MAP')
+    svg+=text(64,111,'2P   E D S F   Q W',3.9,'#9bd5ff')+text(64,120,'1P   ↑ ↓ ← →   N M',3.9,'#9bd5ff')
+  }else{
+    svg+=box(0,78,86,26,'#162c3a')+text(43,91,'MISSION',4.5)
+    svg+=box(0,104,86,6,'#263040')+text(43,107,'FEEDBACK',3.5)
+    svg+=box(0,110,86,18,'#1b263c')+text(43,119,'KEY MAP')
+    grid(86,42,n+'Q × '+depth+(horizontal?' →':' ↑'))
+  }
+  return `<svg class="layout" viewBox="-.25 -.25 128.5 128.5" role="img" aria-label="${title}" text-anchor="middle" dominant-baseline="central">${svg}</svg>`
 }
+
 function route(){
   const lab=location.hash==='#framework'
   $('#home').hidden=lab
@@ -71,7 +98,7 @@ document.addEventListener('click',e=>{
   if(!id)return
   $('#title').textContent=label(id)
   $('#source').href=id==='qilin'?$('.guide').href:source(id)
-  $('#keys').textContent=t('Click ▶ inside the player. ','點播放器內的 ▶ 開始。')+ (id==='qilin'?t('↑↓ choose a mode, Z to start or advance. ','↑↓ 選模式，按 Z 開始或繼續對話。'):id==='pong'?t('Press Z to start. ','按 Z 開始。'):'')+controls(id)
+  $('#keys').textContent=t('Click ▶ inside the player. ','點播放器內的 ▶ 開始。')+(id==='pvp'?'\n':id==='qilin'?t('↑↓ choose a mode, Z to start or advance. ','↑↓ 選模式，按 Z 開始或繼續對話。'):id==='pong'?t('Press Z to start. ','按 Z 開始。'):'')+controls(id)
   const frame=document.createElement('iframe')
   frame.title=label(id)
   frame.allowFullscreen=true

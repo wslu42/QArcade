@@ -84,12 +84,15 @@ cartridge logic; players remap those buttons with PICO-8 `KEYCONFIG`. Treat
 raw/devkit keyboard input as an optional fallback only. Shared modal handoff
 must wait until both players release every standard button.
 The recommended shared-keyboard `KEYCONFIG` preset is
-P1=`WASD + F(O)/G(X)` and P2=`Arrows + K(O)/L(X)`. Present it only as host
+P1=`Arrows + N(O)/M(X)` and P2=`WASD + F(O)/G(X)`. Present it only as host
 setup guidance; cartridge code continues to poll player-indexed buttons.
 
+For the web demo show P2 left (EDSF, Q for H, W for X) and P1 right
+(arrows, N/M or Z/X). Keep the Q/W swap in the web host only.
+
 The maintained `qilin_game_framework_3Qv_pvp.p8` specialization uses a taller
-`128 x 94` Response above a `29 + 70 + 29` pixel control band. P1 is a
-bottom-left mirror with Depth Index on the far left; P2 is bottom-right with
+`128 x 94` Response above a `29 + 70 + 29` pixel control band. P2 is a
+bottom-left mirror with Depth Index on the far left; P1 is bottom-right with
 Depth Index on the far right. Both Controllers are `29 x 34`, three-qubit,
 three-depth devices, and the center `70 x 34` Key Map stacks Run/Clear, X/H,
 and CNOT across three rows. See `../docs/QILIN_3QV_PVP_CONTRACT.md` before
@@ -141,7 +144,7 @@ labels are structural grid extensions, so their fixed adjacency must be
 recalculated and tested whenever qubit count, circuit depth, cell size, or
 pitch changes.
 
-The PVP P1 Controller is the deliberate exception: it declares
+The PVP P2 Controller is the deliberate exception: it declares
 `anchor="bottom_left"` so the two Controller shells mirror one another. This
 does not change the single-player anchor contract.
 

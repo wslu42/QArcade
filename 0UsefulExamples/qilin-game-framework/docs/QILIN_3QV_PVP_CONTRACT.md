@@ -21,9 +21,9 @@ three-block control band:
 | Block | Origin | Size | Inclusive bounds |
 |---|---:|---:|---:|
 | Response | `(0,0)` | `128 x 94` | `x=0..127, y=0..93` |
-| P1 Controller | `(0,94)` | `29 x 34` | `x=0..28, y=94..127` |
+| P2 Controller | `(0,94)` | `29 x 34` | `x=0..28, y=94..127` |
 | Key Map | `(29,94)` | `70 x 34` | `x=29..98, y=94..127` |
-| P2 Controller | `(99,94)` | `29 x 34` | `x=99..127, y=94..127` |
+| P1 Controller | `(99,94)` | `29 x 34` | `x=99..127, y=94..127` |
 
 The widths sum exactly to 128 pixels. Mission and Operation Feedback tables
 remain in the cartridge only as inherited compatibility metadata; `_draw()`
@@ -35,16 +35,16 @@ Both players have three qubits and three circuit depths. Cells occupy `7 x 7`
 visible pixels on an 8-pixel pitch. The source layout records the inclusive
 cell extent as `cell_w=6` and `cell_h=6`.
 
-- P1 uses `layout.controller_left`, `anchor="bottom_left"`, and
-  `player="p1"`. Its Depth Index is on the far left.
-- P2 uses `layout.controller`, `anchor="bottom_right"`, and `player="p2"`.
+- P2 uses `layout.controller_left`, `anchor="bottom_left"`, and
+  `player="p2"`. Its Depth Index is on the far left.
+- P1 uses `layout.controller`, `anchor="bottom_right"`, and `player="p1"`.
   Its Depth Index is on the far right.
 - Qubit Index and the pixel-caret Qubit Selector sit below each grid.
 - Mirroring changes the label side, not internal qubit meaning or circuit
   compilation order.
 - Both cursors initialize to internal `q0`.
 
-The P1 bottom-left anchor is an explicit PVP exception. The maintained
+The P2 bottom-left anchor is an explicit PVP exception. The maintained
 single-player Controllers continue to use the canonical bottom-right anchor.
 
 ## Player state and input
@@ -69,22 +69,22 @@ belong to PICO-8 `KEYCONFIG`, not hard-coded raw keyboard reads.
 The center Key Map is a three-row, stacked layout and reuses the same code-drawn
 gate symbols as the Controllers:
 
-1. Run: `Up/e`; Clear: `Down/d`.
-2. X: `X/a` plus the circled-plus X glyph; H: `O/sf` plus the H glyph.
-3. Hold-X plus the qubit axis, followed by the CNOT control/target glyph.
+1. Run and clear use Up and Down (E and D for P2).
+2. X and O place X and H respectively. The web export also shows key hints.
+3. Hold X and select a target for CNOT.
 
-Here `Up`, `Down`, `X`, and `O` refer to the P1 PICO-8 button symbols; the
-letters after the slash show the compact P2 default-keyboard hints used by the
-cartridge artwork. They are display hints only. The recommended shared-keyboard
-remap remains P1=`WASD + F(O)/G(X)` and P2=`Arrows + K(O)/L(X)` when a custom
-`KEYCONFIG` is desired.
+On the web P2 sits left (S/F select, E run, D clear, Q for H, W for X).
+P1 sits right (arrows, N/M or Z/X for H/X). Only play/pvp/keyboard.js
+swaps physical Q and W in the browser. Stock native P2 uses W for H and
+Q for X. KEYCONFIG overrides can differ. Player indices and gamepads stay
+unchanged. The separate Quantum Pong NPC match retains its own layout.
 
 ## Preview and verification
 
 The fallback renderer recognizes both Controller tables, reconstructs the
-mirrored P1 Controller, clears the obsolete single-player lower band, and
+mirrored P2 Controller, clears the obsolete single-player lower band, and
 draws the PVP Key Map from layout data. Guided preview labels are
-`controller p1`, `key map`, `controller p2`, and `response`.
+`controller p2`, `key map`, `controller p1`, and `response`.
 
 At the current development checkpoint, `RENDER_PNG.bat` and
 `WATCH_PREVIEW.bat` track `qilin_game_framework_3Qv_pvp.p8`. This is a preview

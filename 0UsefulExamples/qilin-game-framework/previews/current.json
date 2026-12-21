@@ -9,7 +9,7 @@
   "normalized_layout": {
     "controller_left": {
       "anchor": "bottom_left",
-      "player": "p1",
+      "player": "p2",
       "x": 0,
       "y": 94,
       "w": 29,
@@ -41,7 +41,7 @@
     },
     "controller": {
       "anchor": "bottom_right",
-      "player": "p2",
+      "player": "p1",
       "x": 99,
       "y": 94,
       "w": 29,
@@ -111,7 +111,7 @@
           "label_x": 56
         },
         {
-          "text": "❎/a",
+          "text": "❎",
           "action": "x",
           "x": 2,
           "y": 13,
@@ -119,7 +119,7 @@
           "symbol_y": 12
         },
         {
-          "text": "🅾️/sf",
+          "text": "🅾️",
           "action": "h",
           "x": 39,
           "y": 13,
@@ -238,8 +238,8 @@
     "label_scale": 4,
     "label_names": {
       "controller": "controller",
-      "controller_left": "controller p1",
-      "controller_p2": "controller p2",
+      "controller_left": "controller p2",
+      "controller_right": "controller p1",
       "key_map": "key map",
       "operation_feedback": "feedback",
       "mission": "mission",
@@ -262,7 +262,7 @@
         "h": 34
       },
       {
-        "name": "controller_p2",
+        "name": "controller_right",
         "x": 99,
         "y": 94,
         "w": 29,
@@ -284,9 +284,9 @@
       }
     ]
   },
-  "source": "C:\\Users\\racco\\OneDrive\\Documents\\Python\\Git\\QArcade\\0UsefulExamples\\qilin-game-framework\\framework\\qilin_game_framework_3Qv_pvp.p8",
-  "font_source": "C:\\Users\\racco\\OneDrive\\Documents\\Python\\Git\\QArcade\\0UsefulExamples\\qilin-game-framework\\.qilin-cache\\pico_font.h",
-  "fingerprint": "81d477e59e80eed48b36dcebb1967d8ee8f9e5b464b1e8fdce46e5e6762eeddf",
-  "scaled_output": "C:\\Users\\racco\\OneDrive\\Documents\\Python\\Git\\QArcade\\0UsefulExamples\\qilin-game-framework\\previews\\current.png",
-  "native_output": "C:\\Users\\racco\\OneDrive\\Documents\\Python\\Git\\QArcade\\0UsefulExamples\\qilin-game-framework\\previews\\current_128x128.png"
+  "source": "framework/qilin_game_framework_3Qv_pvp.p8",
+  "font_source": ".qilin-cache/pico_font.h",
+  "fingerprint": "21672fa09310fdca40462464c7c176f53a6473362fbc88f93fdc71e373a221e5",
+  "scaled_output": "previews/current.png",
+  "native_output": "previews/current_128x128.png"
 }
