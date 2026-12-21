@@ -1,16 +1,18 @@
 <a name="english"></a>
 
-# Qilin Remastered · Survival
+# Qilin Remastered · M2.5
 
 [English](#english) · [台灣正體中文](#zh-tw)
 
 [Build the M2.5 cart with Training, Practice and Survival](../qilin-game-framework/modules/README.md#english). The base cart opens Survival.
 
+On [QArcade](https://wslu42.github.io/QArcade/), click Play now and ▶. Choose with ↑↓ and press Z. Training teaches the controls. Press Z for dialogue and release before editing. Practice keeps targets still. Return via Pause → Main Menu. Only Survival saves scores.
+
 Stop descending formations before they reach the eight binary addresses.
 Each matching formation scores one kill. Misses accumulate, and the game
 continues as the enemies speed up. Beat your saved best across runs.
 
-The key map sits below the Composer. See the [M2 training plan](PLAN.md#english) for upcoming features.
+The key map sits below the Composer. See the [M2 training plan](PLAN.md#english) for lesson details.
 
 ## Play
 
@@ -44,7 +46,7 @@ The laser and the six-frame bursts are visual effects only. If no lane qualifies
 the shot produces no beam. Sampling can change the outcome even when you
 repeat the same circuit.
 
-The game starts in mixed Survival. The pause menu also offers single,
+Survival starts with mixed formations. The pause menu also offers single,
 Hada, Bell, GHZ and random-pair practice families. Changing family resets
 the current score. The best score is shared across families.
 
@@ -82,15 +84,17 @@ The game includes components with different reuse terms.
 
 <a name="zh-tw"></a>
 
-# Qilin 重製版・生存模式
+# Qilin 重製版・M2.5
 
 [English](#english) · [台灣正體中文](#zh-tw)
+
+在 [QArcade](https://wslu42.github.io/QArcade/) 點「立即試玩」與 ▶，用 ↑↓ 選模式、Z 確認。Training 用 Z 推進對話，放開後再編輯電路。Practice 提供靜止目標。暫停後選 Main Menu 回首頁。只有 Survival 儲存成績。
 
 阻止敵方編隊抵達底部的八個二進位位址。每擊破一組編隊得一分。漏掉的編隊會累計，敵人也會逐漸加速。挑戰自己保存的最高分！
 
 [組裝 M2.5 教學、練習與生存模式卡匣](../qilin-game-framework/modules/README.md#zh-tw)。原卡匣仍直接進入 Survival。
 
-操作對照表位於電路編輯器下方。後續功能請見 [M2 訓練規劃](PLAN.md#zh-tw)。
+操作對照表位於電路編輯器下方。課程內容請見 [M2 訓練規劃](PLAN.md#zh-tw)。
 
 ## 操作
 
@@ -112,7 +116,7 @@ The game includes components with different reuse terms.
 
 每次執行量測 16 次，出現至少 4 次的位址各發出一道雷射。所有啟動的航道必須與編隊完全相符。一次可擊破多組相同編隊。命中立即判定，雷射與六幀爆破只用於視覺回饋。沒有位址達標時不會發射。同一電路重複取樣也可能得到不同結果。
 
-預設為混合生存模式。暫停選單另有單體、Hada、Bell、GHZ 與隨機雙體練習。切換類型會重設當局分數，各類型共用最高分。
+生存模式預設使用混合編隊。暫停選單另有單體、Hada、Bell、GHZ 與隨機雙體練習。切換類型會重設當局分數，各類型共用最高分。
 
 ## 判讀射擊結果
 

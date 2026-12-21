@@ -1,10 +1,18 @@
-# Source scope for Qilin Remastered M1
+# Source scope for Qilin Remastered M2.5
 
 This record describes the source directory. See [web notices](../NOTICE.txt) for the accompanying browser export.
 
 This example combines material with different terms. Read the repository
 [license map](../../LICENSE), [NOTICE](../../NOTICE) and
 [examples policy](../../0UsefulExamples/LICENSE_SCOPE.md). No single license covers the cartridge.
+
+## M2.5 web build
+
+The AI-assisted training.lua adapter and lesson text belong to this example.
+The menu adapts the supplied Qilin menu_draw palette, composition and tiles
+under the original terms below. Selection and launch use the M2 controls.
+The optional framework modules are independent implementations. They include
+no Oli414 DTB code. The existing asset terms below still apply.
 
 ## Original game and content
 
