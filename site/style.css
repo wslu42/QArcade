@@ -1,29 +1,29 @@
 *{box-sizing:border-box}
-:root{color-scheme:dark;--ink:#fff5df;--mint:#54f4cb;--line:#343048;--pink:#ff769e}
-body{margin:0;background:#100f1d;color:var(--ink);font:16px Arial,sans-serif}
+:root{--ui:Aptos,"Segoe UI Variable Text","Segoe UI","PingFang TC","Microsoft JhengHei UI","Microsoft JhengHei","Noto Sans TC","Noto Sans CJK TC",sans-serif;color-scheme:dark;--ink:#fff5df;--mint:#54f4cb;--line:#343048;--pink:#ff769e}
+body{margin:0;background:#100f1d;color:var(--ink);font:17px/1.55 var(--ui)}
 .wrap{width:min(1160px,92%);margin:auto}
 .row,nav,footer,.brand{display:flex;align-items:center;gap:24px}
-header,footer{font:700 15px monospace}
+header,footer{font:600 16px var(--ui)}
 header{border-bottom:1px solid var(--line);margin-bottom:32px}
 header .row{height:76px}
-.brand{margin-right:auto;gap:12px;font:bold 27px monospace;letter-spacing:-1px}
-svg,b,a:hover,nav a[aria-current]{color:var(--mint)}
+.brand{margin-right:auto;gap:12px;font:bold 27px var(--ui);letter-spacing:-1px}
+.brand svg,b,a:hover,nav a[aria-current]{color:var(--mint)}
 a{color:inherit;text-decoration:none}
-button{cursor:pointer;border:1px solid #524860;border-radius:6px;padding:10px 16px;color:inherit;background:#211e32;font:bold 15px monospace}
+button{cursor:pointer;border:1px solid #524860;border-radius:6px;padding:10px 16px;color:inherit;background:#211e32;font:600 16px var(--ui)}
 button:hover{border-color:var(--mint);filter:brightness(1.12)}
 .hero{position:relative;isolation:isolate;overflow:hidden;border:1px solid #503652;border-radius:14px;background:#1b1432}
 canvas{width:100%;display:block;image-rendering:pixelated}
 #sky{position:absolute;inset:0;height:100%;z-index:-2}
 .hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#17112c 0%,#17112cea 26%,transparent 62%);z-index:-1}
 .intro{padding:46px 5%}
-b,strong,.guide,small{font:bold 14px monospace;letter-spacing:1px}
+b,strong,.guide,small{font:bold 14px var(--ui);letter-spacing:1px}
 h1{font:1000 clamp(68px,8vw,106px)/.97 Arial,sans-serif;letter-spacing:-.055em;margin:20px 0 6px;text-shadow:0 5px #ee6377,0 10px #842e5b}
 strong{display:block;color:#ffac69;font-size:clamp(22px,2.6vw,34px);letter-spacing:.19em;margin-top:12px}
 p{line-height:1.55;color:#ddd6ed;max-width:740px}
 .intro p{max-width:365px;margin:22px 0 26px;font-size:17px}
 .play{background:var(--mint);border:0;color:#0b2226;box-shadow:0 4px #208c81;padding:15px 24px;font-size:17px}
 .guide{margin-left:22px;letter-spacing:0}
-h2{font:bold 26px monospace;margin:40px 0 20px}
+h2{font:bold 26px var(--ui);margin:40px 0 20px}
 h2:before{content:"";display:inline-block;background:var(--pink);width:6px;height:.85em;margin-right:12px;vertical-align:-1px}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .card,article{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#1d1a2c}
@@ -33,23 +33,29 @@ h2:before{content:"";display:inline-block;background:var(--pink);width:6px;heigh
 small{display:block;color:#bdb3d2;margin-top:8px;font-size:12px}
 #layouts{grid-template-columns:1fr 1fr}
 article{padding:24px}
-article canvas{max-width:360px;margin:12px auto}
+.layout{width:100%;max-width:480px;display:block;margin:16px auto;font:600 16px "Cascadia Mono",Consolas,monospace}
+article p,#keys{white-space:pre-line;line-height:1.65}
+article p{font-size:16px;margin:10px 0}
+article b{font-size:17px;letter-spacing:.035em}
+:lang(zh-TW) .intro p{line-height:1.75;letter-spacing:.025em;text-wrap:pretty}
+:lang(zh-TW) h2{font-weight:650;letter-spacing:.04em}
+:lang(zh-TW) :is(nav,.guide,button,footer){letter-spacing:.02em}
 article button{margin:6px 6px 0 0}
 article a,dialog a{color:var(--mint)}
 footer{border-top:1px solid var(--line);padding:26px 0;margin-top:42px;flex-wrap:wrap;color:#c6beda}
-dialog{width:min(730px,96%);padding:18px;border:1px solid #625376;background:#181524;border-radius:10px}
+dialog{overflow:auto;width:min(730px,96%);padding:18px;border:1px solid #625376;background:#181524;border-radius:10px}
 dialog::backdrop{background:#070511ec}
 dialog .row{gap:8px;margin-bottom:12px}
 dialog h2{margin:0 auto 0 0;font-size:18px}
-dialog p{margin:10px 0;font:14px/1.55 monospace}
+dialog p{margin:10px 0;font:15px/1.55 var(--ui)}
 iframe{display:block;width:100%;height:min(62dvh,90vw);border:0;background:black}
 #screen:fullscreen iframe{height:100dvh}
 body:has(dialog[open]){overflow:hidden}
 @media(max-width:850px){.grid,#layouts{grid-template-columns:1fr 1fr}.hero:before{background:linear-gradient(90deg,#17112c 0%,#17112cda 40%,transparent)}}
 @media(max-width:660px){
-header .row,nav,footer{gap:12px;font-size:13px}
+header .row,nav,footer{gap:clamp(6px,2vw,12px);font-size:14px}
 header .row{height:62px}header{margin-bottom:16px}
-.brand{font-size:18px;gap:6px}svg{width:24px}
+.brand{font-size:18px;gap:6px}.brand svg{width:24px}
 button{padding:9px;font-size:13px}
 .grid,#layouts{grid-template-columns:1fr}
 #sky{height:234px;width:624px;left:auto;right:-34px}
@@ -57,6 +63,6 @@ button{padding:9px;font-size:13px}
 .intro{padding:180px 6% 30px}
 .intro p{font-size:16px;margin:16px 0}
 h1{margin-top:10px}.play{font-size:15px;padding:14px}.guide{margin-left:9px;font-size:13px}
-dialog{padding:10px}dialog h2{font-size:14px}
+article{padding:16px}dialog{padding:10px}dialog h2{font-size:14px}
 }
 .card span{position:relative;padding-right:44px}.card span:after{position:absolute;right:20px;top:28px}

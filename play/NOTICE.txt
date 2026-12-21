@@ -1,23 +1,26 @@
 QArcade web demos
 =================
 
-All builds except Qilin use QArcade revision 9bd2cf61c10e073e4fdfd980773cfa7057817505
+All builds except Qilin and 3Qv PVP use QArcade revision 9bd2cf61c10e073e4fdfd980773cfa7057817505
 https://github.com/wslu42/QArcade/tree/9bd2cf61c10e073e4fdfd980773cfa7057817505/0UsefulExamples/
 
 qilin    ex_qilin_remastered_/ex_qilin_remastered.p8
-         M2.5 at QArcade 97ef986e5e6a75e2bbfe6b337e547e7fb3f4fe10
-         Assemble with --dialogue --tutorial --adapter ../ex_qilin_remastered_/training.lua --native
+         M2.5 using the Lite recipe from 7de7e2e62bf57049dcd2ad1a7495f73477f4558b
+         Assemble with --profile lite --dialogue --tutorial --adapter ../ex_qilin_remastered_/training.lua --native
          from the framework directory using tools/assemble_modules.py.
 3Qv      qilin-game-framework/framework/qilin_game_framework_3Qv.p8
 4Qv      qilin-game-framework/framework/qilin_game_framework_4Qv.p8
 4Qh      qilin-game-framework/framework/qilin_game_framework_4Qh.p8
 pvp      qilin-game-framework/framework/qilin_game_framework_3Qv_pvp.p8
+         Use the source at this revision. For web only, append /w and /q
+         to the X and O glyphs in the center map before export. Retain the
+         existing cover and load keyboard.js before the shell for Q/W.
 orchard  ex_quantum_orchard_/ex_quantum_orchard.p8
 photon   photon_runner/photon_runner.p8
 pong     ex_qpong_pvp_/ex_qpong_pvp.p8
 
 Web packaging adds a version 32 envelope to each source and a solid
-placeholder label to unlabeled carts. Game logic and assets are unchanged.
+placeholder label to unlabeled carts. The Qilin engine and PVP web hints are selected as described above.
 Export each native copy with PICO-8 using -export play/<id>/index.html.
 Use PLAY_<id>.p8 for the local input, PLAY_M25.p8 for Qilin.
 Review the generated files, check the controller in a browser and publish
