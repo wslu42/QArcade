@@ -1,0 +1,42 @@
+name: Repository hygiene
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, 'agent/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  hygiene:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check proposed changes for whitespace and conflict markers
+        shell: bash
+        env:
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PREVIOUS: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          if [[ -n "$PR_BASE" ]]; then
+            # Checkout is GitHub's test merge. Compare it to its base.
+            git diff --check "$PR_BASE" HEAD --
+          elif [[ "$GITHUB_REF" != refs/heads/main ]]; then
+            git diff --check origin/main...HEAD --
+          elif [[ -n "$PREVIOUS" && "$PREVIOUS" != 0000000000000000000000000000000000000000 ]]; then
+            git diff --check "$PREVIOUS" HEAD --
+          else
+            git show --check --format= HEAD
+          fi
+      - name: Test the checker
+        run: python3 -m unittest discover -s .github/scripts -p "test_*.py" -v
+      - name: Check tracked files and game sources
+        run: python3 .github/scripts/check_hygiene.py

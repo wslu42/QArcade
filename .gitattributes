@@ -1,0 +1,12 @@
+# Normalize maintained sources without rewriting legacy web exports.
+*.md text eol=lf
+*.py text eol=lf
+*.p8 text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+.gitattributes text eol=lf
+.gitignore text eol=lf
+*.png binary
+*.gif binary
+*.zip binary
+*.wav binary
