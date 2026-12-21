@@ -4,7 +4,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 
-from assemble_modules import HEADER, assemble
+from assemble_modules import HEADER, PROFILES, assemble
 
 # No game callbacks run. Subtract the exact same probe on an empty cartridge.
 PROBE = b"""cls()
@@ -47,21 +47,29 @@ def main():
     parser.add_argument("pico8", type=Path)
     parser.add_argument("source", type=Path)
     parser.add_argument("--adapter", type=Path)
+    parser.add_argument("--profile", choices=PROFILES, default="full")
     parser.add_argument("--limit", type=int, default=8192)
     args = parser.parse_args()
     exe = args.pico8.resolve()
     base = args.source.read_bytes()
+    adapter = args.adapter.read_bytes() if args.adapter else b""
+    try:
+        core_cart = assemble(base, profile=args.profile)
+        final = assemble(base, ["dialogue", "tutorial"], adapter, profile=args.profile)
+    except ValueError as exc:
+        parser.error(str(exc))
+    print(f"profile {args.profile}")
     overhead = tokens(exe, b"")
-    core = tokens(exe, base) - overhead
+    core = tokens(exe, core_cart) - overhead
     print(f"core {core}")
-    if assemble(base) != base:
+    if args.profile == "full" and core_cart != base:
         raise SystemExit("Core must be byte-identical")
     for names in (["dialogue"], ["tutorial"], ["dialogue", "tutorial"]):
-        cart = assemble(base, names)
+        cart = assemble(base, names, profile=args.profile)
         total = tokens(exe, cart) - overhead
         print(f"{'+'.join(names)} {total} (+{total-core})")
     if args.adapter:
-        cart = assemble(base, ["dialogue", "tutorial"], args.adapter.read_bytes())
+        cart = final
         total = tokens(exe, cart) - overhead
         print(f"with adapter {total} ({8192-total} free)")
     if total > args.limit:

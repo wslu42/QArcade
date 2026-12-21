@@ -42,6 +42,11 @@ Skip estimates for small edits. Below 7,200 develop normally. At 7,200–7,800
 watch headroom. Above 7,800 suggest ways to save space. These thresholds
 require no extra approval or CI gate.
 
+For new Qilin games using only X, H, CX and measurement, prefer Lite.
+Keep existing games on their current profile unless a migration is intended.
+Use Full for other gates or uncertain dependencies. See the
+[profile guide](0UsefulExamples/qilin-game-framework/docs/MICROQISKIT_PROFILES.md#english).
+
 Keep tests and debug code out of production by default. Before release,
 measure the final cartridge's tokens, characters and compressed size in
 PICO-8. Resolve any hard-limit overflow before shipping (8,192 tokens max).
