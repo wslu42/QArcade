@@ -8,6 +8,9 @@ This example combines material with different terms. Read the repository
 
 ## M2.5 web build
 
+This export uses MicroQiskit Lite derived from Full at assembly time.
+It retains the upstream notices and omits unused gates and math helpers.
+
 The AI-assisted training.lua adapter and lesson text belong to this example.
 The menu adapts the supplied Qilin menu_draw palette, composition and tiles
 under the original terms below. Selection and launch use the M2 controls.

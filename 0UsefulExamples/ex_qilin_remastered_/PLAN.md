@@ -105,7 +105,7 @@ was 5,367 of 8,192 tokens for M1. Allow about 900–1,570 for training and
 about 300 for menus. Target about 7,200 total. Measure tokens, characters,
 compressed size and runtime performance before release. Estimates are
 planning targets. Measured tokens are 531 for dialogue, 314 for the director
-and 1,291 for the campaign, menu and integration (7,503 total including Survival).
+and 1,291 for the campaign, menu and integration (7,503 with Full or 7,091 with Lite, including Survival).
 
 ---
 
@@ -193,4 +193,4 @@ MISS 表示未命中任何目標，NO BEAM 表示沒有航道達到四次。僅�
 
 版面變更前，M1 的原生 INFO 量測基準為 5,367／8,192 tokens。訓練預估增加 900–1,570，
 選單約 300，總量目標約 7,200。發行前須重新量測 token、字元數、壓縮容量與執行效能。
-上述為規劃預算。對話實測 531 tokens、教學導演 314、課程、選單與遊戲整合 1,291，含 Survival 共 7,503。
+上述為規劃預算。對話實測 531 tokens、教學導演 314、課程、選單與遊戲整合 1,291，含 Survival 的 Full 版共 7,503，Lite 發行版共 7,091。

@@ -4,7 +4,7 @@
 
 [English](#english) · [台灣正體中文](#zh-tw)
 
-[Build the M2.5 cart with Training, Practice and Survival](../qilin-game-framework/modules/README.md#english). The base cart opens Survival.
+[Build the M2.5 cart with Training, Practice and Survival](../qilin-game-framework/modules/README.md#english). The web release uses MicroQiskit Lite. The base source keeps Full and opens Survival.
 
 On [QArcade](https://wslu42.github.io/QArcade/), click Play now and ▶. Choose with ↑↓ and press Z. Training teaches the controls. Press Z for dialogue and release before editing. Practice keeps targets still. Return via Pause → Main Menu. Only Survival saves scores.
 
@@ -92,7 +92,7 @@ The game includes components with different reuse terms.
 
 阻止敵方編隊抵達底部的八個二進位位址。每擊破一組編隊得一分。漏掉的編隊會累計，敵人也會逐漸加速。挑戰自己保存的最高分！
 
-[組裝 M2.5 教學、練習與生存模式卡匣](../qilin-game-framework/modules/README.md#zh-tw)。原卡匣仍直接進入 Survival。
+[組裝 M2.5 教學、練習與生存模式卡匣](../qilin-game-framework/modules/README.md#zh-tw)。網頁發行版使用 MicroQiskit Lite。原始卡匣保留 Full，直接進入 Survival。
 
 操作對照表位於電路編輯器下方。課程內容請見 [M2 訓練規劃](PLAN.md#zh-tw)。
 
