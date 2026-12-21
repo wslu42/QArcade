@@ -5,8 +5,8 @@
 [English](#english) · [台灣正體中文](#zh-tw)
 
 **Shipped first** — [Survival](README.md) uses the shared screen geometry below.
-**Planned** — optional framework modules, training content and menu. These are
-future milestones. The current cartridge opens straight into Survival.
+**M2.0–M2.5** [Play the full course and three modes](../qilin-game-framework/modules/README.md#english).
+The base cart still opens Survival.
 
 ## Screen contract
 
@@ -104,7 +104,8 @@ Planning baseline from native INFO measurements before the layout update
 was 5,367 of 8,192 tokens for M1. Allow about 900–1,570 for training and
 about 300 for menus. Target about 7,200 total. Measure tokens, characters,
 compressed size and runtime performance before release. Estimates are
-budgets, not measured module sizes.
+planning targets. Measured tokens are 531 for dialogue, 314 for the director
+and 1,291 for the campaign, menu and integration (7,503 total including Survival).
 
 ---
 
@@ -115,7 +116,7 @@ budgets, not measured module sizes.
 [English](#english) · [台灣正體中文](#zh-tw)
 
 **本次先交付** [生存模式](README.md#zh-tw)的統一版面。
-**後續規劃**包含框架選配模組、訓練關卡與選單。目前卡匣仍直接進入 Survival。
+**M2.0–M2.5** [試玩完整教學與三種模式](../qilin-game-framework/modules/README.md#zh-tw)。原卡匣仍直接進入 Survival。
 
 ## 畫面規格
 
@@ -192,4 +193,4 @@ MISS 表示未命中任何目標，NO BEAM 表示沒有航道達到四次。僅�
 
 版面變更前，M1 的原生 INFO 量測基準為 5,367／8,192 tokens。訓練預估增加 900–1,570，
 選單約 300，總量目標約 7,200。發行前須重新量測 token、字元數、壓縮容量與執行效能。
-上述新增成本為規劃預算，模組尚未實測。
+上述為規劃預算。對話實測 531 tokens、教學導演 314、課程、選單與遊戲整合 1,291，含 Survival 共 7,503。

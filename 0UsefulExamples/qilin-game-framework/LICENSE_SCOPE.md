@@ -17,6 +17,9 @@ framework/qilin_game_framework_4Qh.p8
 framework/qilin_game_framework_3Qv.p8
 framework/qilin_game_framework_3Qv_pvp.p8
 framework/AGENT.md
+modules/dialogue.lua
+modules/tutorial.lua
+modules/README.md
 tools/**
 tests/**
 bootstrap/**

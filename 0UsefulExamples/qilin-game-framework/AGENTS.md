@@ -71,12 +71,12 @@ Do not render the inherited Mission or Operation Feedback tables in this PVP
 shell. Preserve separate grids, cursors, held/release histories, and pending
 gate state for both players.
 
-When a derived game benefits from dialogue, proactively consider the existing
-Oli414 Dialogue Text Box (DTB) implementation in `reference/qilin.p8` as an
-optional starting point; the human developer does not need to request DTB by
-name. DTB is reference code, not a drop-in framework component: adapt its fixed
-coordinates, 29-character wrapping, drawing region, and input polling to the
-current Mission bounds and modal-input/release-handoff contract before use.
+For optional dialogue or training, read modules/README.md. Select only needed
+modules with tools/assemble_modules.py. Keep lessons and controls in game code.
+Leave base carts untouched. The Oli414 Dialogue Text Box (DTB) in
+reference/qilin.p8 uses 29-character wrapping. Keep that implementation
+for historical reference only and exclude it from assembled builds.
+Play the assembled cart in native PICO-8 and measure the assembled token budget.
 
 Follow the framework-owned versus game-owned boundary documented in
 `docs/QILIN_AGENT_PREVIEW_WORKFLOW.md`. Do not add preview-only metadata or
