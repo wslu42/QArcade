@@ -46,7 +46,7 @@ Try X0 for 001. Add H1 to target 001 and 011 together. If both hold rubies, coun
 
 Four rubies and a sapphire open the round. Bell becomes eligible after 60 seconds, GHZ after 120. Ordinary ores last 24 seconds and linked ores 36. An orange bar warns of expiry. Refill capacity returns after one second. A pair may wait for room.
 
-The pickaxe head shows how many addresses reached four shots. One is blue, two are yellow, and three or four leave only faint gray dotted outlines. No pickaxe appears below threshold. On solid pickaxes, P1 grips are blue and P2 grips are pink. In a duel, only scored ore flashes and breaks apart. Scoring is immediate, so you can keep editing during the swing.
+The pickaxe head shows how many addresses reached four shots. One is blue, two are yellow, and three or four leave only stationary gray dotted outlines. No pickaxe appears below threshold. On solid pickaxes, P1 grips are blue and P2 grips are pink. In a duel, only scored ore flashes and breaks apart. Scoring is immediate, so you can keep editing during the swing.
 
 ## Build and credits
 
@@ -108,7 +108,7 @@ X0 瞄準 001，再加入 H1 可採 001 與 011。若兩處皆為紅寶石，量
 
 開局四紅一藍。經過 60 秒可生成 Bell，120 秒後開放 GHZ。普通礦維持 24 秒，連線礦維持 36 秒。橘色短線提示即將消失。礦石離場一秒後恢復補位名額，雙礦可能等候足夠空位。
 
-十字鎬的鎬頭顏色表示達到四次量測門檻的地址數。單鎬是藍色，雙鎬是黃色，三或四鎬只留下淡灰色點狀殘影。沒有地址達標時不出鎬。實心鎬的 P1 握柄為亮藍，P2 為粉紅。對戰時只有得分的礦石會閃白、碎落。分數立即結算，揮鎬時可繼續編輯電路。
+十字鎬的鎬頭顏色表示達到四次量測門檻的地址數。單鎬是藍色，雙鎬是黃色，三或四鎬只留下靜止的淡灰色點狀殘影。沒有地址達標時不出鎬。實心鎬的 P1 握柄為亮藍，P2 為粉紅。對戰時只有得分的礦石會閃白、碎落。分數立即結算，揮鎬時可繼續編輯電路。
 
 ## 組裝與來源
 
