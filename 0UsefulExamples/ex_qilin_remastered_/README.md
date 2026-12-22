@@ -1,10 +1,10 @@
 <a name="english"></a>
 
-# Qilin Remastered · M2.6.3
+# Qilin Remastered · M2.6.5
 
 [English](#english) · [台灣正體中文](#zh-tw)
 
-[Build the M2.5 cart with Training, Practice and Survival](../qilin-game-framework/modules/README.md#english). The web release uses MicroQiskit Lite. The base source keeps Full and opens Survival.
+[Build the M2.6.5 cart with Training, Practice and Survival](../qilin-game-framework/modules/README.md#english). The web release uses MicroQiskit Lite. The base source keeps Full and opens Survival.
 
 On [QArcade](https://wslu42.github.io/QArcade/), click Play now and ▶. Choose with ↑↓ and press Z. Training teaches the controls. Press Z for dialogue and release before editing. Practice keeps targets still. Return via Pause → Main Menu. Only Survival saves scores.
 
@@ -14,7 +14,7 @@ continues as the enemies speed up. Beat your saved best across runs.
 
 The key map sits below the Composer. See the [M2 training plan](PLAN.md#english) for lesson details.
 
-In this development build, Training lesson 04 shows nonzero Counts above the Fireline for 1.5 seconds after firing effects finish.
+Select **Training** for Academy lessons 00–15 (18 Runs). Daedalus speaks and the Pilot listens. The portraits disappear for controls and firing. Lessons 05–07 show nonzero Counts above the Fireline for 1.5 seconds before recapping the actual sample. See [portrait provenance](LICENSE_SCOPE.md).
 
 ## Play
 
@@ -53,7 +53,7 @@ Effects follow instant resolution. Survival starts mixed. Changing to single, Ha
 
 ## Series decisions
 
-The [Academy script](ACADEMY.md#english) and future mode names are planned. The published M2.5 build still uses EXTRA and NO BEAM.
+The [Academy course](ACADEMY.md#english) is playable locally. Mode renaming is pending. The published M2.5 build still uses EXTRA and NO BEAM.
 
 | ID | Approved decision |
 |---|---|
@@ -102,7 +102,7 @@ The [Academy script](ACADEMY.md#english) and future mode names are planned. The 
 ## Cartridge
 
 This example uses the QArcade single-player 3Qv Controller and embedded
-MicroQiskit. Art, label, map, flags, sounds, music and formation patterns
+MicroQiskit. Original art, label, map, flags, sounds, music and formation patterns
 come from the [original Qilin](https://github.com/wslu42/qilin).
 The repository source is headerless. For native play, use the separate
 PICO-8 export or prepend the standard PICO-8 header, version 32 and
@@ -118,7 +118,7 @@ The game includes components with different reuse terms.
 
 <a name="zh-tw"></a>
 
-# Qilin 重製版・M2.6.3
+# Qilin 重製版・M2.6.5
 
 [English](#english) · [台灣正體中文](#zh-tw)
 
@@ -126,11 +126,11 @@ The game includes components with different reuse terms.
 
 阻止敵方群集抵達發射線。每擊破一組群集得一分。漏掉的群集會累計，敵人也會逐漸加速。挑戰自己保存的最高分！
 
-[組裝 M2.5 教學、練習與生存模式卡匣](../qilin-game-framework/modules/README.md#zh-tw)。網頁發行版使用 MicroQiskit Lite。原始卡匣保留 Full，直接進入 Survival。
+[組裝 M2.6.5 教學、練習與生存模式卡匣](../qilin-game-framework/modules/README.md#zh-tw)。網頁發行版使用 MicroQiskit Lite。原始卡匣保留 Full，直接進入 Survival。
 
 操作對照表位於電路編輯器下方。課程內容請見 [M2 訓練規劃](PLAN.md#zh-tw)。
 
-開發版 Training 第 04 課的射擊特效結束後，在發射線上方顯示非零次數 1.5 秒。
+在 **Training** 進入學院 00–15 課，共 18 個操作步驟。Daedalus 發言，Pilot 聆聽，操作和射擊時收起頭像。第 05–07 課在發射線上方顯示非零次數 1.5 秒，再回顧實際取樣。參閱[頭像來源](LICENSE_SCOPE.md)。
 
 ## 操作
 
@@ -166,7 +166,7 @@ The game includes components with different reuse terms.
 
 ## 系列決策
 
-[學院課程](ACADEMY.md#zh-tw)與新模式名稱仍在規劃。已發行的 M2.5 仍顯示 EXTRA 與 NO BEAM。
+[學院課程](ACADEMY.md#zh-tw)已可本機試玩，新模式名稱仍在規劃。已發行的 M2.5 仍顯示 EXTRA 與 NO BEAM。
 
 - A1–7　符文表示古典位元字串，長短柱對應高低與 1、0。背景和發射線共用符文系統。位序統一，排列由遊戲決定。
 - B1–6　戰場、航道、發射線、核心、群集與連結依上文定義。
@@ -178,7 +178,7 @@ The game includes components with different reuse terms.
 
 ## 卡匣
 
-本例使用 QArcade 單人 3Qv 控制器和內嵌 MicroQiskit。美術、封面、地圖、旗標、音效、音樂與群集樣式來自[原版 Qilin](https://github.com/wslu42/qilin)。儲存庫內的原始檔沒有標頭。原生遊玩請使用另行匯出的卡匣，或在本機副本開頭加上 PICO-8 標準標頭、版本 32 和 Lua 區段標記。
+本例使用 QArcade 單人 3Qv 控制器和內嵌 MicroQiskit。原有美術、封面、地圖、旗標、音效、音樂與群集樣式來自[原版 Qilin](https://github.com/wslu42/qilin)。儲存庫內的原始檔沒有標頭。原生遊玩請使用另行匯出的卡匣，或在本機副本開頭加上 PICO-8 標準標頭、版本 32 和 Lua 區段標記。
 
 ## 致謝與重用
 

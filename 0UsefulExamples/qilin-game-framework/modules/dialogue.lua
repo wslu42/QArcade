@@ -77,6 +77,20 @@ function qa_box(d)
  local r,b=s.x+s.w-1,s.y+s.h-1
  rectfill(s.x,s.y,r,b,s.bg)
  rect(s.x,s.y,r,b,s.edge)
+ -- Optional paired portraits sit above the box. Passive prompts stay clear.
+ if s.faces and not d.passive then
+  for i,id in ipairs(s.faces) do
+   local on=i==(s.speaker or 1)
+   local a=s.x+(i-1)*s.offset
+   local top=s.y-(on and 36 or 35)
+   rectfill(a,top,a+35,s.y-1,s.bg)
+   rect(a,top,a+35,s.y,on and s.lit or s.dim)
+   if not on then pal(split(s.shade)) end
+   spr(id,a+2,top+2,4,4)
+   pal()
+   if on then line(a+1,s.y,a+34,s.y,s.bg) end
+  end
+ end
  if n then
   spr(s.face,s.right and r-n-1 or x,s.y+(s.h-n)\2,n/8,n/8)
   if s.right then r-=n+4 else x+=n+4 end

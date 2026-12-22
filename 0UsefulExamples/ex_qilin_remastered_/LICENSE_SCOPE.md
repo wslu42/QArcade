@@ -4,6 +4,16 @@ This example combines material with different terms. Read the repository
 [license map](../../LICENSE), [NOTICE](../../NOTICE) and
 [examples policy](../LICENSE_SCOPE.md). No single license covers the cartridge.
 
+## M2.6.5 portraits
+
+The requester supplied two 32×32 pixel arrays in this task for local
+Qilin review. Daedalus starts at sprite 128 and the final red-capped Pilot
+at 132. Both occupy the lower graphics bank shared with extended map rows
+32–47 (columns 0–31). Keep those bytes reserved. The arrays are separate
+from the upstream Qilin graphics and from the reusable dialogue code.
+No independent redistribution license was supplied for the portraits.
+Confirm publication rights before distributing a build containing them.
+
 ## M2 review build
 
 The AI-assisted training.lua adapter and lesson text belong to this example.
@@ -22,7 +32,7 @@ is reproduced in [NOTICE](NOTICE). Retain it for copies and substantial
 portions of the original work within its grant. It does not supersede
 separate component terms.
 
-M1 adapts Survival formations, timing and attack rules. The graphics,
+M1 adapts Survival formations, timing and attack rules. The original upper 64 graphics rows,
 label, sprite flags, map, sound effects and music sections match the supplied
 cartridge after line-ending and final whitespace normalization. Color
 remapping, clipping and animation timing happen at runtime. The historical

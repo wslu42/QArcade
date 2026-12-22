@@ -4,7 +4,7 @@
 
 [English](#english) · [台灣正體中文](#zh-tw)
 
-M2.6.4 design for review. The playable Training still has 12 steps. Its lesson 04 previews the temporary numbers without the future recap. Move this cue to 05–07 when replacing the course. Dialogue below is a script for paging in M2.6.5. O means the PICO-8 circle button (Z). Keep targets still, freeze editing during speech and consume the confirmation release. Reset the starting circuit between lessons unless specified. No score writes. Retry a correct circuit with unlucky sampling without blaming the Pilot.
+M2.6.5 review build. Choose Training. The 16 lessons contain 18 interactive steps. The script below gives teaching intent. [training.lua](training.lua) contains the compact English dialogue. Daedalus alone speaks. The two portraits appear only for modal dialogue. In lesson 11 the restored Bell circuit reserves Layers 1–2 so the guided Q1→Q2 gate goes to Layer 3. Free play keeps its original first-fit rule. O means the PICO-8 circle button (Z). Keep targets still, freeze editing during speech and consume the confirmation release. Reset the starting circuit between lessons unless specified. No score writes. Retry a correct circuit with unlucky sampling without blaming the Pilot.
 
 In the script @0 through @7 stand for inline Fireline art, from three short bars to three tall bars. Never print these codes. Use one highlight per target, equally padded. A Link means simultaneous targeting only. Computational-basis correlations alone cannot establish Entanglement.
 
@@ -180,7 +180,7 @@ Confirm, wait for release and start Mission at normal speed with a clean grid an
 
 [English](#english) · [台灣正體中文](#zh-tw)
 
-M2.6.4 待驗收設計。現行 Training 仍為 12 步。第 04 課已可試看短暫次數，尚無回顧對話。替換課程時移至 05–07 課。以下台詞留待 M2.6.5 分頁實作。O 指圓鍵（鍵盤 Z）。練習目標靜止，對話期間鎖定編輯，確認後等放鍵。除指定承接外，每課重設電路。不寫入分數。電路正確但取樣未達命中條件時，讓玩家重試並說明原因。
+M2.6.5 驗收版。從 Training 進入 16 課，共 18 個操作步驟。以下為教學設計，卡匣實際精簡英文台詞見 [training.lua](training.lua)。只有 Daedalus 發言，兩張頭像只在對話時出現。第 11 課還原貝爾電路後保留前兩層，讓引導的 Q1→Q2 放在第三層。自由遊玩仍沿用第一個合法位置。O 指圓鍵（鍵盤 Z）。練習目標靜止，對話期間鎖定編輯，確認後等放鍵。除指定承接外，每課重設電路。不寫入分數。電路正確但取樣未達命中條件時，讓玩家重試並說明原因。
 
 @0 至 @7 代表發射線上的原始符文，由三短柱到三長柱。畫面不印代碼。各目標分別等距框選。連結只表示應同時瞄準，僅靠計算基底的量測相關性無法證明糾纏。
 

@@ -4,7 +4,7 @@ local init_game,play_game,draw_game=_init,_update,_draw
 local fire,place,erase=measure_circuit,try_add_gate,clear_qubit_gates
 local menu,free,choice=false,false,1
 local welcome,coach,box,lesson,held
-local style={x=0,y=90,w=128,h=28,face=75,size=24,bg=0,edge=6,ink=7,voice=11,nextfx=12}
+local style={x=0,y=90,w=128,h=28,faces={128,132},offset=44,lit=15,dim=5,shade="1,2,5,2,5,1,5,2,5,10,5,12,5,5,13",bg=0,edge=6,ink=7,voice=11,nextfx=12}
 
 -- Game-owned icon palette. The dialogue module knows no lane order.
 style.icon=function(value,x,y)
@@ -16,26 +16,43 @@ style.icon=function(value,x,y)
  end
 end
 
-local course=[[1|first run|7||---------|press ⬆️ to run the empty circuit.|each glyph has three bits. @0 has three low bits.
-2|flip bit|6||x--------|tap ❎ on q0. press ⬆️ to hit @1.|x flips q0. see the right bit go from low @0 to high @1.
-3|clear|3||------x--|⬇️ clears q0. tap ⬅️ twice to q2. tap ❎ then ⬆️.|oops! clear my stray x. use q2 to hit @4.
-4|two lanes|6|7|h--------|tap 🅾️ on q0 for h. press ⬆️ to fire.|try h. watch the counts above @0 and @1.
-5|bell pair|4|7|hc1-------|tap 🅾️. hold ❎, tap ⬅️, release ❎. press ⬆️.|after h, cnot flips q1 if q0 is high. aim for @0 and @3.
-6|absorb|4|7|---------|press ⬆️ alone. watch the pulse return.|what if you hit only one end of the link?|partial
-6|sync|4|7|hc1-------|tap 🅾️. hold ❎, tap ⬅️, release ❎. press ⬆️.|the link absorbed it. hit both ends at once!
-7|weak|7||h--------|tap 🅾️ then ⬆️. watch the lasers.|try h against @0. too many lasers weaken the attack.|extra
-7|exact|7||---------|run the empty circuit with ⬆️.|the composer is clear. aim only at @0.
-8|test 1/3|5||---x-----|tap ⬅️ then ❎ then ⬆️.|three targets. take your time. first, hit @2.
-8|test 2/3|3|7|------h--|tap ⬅️ twice then 🅾️ then ⬆️.
-8|test 3/3|1|7|---hc2----|tap ⬅️ then 🅾️. hold ❎, tap ⬅️, release ❎. press ⬆️.]]
+local course=[[2|first run|7||---------|press ⬆️ to run. watch @0.|build a circuit in the composer. run it empty to fire one laser at the core on @0.
+3|x gate|6||x--------|tap ❎ on q0. press ⬆️ for @1.|your quantum register has three qubits. an x gate flips q0. which bit changes from @0 to @1?
+4|navigate|3||------x--|⬇️ clears q0. tap ⬅️ twice to q2. tap ❎ then ⬆️.|one column per qubit. layers grow upward. each slot holds a gate. clear my x and aim for @4.
+5|measure|7||---------|press ⬆️. watch the count above @0.|one shot runs and measures once. the classical register holds the outcome. its bits form a glyph. count how often @0 appears.
+6|hadamard|6|7|h--------|tap 🅾️ for h on q0. press ⬆️. watch @0 and @1.|try a hadamard gate on q0. what counts do you expect in 16 shots?
+7|sampling|6|7|h--------|press ⬆️ to repeat h on q0.|same circuit, 16 more shots. will the counts change? each lane needs four to fire.
+8|superpose|6||x--------|tap ❎ on q0. press ⬆️.|h prepared a superposition. each shot gives one outcome. in the computational basis high reads 1 and low reads 0. compare x and h. start with x.
+8|superpose|6|7|h--------|tap 🅾️ on q0. press ⬆️.|x always gave @1. now try h. either @0 or @1 can occur on each shot. counts alone cannot prove coherence.
+9|cnot|4||xc1-------|tap ❎. hold ❎, tap ⬅️, release ❎. press ⬆️.|controlled not flips the target if its control is high. flip q0 then use it to control q1. aim for @3. no entanglement yet.
+10|bell state|4|7|hc1-------|tap 🅾️. hold ❎, tap ⬅️, release ❎. press ⬆️.|use h instead of x before the same cnot. this prepares a bell state. q0 and q1 are entangled. hit @0 and @3 together.
+11|ghz state|0|7|hc1---c2---|tap ⬅️ to q1. hold ❎, tap ⬅️, release ❎. press ⬆️.|keep the bell circuit. add cnot from q1 to q2 in layer three for a greenberger-horne-zeilinger state. all three share this ghz state. aim for @0 and @7.
+12|partial|4|7|---------|press ⬆️ alone. watch the pulse return.|a link joins cores into a cluster. it means hit both at once. it does not prove entanglement. try hitting one end.|partial
+12|sync|4|7|*|hit @0 and @3 in one run.|the link absorbed the laser. now hit both cores in the same run. remember the bell circuit.
+13|weak|7||h--------|tap 🅾️ then ⬆️. watch the lasers.|try h on q0 against just one core at @0.|extra
+13|exact|7||---------|press ⬆️ alone to hit @0.|an extra laser spreads the power too thin. use the empty circuit for an exact match.
+14|trial 1/3|5||*||three clusters. no hints. take your time.
+14|trial 2/3|3|7|*
+14|trial 3/3|1|7|*]]
+local id,previous
 local function validate(g,r)
+ if lesson[5]=="*" then return r=="hit" and "pass" or "fail" end
  local code=""
  for row in all(g) do
   for gate in all(row) do code..=gate end
  end
- if lesson[1]==8 and r=="hit" then return "pass" end
  if code!=lesson[5] then return "fail" end
- return r==(lesson[8] or "hit") and "pass" or "sample"
+ if id>=5 and id<=8 or r==(lesson[8] or "hit") then return "pass" end
+ return "sample"
+end
+
+-- The guided Bell prefix reserves earlier layers for the GHZ extension.
+local depth=find_gate_depth
+function find_gate_depth(g,q,k)
+ if coach and not free and id==11 and q==1 and k=="c2" and g[1][2]=="c1" then
+  return (qubit_busy(g,1,3) or qubit_busy(g,2,3)) and 0 or 3
+ end
+ return depth(g,q,k)
 end
 
 -- A modal consumes fresh presses. Practice uses the original controller.
@@ -45,6 +62,7 @@ local function speak(text,passive)
 end
 
 local function prepare()
+ coach.peek=nil
  reset_controller()
  beam,message_timer,message=0,0,""
  lesson=coach.steps[coach.i]
@@ -55,23 +73,32 @@ local function prepare()
   box=nil
   return
  end
+ id=lesson[1]
  local a,b=lesson[3],lesson[4]
  if b=="" then b=nil end
  lesson.mask=2^(7-a)+(b and 2^(7-b) or 0)
- enemies={{a=a,b=b,mask=lesson.mask,y=26,dy=0}}
- if lesson[1]==3 then grid[1][1]="x" end
+ enemies={{a=a,b=b,mask=lesson.mask,y=10,dy=0}}
+ if id==4 then grid[1][1]="x" end
+ if id==7 or id==11 then grid[1][1]="h" end
+ if id==11 then grid[1][2]="c1" end
+end
+
+local function ready()
+ qa_event(coach,"ready")
+ begin_input_handoff()
 end
 
 local function intro(first)
  welcome=first
  prepare()
- if welcome then speak("welcome to qdav. i'm daedalus. let's calibrate qilin.")
+ if welcome then
+  enemies={}
+  speak("welcome, pilot. i'm daedalus, your mentor in the quantum davinci program, qdav. meet your quantum defense system: quantum interference laser integrated network, or qilin.")
  elseif lesson[7] then speak(lesson[7])
  else
   box=nil
   qa_event(coach,"dialogue_complete")
-  qa_event(coach,"ready")
-  begin_input_handoff()
+  ready()
  end
 end
 
@@ -138,6 +165,7 @@ end
 
 function measure_circuit()
  if not coach then return fire() end
+ box=nil
  qa_event(coach,"circuit_run",grid)
  fire_grid(enemies)
  if not free then qa_event(coach,"measurement_ready",result) end
@@ -177,31 +205,34 @@ function _update()
     else coach.state="practice" begin_input_handoff() end
     return
    end
-   -- Preview the Academy sampling cue only in the guided H exercise.
-   if lesson[1]==4 then
+   local sampling=id>=5 and id<=7
+   if sampling then
     coach.peek=(coach.peek or 46)-1
     if coach.peek>0 then return end
     coach.peek=nil
    end
    qa_event(coach,"effect_complete")
-   local msg="match the glyphs."
+   local msg="check the gates and try again."
    if coach.result=="pass" then
     if coach.i==#coach.steps then
-     msg="four shots out of 16 fire a laser. happy shooting!"
+     id=15
+     msg="calibration complete, pilot. press 🅾️ to start your mission."
+    elseif sampling then
+     local pair="@0 "..counts[states[1]].."  @1 "..counts[states[2]]
+     msg=id==5 and "@0 count: "..counts[states[1]]..". the fire threshold is four shots per lane." or
+      id==6 and "counts: "..pair.." out of 16." or
+      "before: "..previous..". now: "..pair..". counts may change or stay the same."
+     previous=pair
     else
      qa_event(coach,"dialogue_complete")
      intro()
      return
     end
-   elseif coach.result=="sample" then
-    msg="correct circuit. sample again with ⬆️."
-   elseif coach.tries>=3 then msg=lesson[6]
-   elseif coach.tries==2 then msg="read bits from right to left: q0, q1, q2."
+   elseif coach.result=="sample" then msg="correct circuit. counts vary. try the same circuit again."
    elseif result=="partial" then msg="the link absorbed it. hit both ends at once."
    elseif result=="extra" then msg="too many lasers. match the cluster exactly."
    elseif result=="no beam" then msg="no lane got four shots. try fewer gates."
-   elseif result=="miss" then msg="no overlap. check the glyphs."
-   elseif result=="hit" then msg="hit! now use the requested gates." end
+   elseif result=="miss" then msg="no overlap. check the glyphs." end
    speak(msg)
   end
   return
@@ -209,7 +240,16 @@ function _update()
  local advance=modal_confirm_pressed() and not held
  held=btn(4)
  if qa_read(box,advance) then
-  if welcome then intro() return end
+  if welcome then
+   if welcome==true then
+    welcome=1
+    speak("look at the fireline. each glyph has three bits. tall means high. short means low. here is @7.")
+   elseif welcome==1 then
+    welcome=2
+    speak("find @0. all three bits are low. press 🅾️ when ready.")
+   else intro() end
+   return
+  end
   qa_event(coach,"dialogue_complete")
   if coach.state=="complete" then leave()
   elseif coach.state=="intro" then intro()
@@ -217,10 +257,9 @@ function _update()
    local retry=coach.state=="retry" and coach.result=="sample"
    prepare()
    if retry then grid=coach.saved end
-   if lesson[1]==8 and coach.tries<2 and not retry then box=nil
+   if id==14 then box=nil
    else speak(retry and "same circuit. press ⬆️ to sample again." or lesson[6],true) end
-   qa_event(coach,"ready")
-   begin_input_handoff()
+   ready()
   end
  end
 end
@@ -255,21 +294,24 @@ function _draw()
  pal()
  if free then print("practice",88,13,15)
  else
-  local done=coach.result=="pass" and coach.state=="feedback"
-  print("lesson 0"..(welcome and 0 or done and 9 or lesson[1]),88,13,15)
-  print(welcome and "welcome" or done and "ready" or lesson[2],88,22,7)
-  print("step "..coach.i.."/12",88,31,6)
+  local n=welcome and (welcome==true and 0 or 1) or id
+  print("lesson "..(n<10 and "0" or "")..n,88,13,15)
+  print(n==0 and "welcome" or n==1 and "glyph" or n==15 and "ready" or lesson[2],88,22,7)
+  if n>1 and n<15 then print("step "..coach.i.."/"..#coach.steps,88,31,6) end
+  if n==1 then
+   local x=lane(welcome==1 and 0 or 7)
+   rect(x-1,118,x+7,125,15)
+  end
  end
  draw_feedback()
  draw_circuit()
  if coach.state=="practice" and box then
-  for j=1,9 do
-   if sub(lesson[5],j,j)!="-" then
-    local q=flr((j-1)/3)
-    local d=grid[q+1][1]=="h" and sub(lesson[5],j+1,j+1)=="c" and 2 or 1
-    if grid[q+1][d]=="-" then qa_focus(107-q*8,73-d*8,9,9,phase,15) end
-    break
-   end
+  local k=lesson[5]
+  if k!="*" and k!="---------" then
+   local q=id==4 and 2 or id==11 and 1 or 0
+   local row=grid[q+1]
+   local h=id==11 and 3 or row[1]=="-" and 1 or sub(k,2,2)=="c" and 2
+   if h and row[h]=="-" then qa_focus(107-q*8,73-h*8,9,9,phase,15) end
   end
   for i=0,7 do
    if phase%24<18 and band(lesson.mask,2^(7-i))>0 then rect(lane(i)-1,118,lane(i)+7,125,15) end

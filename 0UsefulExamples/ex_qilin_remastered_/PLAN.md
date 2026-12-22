@@ -13,8 +13,8 @@ The base cart still opens Survival.
 - .0–1 · Use the [standard](../../docs/terminology/README.md#english) and [series register](README.md#english). Audit player text separately from code identifiers.
 - .2 · training.lua replaces binary addresses with inline Glyphs via modules/dialogue.lua. The cart uses the same art on the Fireline. Pad the five-by-four ink by one pixel inside the outline on every side.
 - .3 · ex_qilin_remastered.p8 and training.lua translate extra and no beam to WEAK and NO LASER. Keep event keys, family names, matching priority, input, scoring and layout.mission stable.
-- .4 · [Academy 00–15](ACADEMY.md#english) is a design checkpoint. Preview Counts for 45 frames in Training lesson 04 only, using the existing H exercise. Lite uses 7,366 of 8,192 tokens (+275 including 69 for Counts), Full 7,778. Recheck both after adding lessons.
-- .5 · Implement and playtest lessons and temporary Counts. .6 · Migrate Training / Practice / Survival to Academy / Simulator / Mission in the menu, HUD and story. .7 · Verify portability and both profiles. .8 · Update index.html, site/app.js, controls, exports and Pages together after acceptance. Public copy follows the published cart until then.
+- .4 · [Academy 00–15](ACADEMY.md#english) is a design checkpoint. Previewed Counts for 45 frames in Training lesson 04 only, using the existing H exercise. Lite uses 7,366 of 8,192 tokens (+275 including 69 for Counts), Full 7,778. Recheck both after adding lessons.
+- .5 · Implemented 00–15 in Training with paired portraits and temporary Counts. See [review instructions](ACADEMY.md#english). .6 · Migrate Training / Practice / Survival to Academy / Simulator / Mission in the menu, HUD and story. .7 · Verify portability and both profiles. .8 · Update index.html, site/app.js, controls, exports and Pages together after acceptance. Public copy follows the published cart until then.
 
 The following M2.0–5 plan is historical. Earlier scripts and labels describe that release.
 
@@ -133,8 +133,8 @@ and 1,291 for the campaign, menu and integration (7,503 with Full or 7,091 with 
 - .0–1　依[共用標準](../../docs/terminology/README.md#zh-tw)與[系列決策](README.md#zh-tw)分開盤點玩家文字與程式名稱。
 - .2　training.lua 透過 modules/dialogue.lua 將二進位位址換成行內符文。卡匣發射線共用圖案，五乘四像素的柱形與框線四邊各留一像素。
 - .3　ex_qilin_remastered.p8 與 training.lua 將 extra、no beam 顯示為 WEAK、NO LASER。保留事件名稱、敵人類別、判定順序、操作、計分與 layout.mission。
-- .4　[學院 00–15](ACADEMY.md#zh-tw)為課程設計。現行 12 步只在 Training 第 04 課 H 練習試顯次數 45 幀。Lite 使用 7,366／8,192 tokens（增加 275，含次數顯示 69），Full 使用 7,778。加課後重測。
-- .5　實作並試玩課程與暫時次數顯示。.6　選單、資訊欄和世界觀將 Training、Practice、Survival 依序改為 Academy、Simulator、Mission。.7　驗證可攜性與兩種版本。.8　驗收後同步更新 index.html、site/app.js、按鍵、匯出檔與 Pages。此前公開文案維持發行版內容。
+- .4　[學院 00–15](ACADEMY.md#zh-tw)為課程設計。當時 12 步只在 Training 第 04 課 H 練習試顯次數 45 幀。Lite 使用 7,366／8,192 tokens（增加 275，含次數顯示 69），Full 使用 7,778。加課後重測。
+- .5　Training 已整合 00–15 課、雙頭像與暫時次數顯示。參閱[驗收說明](ACADEMY.md#zh-tw)。.6　選單、資訊欄和世界觀將 Training、Practice、Survival 依序改為 Academy、Simulator、Mission。.7　驗證可攜性與兩種版本。.8　驗收後同步更新 index.html、site/app.js、按鍵、匯出檔與 Pages。此前公開文案維持發行版內容。
 
 以下保留 M2.0–5 歷史規劃與當時台詞。
 
