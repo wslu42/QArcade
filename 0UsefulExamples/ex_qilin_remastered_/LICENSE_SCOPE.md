@@ -32,9 +32,12 @@ is reproduced in [NOTICE](NOTICE). Retain it for copies and substantial
 portions of the original work within its grant. It does not supersede
 separate component terms.
 
-M1 adapts Survival formations, timing and attack rules. The original upper 64 graphics rows,
-label, sprite flags, map, sound effects and music sections match the supplied
-cartridge after line-ending and final whitespace normalization. Color
+M1 adapts Survival formations, timing and attack rules. The label, sprite flags, map, sound effects and music sections match the supplied
+cartridge after line-ending and final whitespace normalization. The upper
+graphics bank retains original art at its original indices. M2.6.5 cleared
+35 unused 8×8 cells in the derivative only (14, 18, 25, 27, 29–31, 64–77,
+88–93, 104–109, 120, 123). This includes the previous portraits. The
+reference cartridge above retains the complete original art. Color
 remapping, clipping and animation timing happen at runtime. The historical
 [Qilin cartridge](../../5QShooter_wsLu/qilin.p8) was a comparison reference.
 
