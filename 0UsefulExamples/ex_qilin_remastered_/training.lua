@@ -6,31 +6,21 @@ local menu,free,choice=false,false,1
 local welcome,coach,box,lesson,held
 local style={x=0,y=90,w=128,h=28,faces={128,132},offset=44,lit=15,dim=5,shade="1,2,5,2,5,1,5,2,5,10,5,12,5,5,13",bg=0,edge=6,ink=7,voice=11,nextfx=12}
 
--- Game-owned icon palette. The dialogue module knows no lane order.
-style.icon=function(value,x,y)
- if value<8 then
-  pal(14,4)
-  pal(7,15)
-  draw_glyph(value,x,y+1)
-  pal()
- end
-end
-
-local course=[[2|first run|7||---------|press ⬆️ to run. watch @0.|build a circuit in the composer. run it empty to fire one laser at the core on @0.
-3|x gate|6||x--------|tap ❎ on q0. press ⬆️ for @1.|your quantum register has three qubits. an x gate flips q0. which bit changes from @0 to @1?
-4|navigate|3||------x--|⬇️ clears q0. tap ⬅️ twice to q2. tap ❎ then ⬆️.|one column per qubit. layers grow upward. each slot holds a gate. clear my x and aim for @4.
-5|measure|7||---------|press ⬆️. watch the count above @0.|one shot runs and measures once. the classical register holds the outcome. its bits form a glyph. count how often @0 appears.
-6|hadamard|6|7|h--------|tap 🅾️ for h on q0. press ⬆️. watch @0 and @1.|try a hadamard gate on q0. what counts do you expect in 16 shots?
+local course=[[2|first run|7||---------|press ⬆️ to run. watch the boxed glyph.|build a circuit in the composer. run it empty to fire one laser at the core above the three short bars.
+3|x gate|6||x--------|tap ❎ on q0. press ⬆️. watch the right bar.|your quantum register has three qubits. an x gate flips q0. look at the boxed glyph. only its right bar is tall.
+4|navigate|3||------x--|⬇️ clears q0. tap ⬅️ twice to q2. tap ❎ then ⬆️.|one column per qubit. layers grow upward. each slot holds a gate. clear my x and aim for the glyph with a tall left bar.
+5|measure|7||---------|press ⬆️. watch the count above the box.|one shot runs and measures once. the classical register holds the outcome. its bits form a glyph. count how often all three bits are low.
+6|hadamard|6|7|h--------|tap 🅾️ for h on q0. press ⬆️. watch both boxes.|try a hadamard gate on q0. compare the two boxed glyphs. how often will each appear in 16 shots?
 7|sampling|6|7|h--------|press ⬆️ to repeat h on q0.|same circuit, 16 more shots. will the counts change? each lane needs four to fire.
-8|superpose|6||x--------|tap ❎ on q0. press ⬆️.|h prepared a superposition. each shot gives one outcome. in the computational basis high reads 1 and low reads 0. compare x and h. start with x.
-8|superpose|6|7|h--------|tap 🅾️ on q0. press ⬆️.|x always gave @1. now try h. either @0 or @1 can occur on each shot. counts alone cannot prove coherence.
-9|cnot|4||xc1-------|tap ❎. hold ❎, tap ⬅️, release ❎. press ⬆️.|controlled not flips the target if its control is high. flip q0 then use it to control q1. aim for @3. no entanglement yet.
-10|bell state|4|7|hc1-------|tap 🅾️. hold ❎, tap ⬅️, release ❎. press ⬆️.|use h instead of x before the same cnot. this prepares a bell state. q0 and q1 are entangled. hit @0 and @3 together.
-11|ghz state|0|7|hc1---c2---|tap ⬅️ to q1. hold ❎, tap ⬅️, release ❎. press ⬆️.|keep the bell circuit. add cnot from q1 to q2 in layer three for a greenberger-horne-zeilinger state. all three share this ghz state. aim for @0 and @7.
+8|superpose|6||x--------|tap ❎ on q0. press ⬆️.|h prepared a superposition. each shot gives one outcome. in the computational basis high reads 1 and low reads 0. the boxed glyph has two short bars and one tall bar. it reads 001. compare x and h. start with x.
+8|superpose|6|7|h--------|tap 🅾️ on q0. press ⬆️.|x always gave 001. now try h. either 000 or 001 can occur on each shot. counts alone cannot prove coherence.
+9|cnot|4||xc1-------|tap ❎. hold ❎, tap ⬅️, release ❎. press ⬆️.|controlled not flips the target if its control is high. flip q0 then use it to control q1. aim for 011. no entanglement yet.
+10|bell state|4|7|hc1-------|tap 🅾️. hold ❎, tap ⬅️, release ❎. press ⬆️.|use h instead of x before the same cnot. this prepares a bell state. q0 and q1 are entangled. hit 000 and 011 together.
+11|ghz state|0|7|hc1---c2---|tap ⬅️ to q1. hold ❎, tap ⬅️, release ❎. press ⬆️.|keep the bell circuit. add cnot from q1 to q2 in layer three for a greenberger-horne-zeilinger state. all three share this ghz state. aim for 000 (three short bars) and 111 (three tall bars).
 12|partial|4|7|---------|press ⬆️ alone. watch the pulse return.|a link joins cores into a cluster. it means hit both at once. it does not prove entanglement. try hitting one end.|partial
-12|sync|4|7|*|hit @0 and @3 in one run.|the link absorbed the laser. now hit both cores in the same run. remember the bell circuit.
-13|weak|7||h--------|tap 🅾️ then ⬆️. watch the lasers.|try h on q0 against just one core at @0.|extra
-13|exact|7||---------|press ⬆️ alone to hit @0.|an extra laser spreads the power too thin. use the empty circuit for an exact match.
+12|sync|4|7|*|hit 000 and 011 in one run.|the link absorbed the laser. now hit both cores in the same run. remember the bell circuit.
+13|weak|7||h--------|tap 🅾️ then ⬆️. watch the lasers.|try h on q0 against just one core at 000.|extra
+13|exact|7||---------|press ⬆️ alone to hit 000.|an extra laser spreads the power too thin. use the empty circuit for an exact match.
 14|trial 1/3|5||*||three clusters. no hints. take your time.
 14|trial 2/3|3|7|*
 14|trial 3/3|1|7|*]]
@@ -218,8 +208,8 @@ function _update()
      id=15
      msg="calibration complete, pilot. press 🅾️ to start your mission."
     elseif sampling then
-     local pair="@0 "..counts[states[1]].."  @1 "..counts[states[2]]
-     msg=id==5 and "@0 count: "..counts[states[1]]..". the fire threshold is four shots per lane." or
+     local pair="left "..counts[states[2]]..", right "..counts[states[1]]
+     msg=id==5 and "all low: "..counts[states[1]]..". the fire threshold is four shots per lane." or
       id==6 and "counts: "..pair.." out of 16." or
       "before: "..previous..". now: "..pair..". counts may change or stay the same."
      previous=pair
@@ -243,10 +233,10 @@ function _update()
   if welcome then
    if welcome==true then
     welcome=1
-    speak("look at the fireline. each glyph has three bits. tall means high. short means low. here is @7.")
+    speak("look at the fireline. each glyph has three bits. tall means high. short means low. the box marks three tall bars.")
    elseif welcome==1 then
     welcome=2
-    speak("find @0. all three bits are low. press 🅾️ when ready.")
+    speak("now look at the box on the right. three short bars mean all three bits are low. press 🅾️ when ready.")
    else intro() end
    return
   end
@@ -298,9 +288,13 @@ function _draw()
   print("lesson "..(n<10 and "0" or "")..n,88,13,15)
   print(n==0 and "welcome" or n==1 and "glyph" or n==15 and "ready" or lesson[2],88,22,7)
   if n>1 and n<15 then print("step "..coach.i.."/"..#coach.steps,88,31,6) end
-  if n==1 then
-   local x=lane(welcome==1 and 0 or 7)
-   rect(x-1,118,x+7,125,15)
+  -- During speech and editing, outline exactly the referenced lanes.
+  if box and n>0 and n<14 then
+   local mask=welcome==1 and 128 or welcome==2 and 1 or lesson.mask
+   local color=({10,6,7,6})[1+phase\15]
+   for i=0,7 do
+    if band(mask,2^(7-i))>0 then rect(lane(i)-1,118,lane(i)+7,125,color) end
+   end
   end
  end
  draw_feedback()
@@ -312,9 +306,6 @@ function _draw()
    local row=grid[q+1]
    local h=id==11 and 3 or row[1]=="-" and 1 or sub(k,2,2)=="c" and 2
    if h and row[h]=="-" then qa_focus(107-q*8,73-h*8,9,9,phase,15) end
-  end
-  for i=0,7 do
-   if phase%24<18 and band(lesson.mask,2^(7-i))>0 then rect(lane(i)-1,118,lane(i)+7,125,15) end
   end
  end
  if coach.peek then

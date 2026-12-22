@@ -48,11 +48,7 @@ the left portrait in pixels. shade maps indices 1–15 for the listener
 using pal(split(...)). Draw with the default palette. The renderer resets
 it with pal() and omits portraits for passive prompts.
 
-Optional style.icon(index,x,y) draws a game-owned 8×8 inline icon. Use @0
-through @9 in plain P8SCII dialogue. Each occupies eight pixels and one
-reveal step. Slots 16–25 are reserved internally in icon mode. Without
-this callback @digits stay literal. Restore any changed palette in the callback.
-Qilin uses @0–@7. The framework imposes no lane or sprite order.
+Dialogue uses native PICO-8 text. Hosts draw target highlights separately.
 
 - `qa_say(style,text,passive)` queues wrapped pages. Supply nonempty,
   single-paragraph P8SCII text and x, y, w, h, bg, edge, ink. Use the default
@@ -100,9 +96,9 @@ python -m unittest discover -s tests -v
 python tools/check_module_budget.py /path/to/pico8 ../ex_qilin_remastered_/ex_qilin_remastered.p8 --profile lite --adapter ../ex_qilin_remastered_/training.lua --limit 8192
 ```
 
-Lite core 4,993 tokens, Dialogue +781, Director +314, adapter +1,624.
-Total 7,712 of 8,192. Native PNG code 42,508 bytes, compressed 14,594.
-Full uses 8,124 tokens (68 free). Recheck after edits.
+Lite core 4,993 tokens, Dialogue +652, Director +314, adapter +1,601.
+Total 7,560 of 8,192. Native PNG code 42,233 bytes, compressed 14,471.
+Full uses 7,972 tokens (220 free). Recheck after edits.
 
 <a name="zh-tw"></a>
 
@@ -142,9 +138,7 @@ shade="1,2,5,2,5,1,5,2,5,10,5,12,5,5,13"。
 聆聽者以 pal(split(...)) 對應色號 1–15。請從預設色盤繪製，完成後會呼叫 pal()。
 操作提示不顯示頭像。
 
-選用 style.icon(index,x,y) 可由遊戲繪製 8×8 行內圖示。純文字中以 @0 至 @9 表示，
-每個圖示寬八像素，逐字顯示時占一步。啟用時內部保留字碼 16–25，未啟用時 @ 與數字照常呈現。
-回呼若修改色盤須自行還原。Qilin 使用 @0 至 @7，框架不指定航道或素材順序。
+對話直接使用 PICO-8 文字。目標框線由遊戲另外繪製。
 
 - `qa_say(style,text,passive)` 將文字換行並排入頁面佇列。傳入非空的單段 P8SCII 文字與
   x、y、w、h、bg、edge、ink。採標準 4／8 px 字型，高度為行數乘 8 加 4，
@@ -186,4 +180,4 @@ python -m unittest discover -s tests -v
 python tools/check_module_budget.py /path/to/pico8 ../ex_qilin_remastered_/ex_qilin_remastered.p8 --profile lite --adapter ../ex_qilin_remastered_/training.lua --limit 8192
 ```
 
-Lite 核心 4,993 tokens、對話 +781、教學控制器 +314、轉接程式 +1,624，共 7,712／8,192。原生 PNG 卡匣程式碼 42,508 位元組，壓縮後 14,594 位元組。Full 使用 8,124 tokens，剩餘 68。修改後請重測。
+Lite 核心 4,993 tokens、對話 +652、教學控制器 +314、轉接程式 +1,601，共 7,560／8,192。原生 PNG 卡匣程式碼 42,233 位元組，壓縮後 14,471 位元組。Full 使用 7,972 tokens，剩餘 220。修改後請重測。

@@ -1,20 +1,5 @@
 -- Fixed PICO-8 font. Wrap once, reveal by offset, draw without reading input.
 function qa_say(s,text,passive)
- -- A registered @digit occupies one reveal step and one 8px cell.
- if s.icon then
-  local out,i="",1
-  while i<=#text do
-   local ch=sub(text,i,i)
-   local k=ord(text,i+1)
-   if ch=="@" and k and k>=48 and k<=57 then
-    ch=chr(k-32)
-    i+=1
-   end
-   out..=ch
-   i+=1
-  end
-  text=out
- end
  local w=s.w-4-(s.size and s.size+4 or 0)
  local rows=(s.h-2)\8
  assert(w>=16 and rows>0 and #text>0)
@@ -26,7 +11,7 @@ function qa_say(s,text,passive)
   while j<=#text do
    local ch=sub(text,j,j)
    if ch==" " then space=j end
-   limit-=(ord(ch)>=128 or s.icon and ord(ch)<26) and 8 or 4
+   limit-=ord(ch)>=128 and 8 or 4
    if limit<0 then break end
    j+=1
   end
@@ -97,20 +82,7 @@ function qa_box(d)
  end
  for i=1,d.ready and #lines or d.row do
   local row=not d.ready and i==d.row and sub(lines[i],1,d.col) or lines[i]
-  if s.icon then
-   local px=x
-   for j=1,#row do
-    local k=ord(row,j)
-    if k>=16 and k<26 then
-     s.icon(k-16,px,y)
-     px+=8
-    else
-     px=print(sub(row,j,j),px,y,s.ink)
-    end
-   end
-  else
-   print(row,x,y,s.ink)
-  end
+  print(row,x,y,s.ink)
   y+=8
  end
  if d.ready and not d.passive then

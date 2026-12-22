@@ -6,7 +6,7 @@
 
 M2.6.5 review build. Choose Training. The 16 lessons contain 18 interactive steps. The script below gives teaching intent. [training.lua](training.lua) contains the compact English dialogue. Daedalus alone speaks. The two portraits appear only for modal dialogue. In lesson 11 the restored Bell circuit reserves Layers 1–2 so the guided Q1→Q2 gate goes to Layer 3. Free play keeps its original first-fit rule. O means the PICO-8 circle button (Z). Keep targets still, freeze editing during speech and consume the confirmation release. Reset the starting circuit between lessons unless specified. No score writes. Retry a correct circuit with unlucky sampling without blaming the Pilot.
 
-In the script @0 through @7 stand for inline Fireline art, from three short bars to three tall bars. Never print these codes. Use one highlight per target, equally padded. A Link means simultaneous targeting only. Computational-basis correlations alone cannot establish Entanglement.
+Follow the pulsing Fireline boxes during dialogue and editing. Read Counts from left to right across the two boxes. Trials hide the boxes. A Link means simultaneous targeting only. Computational-basis correlations alone cannot establish Entanglement.
 
 ## Temporary Shot Counts
 
@@ -36,17 +36,17 @@ Advance with O. Hold and release without adding H.
 
 > Tall means High. Short means Low.
 
-> Find @0. All three Bits are Low.
+> Look at the rightmost box. All three Bits are Low.
 
-Highlight @7 then @0 without firing. O confirms.
+Highlight the three tall bars, then the three short bars without firing. O confirms.
 
 ### 02 · First Run
 
 > Build a circuit in the Composer.
 
-> Press ↑ to Run it empty. Watch @0.
+> Press ↑ to Run it empty. Watch the boxed Glyph.
 
-Empty Run. One Laser hits the Core at @0.
+Empty Run. One Laser hits the Core above the three short bars.
 
 ### 03 · X Gate
 
@@ -54,7 +54,7 @@ Empty Run. One Laser hits the Core at @0.
 
 > Select Q0. An X Gate flips it.
 
-> Look for @1. Which Bit changed?
+> Look at the tall bar on the right. Which Bit changed?
 
 Tap X at Q0 and Run. Only the right Bit changes.
 
@@ -64,7 +64,7 @@ Tap X at Q0 and Run. Only the right Bit changes.
 
 > A Slot holds a Gate. Clear Q0 with ↓.
 
-> Move left twice. Flip Q2 for @4.
+> Move left twice. Flip Q2 to raise the left bar.
 
 Preload X on Q0. Require Clear, move to Q2, X and Run.
 
@@ -74,7 +74,7 @@ Preload X on Q0. Require Clear, move to Q2, X and Run.
 
 > The Classical Register stores the Outcome.
 
-> Its Bits form a Glyph. Count how often @0 appears.
+> Its Bits form a Glyph. Count how often all three Bits are Low.
 
 > That Count is 16. Four is the Fire Threshold.
 
@@ -84,7 +84,7 @@ Empty Run. Show 16 under observation, then explain Count and the 4-shot Fire Thr
 
 > Try a Hadamard Gate on Q0. Tap O.
 
-> Run it. Watch @0 and @1.
+> Run it. Watch both boxes.
 
 H on Q0. Observe real Counts before naming the state. Do not require 8/8.
 
@@ -100,7 +100,7 @@ Restore H and repeat. Compare actual totals. Accept equal or different splits an
 
 > H prepared a Superposition. Each Shot gives one Outcome.
 
-> In the Computational Basis, High reads 1 and Low reads 0.
+> In the Computational Basis, High reads 1 and Low reads 0. The boxed Glyph reads 001, two short bars and one tall bar.
 
 > Compare X with H on Q0.
 
@@ -112,9 +112,9 @@ Run X and H separately. Explain deterministic versus variable predictions. Count
 
 > Flip Q0. Hold X, tap Left, release X.
 
-> Q0 controls Q1. Aim for @3.
+> Q0 controls Q1. Aim for 011.
 
-X on Q0 then CX 0→1. Hit @3. This example is separable.
+X on Q0 then CX 0→1. Hit 011. This example is separable.
 
 ### 10 · Bell State
 
@@ -122,7 +122,7 @@ X on Q0 then CX 0→1. Hit @3. This example is separable.
 
 > You prepared a Bell State. Q0 and Q1 are entangled.
 
-> Aim for @0 and @3 together.
+> Aim for 000 and 011 together.
 
 H0, CX 0→1. Require this preparation and Exact Match. Attribute entanglement to preparation, never to the Link.
 
@@ -134,7 +134,7 @@ H0, CX 0→1. Require this preparation and Exact Match. Attribute entanglement t
 
 > All three Qubits share this GHZ State.
 
-> Aim for @0 and @7.
+> Aim for 000 (three short bars) and 111 (three tall bars).
 
 Restore Bell grid. Move left to Q1, hold X, tap Left and release. Verify three Layers and both endpoints.
 
@@ -146,11 +146,11 @@ Restore Bell grid. Move left to Q1, hold X, tap Left and release. Verify three L
 
 > Now hit both Cores in one Run.
 
-Against @0 and @3, first require PARTIAL and a complete pulse, then an exact hit.
+Against 000 and 011, first require PARTIAL and a complete pulse, then an exact hit.
 
 ### 13 · Weak
 
-> Try H against @0 alone.
+> Try H against 000 alone.
 
 > An extra Laser spreads the power too thin.
 
@@ -162,7 +162,7 @@ Wait for actual WEAK before explaining it. Retry sampling if needed. Run empty f
 
 > Three Clusters. No hints. Take your time.
 
-Hide dialogue and Counts. Present @2, then @0 + @4, then @0 + @6. Accept any exact solution.
+Hide dialogue and Counts. Present 010, then 000 + 100, then 000 + 110. Accept any exact solution.
 
 ### 15 · Ready
 
@@ -182,7 +182,7 @@ Confirm, wait for release and start Mission at normal speed with a clean grid an
 
 M2.6.5 驗收版。從 Training 進入 16 課，共 18 個操作步驟。以下為教學設計，卡匣實際精簡英文台詞見 [training.lua](training.lua)。只有 Daedalus 發言，兩張頭像只在對話時出現。第 11 課還原貝爾電路後保留前兩層，讓引導的 Q1→Q2 放在第三層。自由遊玩仍沿用第一個合法位置。O 指圓鍵（鍵盤 Z）。練習目標靜止，對話期間鎖定編輯，確認後等放鍵。除指定承接外，每課重設電路。不寫入分數。電路正確但取樣未達命中條件時，讓玩家重試並說明原因。
 
-@0 至 @7 代表發射線上的原始符文，由三短柱到三長柱。畫面不印代碼。各目標分別等距框選。連結只表示應同時瞄準，僅靠計算基底的量測相關性無法證明糾纏。
+對話和編輯期間觀察發射線的脈衝框。兩個目標的次數回顧由左到右讀取。測驗時隱藏框線。連結只表示應同時瞄準，僅靠計算基底的量測相關性無法證明糾纏。
 
 ## 暫時顯示取樣次數
 
@@ -210,17 +210,17 @@ M2.6.5 驗收版。從 Training 進入 16 課，共 18 個操作步驟。以下�
 
 > 長柱為高，短柱為低。
 
-> 找出三個位元都低的 @0。
+> 看最右框，三個位元都低。
 
-依序標示 @7 與 @0，不射擊，按 O 確認。
+依序框選三長柱與三短柱，不射擊，按 O 確認。
 
 ### 02 · First Run
 
 > 在電路編輯器建立電路。
 
-> 按 ↑ 執行空電路，觀察 @0。
+> 按 ↑ 執行空電路，觀察框內的符文。
 
-空電路執行一次，單道雷射命中 @0 的核心。
+空電路執行一次，單道雷射命中三短柱上方的核心。
 
 ### 03 · X Gate
 
@@ -228,7 +228,7 @@ M2.6.5 驗收版。從 Training 進入 16 課，共 18 個操作步驟。以下�
 
 > 在 Q0 放 X 閘翻轉它。
 
-> 觀察 @1，哪個位元改變了？
+> 看框內右邊的長柱，哪個位元改變了？
 
 在 Q0 短按 X 再執行。僅右側位元改變。
 
@@ -238,7 +238,7 @@ M2.6.5 驗收版。從 Training 進入 16 課，共 18 個操作步驟。以下�
 
 > 每格可放一個閘。按 ↓ 清除 Q0。
 
-> 向左兩次，到 Q2 翻轉，瞄準 @4。
+> 向左兩次，到 Q2 翻轉，瞄準左柱高的符文。
 
 預放 Q0 的 X。先清除，再移到 Q2 放 X 並執行。
 
@@ -248,7 +248,7 @@ M2.6.5 驗收版。從 Training 進入 16 課，共 18 個操作步驟。以下�
 
 > 古典暫存器記錄量測結果。
 
-> 位元組成符文。觀察 @0 出現幾次。
+> 位元組成符文。觀察三個位元都低的結果出現幾次。
 
 > 共 16 次。達到 4 次就會發射。
 
@@ -258,7 +258,7 @@ M2.6.5 驗收版。從 Training 進入 16 課，共 18 個操作步驟。以下�
 
 > 在 Q0 短按 O 加入 Hadamard 閘。
 
-> 執行，觀察 @0 與 @1。
+> 執行，觀察兩個框。
 
 Q0 放 H。先看實際次數，不先說出態名，不要求各 8 次。
 
@@ -274,7 +274,7 @@ Q0 放 H。先看實際次數，不先說出態名，不要求各 8 次。
 
 > H 製備了疊加態。每次取樣只產生一個結果。
 
-> 在計算基底量測，高記為 1，低記為 0。
+> 在計算基底量測，高記為 1，低記為 0。框內兩短一長，讀作 001。
 
 > 比較 Q0 的 X 和 H。
 
@@ -286,9 +286,9 @@ Q0 放 H。先看實際次數，不先說出態名，不要求各 8 次。
 
 > 翻轉 Q0，按住 X、短按左再放開 X。
 
-> Q0 控制 Q1，瞄準 @3。
+> Q0 控制 Q1，瞄準 011。
 
-Q0 放 X，再放 CX 0→1，命中 @3。此例沒有糾纏。
+Q0 放 X，再放 CX 0→1，命中 011。此例沒有糾纏。
 
 ### 10 · Bell State
 
@@ -296,7 +296,7 @@ Q0 放 X，再放 CX 0→1，命中 @3。此例沒有糾纏。
 
 > 這是貝爾態，Q0 和 Q1 已糾纏。
 
-> 同時瞄準 @0、@3。
+> 同時瞄準 000、011。
 
 以 H0、CX 0→1 製備並完全吻合。糾纏來自製備，並非由連結判定。
 
@@ -306,7 +306,7 @@ Q0 放 X，再放 CX 0→1，命中 @3。此例沒有糾纏。
 
 > 三個量子位元形成 GHZ 態。
 
-> 瞄準 @0、@7。
+> 瞄準 000（三短柱）與 111（三長柱）。
 
 還原貝爾電路，左移到 Q1，按住 X、短按左再放開。驗證三層與兩端命中。
 
@@ -318,11 +318,11 @@ Q0 放 X，再放 CX 0→1，命中 @3。此例沒有糾纏。
 
 > 接著在同一次執行命中兩端。
 
-面對 @0、@3，先觸發 PARTIAL 並等脈衝往返，再完全命中。
+面對 000、011，先觸發 PARTIAL 並等脈衝往返，再完全命中。
 
 ### 13 · Weak
 
-> 對單一 @0 嘗試 H。
+> 對單一 000 嘗試 H。
 
 > 多餘雷射分散威力。
 
@@ -334,7 +334,7 @@ Q0 放 X，再放 CX 0→1，命中 @3。此例沒有糾纏。
 
 > 三組群集。這次沒有提示，慢慢來。
 
-收起對話與次數。依序出現 @2、@0 與 @4、@0 與 @6。任何完全命中的解法都可通過。
+收起對話與次數。依序出現 010、000 與 100、000 與 110。任何完全命中的解法都可通過。
 
 ### 15 · Ready
 
