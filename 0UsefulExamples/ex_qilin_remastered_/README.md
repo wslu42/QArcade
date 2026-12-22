@@ -41,7 +41,7 @@ One Run takes 16 Shots. Measure once per Shot. Each Outcome adds one to its Coun
 
 ## Reading the result
 
-In priority order, with the same resolution rules as M2.5, the development build displays
+In priority order, with the same resolution rules as M2.5, M2.6.5 Lite displays
 
 - HIT for an Exact Match of Laser and Cluster Lanes. Survival adds +N for all identical matches. Lasers stop at the farthest match. A three-frame flash precedes the six-frame burst.
 - NO LASER when all Counts fall below four.
@@ -53,7 +53,7 @@ Effects follow instant resolution. Survival starts mixed. Changing to single, Ha
 
 ## Series decisions
 
-The [Academy course](ACADEMY.md#english) is playable locally. Mode renaming is pending. The published M2.5 build still uses EXTRA and NO BEAM.
+Choose Training on [QArcade](https://wslu42.github.io/QArcade/) to play the [Academy course](ACADEMY.md#english) in M2.6.5 Lite. WEAK and NO LASER replace EXTRA and NO BEAM.
 
 | ID | Approved decision |
 |---|---|
@@ -154,7 +154,7 @@ The game includes components with different reuse terms.
 
 ## 判讀射擊結果
 
-開發版維持 M2.5 判定順序。
+M2.6.5 Lite 維持 M2.5 判定順序。
 
 - HIT 表示雷射航道與群集完全吻合。Survival 的 +N 計入所有相同群集。雷射停在最遠命中處，閃白三幀後爆破六幀。
 - NO LASER 表示沒有航道達到四次。
@@ -166,7 +166,7 @@ The game includes components with different reuse terms.
 
 ## 系列決策
 
-[學院課程](ACADEMY.md#zh-tw)已可本機試玩，新模式名稱仍在規劃。已發行的 M2.5 仍顯示 EXTRA 與 NO BEAM。
+在 [QArcade](https://wslu42.github.io/QArcade/) 選 Training 即可試玩 M2.6.5 Lite 的[學院課程](ACADEMY.md#zh-tw)。WEAK 與 NO LASER 取代 EXTRA 與 NO BEAM。
 
 - A1–7　符文表示古典位元字串，長短柱對應高低與 1、0。背景和發射線共用符文系統。位序統一，排列由遊戲決定。
 - B1–6　戰場、航道、發射線、核心、群集與連結依上文定義。

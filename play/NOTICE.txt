@@ -5,7 +5,7 @@ All builds except Qilin and 3Qv PVP use QArcade revision 9bd2cf61c10e073e4fdfd98
 https://github.com/wslu42/QArcade/tree/9bd2cf61c10e073e4fdfd980773cfa7057817505/0UsefulExamples/
 
 qilin    ex_qilin_remastered_/ex_qilin_remastered.p8
-         M2.5 using the Lite recipe from 7de7e2e62bf57049dcd2ad1a7495f73477f4558b
+         M2.6.5 Lite from 80ed3730efd30f0f24168a77a00d5032948519aa
          Assemble with --profile lite --dialogue --tutorial --adapter ../ex_qilin_remastered_/training.lua --native
          from the framework directory using tools/assemble_modules.py.
 3Qv      qilin-game-framework/framework/qilin_game_framework_3Qv.p8
@@ -22,7 +22,8 @@ pong     ex_qpong_pvp_/ex_qpong_pvp.p8
 Web packaging adds a version 32 envelope to each source and a solid
 placeholder label to unlabeled carts. The Qilin engine and PVP web hints are selected as described above.
 Export each native copy with PICO-8 using -export play/<id>/index.html.
-Use PLAY_<id>.p8 for the local input, PLAY_M25.p8 for Qilin.
+Use PLAY_<id>.p8 for the local input, PLAY_M265.p8 for Qilin.
+For Qilin, append ?v=m265-lite to the index.js URL in the HTML shell.
 Review the generated files, check the controller in a browser and publish
 only the named index.html and index.js pairs with their notices.
 
@@ -39,7 +40,7 @@ adaptation credits jpjacobs, https://stackoverflow.com/a/9080080 under
 https://creativecommons.org/licenses/by-sa/3.0/ (CC BY-SA 3.0).
 See play/qilin/NOTICE for original Qilin by Wen-Sen (Vincent), MIT,
 and the source scope for asset and simulator provenance.
-https://github.com/wslu42/QArcade/blob/97ef986e5e6a75e2bbfe6b337e547e7fb3f4fe10/0UsefulExamples/ex_qilin_remastered_/LICENSE_SCOPE.md
+https://github.com/wslu42/QArcade/blob/80ed3730efd30f0f24168a77a00d5032948519aa/0UsefulExamples/ex_qilin_remastered_/LICENSE_SCOPE.md
 
 OpenAI Codex assisted with portal code, illustrations, localization, web
 packaging and browser tests. Existing source-specific review caveats remain.

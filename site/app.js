@@ -1,6 +1,6 @@
 const $=s=>document.querySelector(s)
 const games={
-  qilin:['Qilin Remastered M2.5','ex_qilin_remastered_','3Qv'],
+  qilin:['Qilin Remastered M2.6.5 Lite','ex_qilin_remastered_','3Qv'],
   photon:['Photon Runner','photon_runner','3Qv'],
   orchard:['Quantum Orchard','ex_quantum_orchard_','4Qv'],
   pong:['Quantum Pong','ex_qpong_pvp_','3Qv PVP']
@@ -102,7 +102,7 @@ document.addEventListener('click',e=>{
   const frame=document.createElement('iframe')
   frame.title=label(id)
   frame.allowFullscreen=true
-  frame.src='play/'+id+'/index.html'
+  frame.src='play/'+id+'/index.html'+(id==='qilin'?'?v=m265-lite':'')
   screenBox.replaceChildren(frame)
   modal.showModal()
 })
