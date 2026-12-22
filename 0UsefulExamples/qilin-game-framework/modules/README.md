@@ -1,6 +1,6 @@
 <a name="english"></a>
 
-# Optional modules · M2.0–M2.5 review
+# Optional modules · M2.6.5 review
 
 [English](#english) · [台灣正體中文](#zh-tw)
 
@@ -10,20 +10,14 @@ Build a local Qilin cartridge from the framework directory.
 Use an unused output path. The assembler refuses overwrites.
 
 ```sh
-python tools/assemble_modules.py ../ex_qilin_remastered_/ex_qilin_remastered.p8 .qilin-cache/PLAY_M25.p8 --dialogue --tutorial --profile lite --adapter ../ex_qilin_remastered_/training.lua --native
-pico8 -run .qilin-cache/PLAY_M25.p8
+python tools/assemble_modules.py ../ex_qilin_remastered_/ex_qilin_remastered.p8 .qilin-cache/PLAY_M265.p8 --dialogue --tutorial --profile lite --adapter ../ex_qilin_remastered_/training.lua --native
+pico8 -run .qilin-cache/PLAY_M265.p8
 ```
 
 Use Up/Down and press O (keyboard Z) once to select. Pause → Main Menu
 returns to the title. The base cart still starts directly in Survival.
 
-- Training runs from Daedalus's welcome (00) through graduation (09).
-  Press O to reveal text, then again to continue. Release before editing.
-  Run with Up. Lesson 03 starts with a stray X to clear using Down.
-  In 06 and 07, follow the prompts to observe PARTIAL and EXTRA.
-  If sampling falls short, confirm and run the restored circuit again.
-  Lesson 08 hides the guide for three stationary targets. Completing 09
-  starts a clean Survival run. Pause to retry a step or exit early.
+- Training contains Academy 00–15. O reveals or advances text. Release before editing. Run with Up. Clear the preset X in 04. Observe Counts in 05–07. Build GHZ in 11. Cause PARTIAL and WEAK in 12–13. Solve three trials in 14. Confirm in 15 to start Survival. Pause to retry or exit.
 - Practice keeps one stationary target until a hit. Pause → New Target skips it.
 - Survival alone advances enemies, counts escapes and saves BEST.
 
@@ -39,6 +33,22 @@ and the [training plan](../../ex_qilin_remastered_/PLAN.md#english).
 The original DTB code is excluded.
 
 ## Dialogue API
+
+For optional paired portraits, omit size and face. Set these style fields
+on a full-width box with 36 pixels free above it. Each ID is the top-left
+sprite of a contiguous 4×4 tile block. Qilin reserves sheet 2 for this pair.
+
+```lua
+faces={128,132},offset=44,speaker=1,lit=15,dim=5,
+shade="1,2,5,2,5,1,5,2,5,10,5,12,5,5,13"
+```
+
+Set speaker to 1 (default) or 2 before drawing. offset is measured from
+the left portrait in pixels. shade maps indices 1–15 for the listener
+using pal(split(...)). Draw with the default palette. The renderer resets
+it with pal() and omits portraits for passive prompts.
+
+Dialogue uses native PICO-8 text. Hosts draw target highlights separately.
 
 - `qa_say(style,text,passive)` queues wrapped pages. Supply nonempty,
   single-paragraph P8SCII text and x, y, w, h, bg, edge, ink. Use the default
@@ -83,18 +93,16 @@ probe. It assumes the standard INFO layout. Use trusted local inputs only.
 
 ```sh
 python -m unittest discover -s tests -v
-python tools/check_module_budget.py /path/to/pico8 ../ex_qilin_remastered_/ex_qilin_remastered.p8 --profile lite --adapter ../ex_qilin_remastered_/training.lua --limit 7091
+python tools/check_module_budget.py /path/to/pico8 ../ex_qilin_remastered_/ex_qilin_remastered.p8 --profile lite --adapter ../ex_qilin_remastered_/training.lua --limit 8192
 ```
 
-Measured on this branch against Qilin Survival. Core 4,955 tokens,
-Dialogue +531, Director +314, both 5,800, M2.5 build 7,091 of 8,192.
-The game-specific campaign and menu use 1,291 tokens. The build leaves 1,101 tokens. The native PNG export
-reports 38,180 code bytes and 12,814 compressed bytes. Check limits again
-after asset or code changes.
+Lite core 4,993 tokens, Dialogue +652, Director +314, adapter +1,601.
+Total 7,560 of 8,192. Native PNG code 42,233 bytes, compressed 14,471.
+Full uses 7,972 tokens (220 free). Recheck after edits.
 
 <a name="zh-tw"></a>
 
-# 選配模組 · M2.0–M2.5 驗收
+# 選配模組 · M2.6.5 驗收
 
 [English](#english) · [台灣正體中文](#zh-tw)
 
@@ -103,16 +111,13 @@ Qilin Remastered 發行版使用 Lite。若要還原完整引擎，請改用 --p
 在框架目錄執行以下指令，產生含三種模式的本機 Qilin 卡匣。請使用新檔名，組裝工具拒絕覆寫。
 
 ```sh
-python tools/assemble_modules.py ../ex_qilin_remastered_/ex_qilin_remastered.p8 .qilin-cache/PLAY_M25.p8 --dialogue --tutorial --profile lite --adapter ../ex_qilin_remastered_/training.lua --native
-pico8 -run .qilin-cache/PLAY_M25.p8
+python tools/assemble_modules.py ../ex_qilin_remastered_/ex_qilin_remastered.p8 .qilin-cache/PLAY_M265.p8 --dialogue --tutorial --profile lite --adapter ../ex_qilin_remastered_/training.lua --native
+pico8 -run .qilin-cache/PLAY_M265.p8
 ```
 
 上下選擇，短按 O（鍵盤 Z）進入。暫停選單的 Main Menu 可回到標題。原卡匣仍直接進入 Survival。
 
-- Training 從 00 歡迎詞到 09 結業。按 O 顯示整頁，再按一次繼續。放開按鍵後再編輯，按上發射。
-  第 03 課先按下清掉預放的 X。第 06、07 課依提示觀察 PARTIAL 與 EXTRA。
-  若取樣不足，確認後可用還原的電路再試。第 08 課收起提示，獨立擊破三組靜止目標。
-  完成 09 後開始全新生存局。暫停可重試當前步驟或提前離開。
+- Training 收錄 00–15 課。按 O 顯示整頁或前進，放開後編輯，按上執行。04 清掉預放的 X，05–07 觀察次數，11 建立 GHZ，12–13 觸發 PARTIAL 與 WEAK，14 完成三組測驗，15 確認進入 Survival。暫停可重試或離開。
 - Practice 每次出現一組靜止目標，擊破後更換。暫停選單的 New Target 可跳過目標。
 - 只有 Survival 的敵人會下落，並計算漏接和儲存 BEST。
 
@@ -125,6 +130,15 @@ pico8 -run .qilin-cache/PLAY_M25.p8
 與[教學計畫](../../ex_qilin_remastered_/PLAN.md#zh-tw)。未移植原版 DTB。
 
 ## 對話 API
+
+雙頭像選配模式省略 size、face，對話框上方留 36 像素。每張頭像取 4×4 格的左上角編號。
+Qilin 使用第 2 頁，設定 faces={128,132}、offset=44、lit=15、dim=5，
+shade="1,2,5,2,5,1,5,2,5,10,5,12,5,5,13"。
+繪製前將 speaker 設為 1（預設）或 2。offset 為兩頭像左緣的像素間距。
+聆聽者以 pal(split(...)) 對應色號 1–15。請從預設色盤繪製，完成後會呼叫 pal()。
+操作提示不顯示頭像。
+
+對話直接使用 PICO-8 文字。目標框線由遊戲另外繪製。
 
 - `qa_say(style,text,passive)` 將文字換行並排入頁面佇列。傳入非空的單段 P8SCII 文字與
   x、y、w、h、bg、edge、ink。採標準 4／8 px 字型，高度為行數乘 8 加 4，
@@ -163,9 +177,7 @@ restart 重試當前步驟，exit 離開。遊戲管理時間、操作權、計�
 
 ```sh
 python -m unittest discover -s tests -v
-python tools/check_module_budget.py /path/to/pico8 ../ex_qilin_remastered_/ex_qilin_remastered.p8 --profile lite --adapter ../ex_qilin_remastered_/training.lua --limit 7091
+python tools/check_module_budget.py /path/to/pico8 ../ex_qilin_remastered_/ex_qilin_remastered.p8 --profile lite --adapter ../ex_qilin_remastered_/training.lua --limit 8192
 ```
 
-本分支實測 Survival 核心 4,955 tokens、對話 +531、教學控制器 +314、兩者合計 5,800，
-加上課程、選單與整合程式 1,291，共 7,091／8,192。剩餘 1,101 tokens。
-原生 PNG 卡匣程式碼 38,180 位元組，壓縮後 12,814 位元組。修改後請重新量測。
+Lite 核心 4,993 tokens、對話 +652、教學控制器 +314、轉接程式 +1,601，共 7,560／8,192。原生 PNG 卡匣程式碼 42,233 位元組，壓縮後 14,471 位元組。Full 使用 7,972 tokens，剩餘 220。修改後請重測。

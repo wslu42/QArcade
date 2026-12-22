@@ -4,6 +4,16 @@ This example combines material with different terms. Read the repository
 [license map](../../LICENSE), [NOTICE](../../NOTICE) and
 [examples policy](../LICENSE_SCOPE.md). No single license covers the cartridge.
 
+## M2.6.5 portraits
+
+The requester supplied two 32×32 pixel arrays in this task for
+Qilin Remastered. Daedalus starts at sprite 128 and the final red-capped Pilot
+at 132. Both occupy the lower graphics bank shared with extended map rows
+32–47 (columns 0–31). Keep those bytes reserved. The arrays are separate
+from the upstream Qilin graphics and from the reusable dialogue code.
+The requester approved including both portraits in this repository through
+the Academy PR. No separate license for standalone reuse was supplied.
+
 ## M2 review build
 
 The AI-assisted training.lua adapter and lesson text belong to this example.
@@ -22,9 +32,12 @@ is reproduced in [NOTICE](NOTICE). Retain it for copies and substantial
 portions of the original work within its grant. It does not supersede
 separate component terms.
 
-M1 adapts Survival formations, timing and attack rules. The graphics,
-label, sprite flags, map, sound effects and music sections match the supplied
-cartridge after line-ending and final whitespace normalization. Color
+M1 adapts Survival formations, timing and attack rules. The label, sprite flags, map, sound effects and music sections match the supplied
+cartridge after line-ending and final whitespace normalization. The upper
+graphics bank retains original art at its original indices. M2.6.5 cleared
+35 unused 8×8 cells in the derivative only (14, 18, 25, 27, 29–31, 64–77,
+88–93, 104–109, 120, 123). This includes the previous portraits. The
+reference cartridge above retains the complete original art. Color
 remapping, clipping and animation timing happen at runtime. The historical
 [Qilin cartridge](../../5QShooter_wsLu/qilin.p8) was a comparison reference.
 

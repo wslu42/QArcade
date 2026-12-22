@@ -34,6 +34,12 @@ and the relevant layout, input and preview contracts.
 - Report branch, commit, changed paths, validation and gaps, remote status,
   PR URL and merge status. Verify remote results before claiming success.
 
+## Game terminology
+
+Read [shared terminology](docs/terminology/README.md) before designing games.
+Review canonical changes through documentation PRs. Keep series terms local,
+preserve stable identifiers and distinguish player copy from engine events.
+
 ## PICO-8 capacity
 
 For new games, major features, engine profile changes or a tight fit, a

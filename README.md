@@ -8,6 +8,8 @@ Build a quantum game for a tabletop arcade. Start with a playable example,
 then make a circuit change what happens on screen. The PICO-8 examples
 simulate measurements locally with MicroQiskit.
 
+[QArcade terminology and Glyph System](docs/terminology/README.md#english)
+
 ## Start here
 
 | I want to… | First step |
@@ -115,6 +117,8 @@ contributor-ownership, and third-party review. See
 [English](#english) · [台灣正體中文](#zh-tw)
 
 在桌上型街機上打造量子遊戲。先試玩範例，再讓電路改變畫面上的結果。PICO-8 範例透過 MicroQiskit 在本機模擬量測。
+
+[QArcade 術語與符文系統](docs/terminology/README.md#zh-tw)
 
 ## 從這裡開始
 
