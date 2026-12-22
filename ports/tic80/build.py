@@ -1,0 +1,129 @@
+"""Build a QArcade Legacy TIC cartridge without editing the PICO-8 sources."""
+import argparse
+from pathlib import Path
+import math
+import sys
+import re
+import struct
+
+HERE = Path(__file__).resolve().parent
+MINER = HERE.parents[1] / "0UsefulExamples/ex_quantum_miner_/ex_quantum_miner.p8"
+PALETTE = bytes.fromhex(
+    "000000 1d2b53 7e2553 008751 ab5236 5f574f c2c3c7 fff1e8 "
+    "ff004d ffa300 ffec27 00e436 29adff 83769c ff77a8 ffccaa"
+)
+
+
+EXAMPLES = HERE.parents[1] / "0UsefulExamples"
+FRAMEWORK = EXAMPLES / "qilin-game-framework"
+QILIN = EXAMPLES / "ex_qilin_remastered_"
+sys.path.insert(0, str(FRAMEWORK / "tools"))
+from assemble_modules import assemble
+
+# Protect strings (including the course table) and line comments during rewrites.
+LITERAL = re.compile(r"""--[^\n]*|\[\[.*?\]\]|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'""", re.S)
+
+
+def convert(lua):
+    lua = lua[lua.index("------- microqiskit.lua"):]
+    literals = []
+
+    def stash(m):
+        literals.append(m[0])
+        return f"@{len(literals)-1}@"
+
+    lua = LITERAL.sub(stash, lua)
+    lua = lua.replace("math.randomseed(os.time())", "math.randomseed(math.floor(time())+1)")
+    lua = lua.replace("!=", "~=").replace("\\", "//")
+    lua = re.sub(r"if \((\w+>0)\) (\w+-=1)", r"if \1 then \2 end", lua)
+    # Current sources use single-line RHS expressions and simple lvalues.
+    lua = re.sub(r"([\w.]+(?:\[\w+\])?)([+-]|\.\.)=(.+?)(?= else | end\b|$)",
+                 r"\1=\1\2(\3)", lua, flags=re.M)
+    if re.search(r"\.\.=|[+\-*/]=|!=", lua):
+        raise ValueError("unhandled PICO-8 assignment")
+    lua = re.sub(r"@(\d+)@", lambda m: literals[int(m[1])], lua)
+    for icon, key in zip("⬆⬇⬅➡🅾❎", "^~$@{}"):
+        lua = lua.replace(icon, key)
+    return lua.replace("\ufe0f", "")
+
+
+def miner_source(lua):
+    lua = lua.replace('text="^/e"', 'text="^"').replace('text="~/d"', 'text="~"')
+    for dest, src, save in [("0x4300", "0x62c0", "true"), ("0x62c0", "0x4300", "false")]:
+        call = f"memcpy({dest},{src},5312)"
+        assert lua.count(call) == 1
+        lua = lua.replace(call, f"cavern_cache({save})")
+    return (HERE / "miner.lua").read_text("utf8") + "\n" + lua
+
+
+def tiles(gfx):
+    rows = gfx.strip().splitlines()
+    rows += ['0'*128] * (128-len(rows))
+    assert len(rows) == 128 and all(len(r) == 128 for r in rows)
+    return bytes(int(rows[y+j][x+i:x+i+2][::-1], 16)
+                 for y in range(0, 128, 8) for x in range(0, 128, 8)
+                 for j in range(8) for i in range(0, 8, 2))
+
+
+def chunk(kind, data):
+    return struct.pack("<BHB", kind, len(data), 0) + data
+
+
+def audio(resources):
+    waves = [[] for _ in range(8)]
+    for i in range(32):
+        x = i/32
+        samples = (1-abs(2*x-1), min(x*1.3, (1-x)*4), x, x < .5, x < .25,
+                   .5+.3*math.sin(6.28*x)+.2*math.sin(12.56*x), 0,
+                   .5+.25*math.sin(6.28*x)+.25*math.sin(18.85*x))
+        for row, sample in zip(waves, samples):
+            value = round(15*sample)
+            if i%2:
+                row[-1] += value*16
+            else:
+                row.append(value)
+    lines = resources["sfx"].strip().splitlines()
+    assert all(re.fullmatch("[0-9a-fA-F]{168,}", s) for s in lines)
+    songs = [list(bytes.fromhex(line)[1:]) for line in resources.get("music", "").splitlines() if line]
+    def table(rows):
+        return str(rows).replace("[", "{").replace("]", "}")
+    return f"local notes,waves,patterns={table(lines)},{table(waves)},{table(songs)}"
+
+
+def build(game, smoke=False):
+    if game == "qilin":
+        raw = assemble((QILIN / "ex_qilin_remastered.p8").read_bytes(),
+                       ("dialogue", "tutorial"), (QILIN / "training.lua").read_bytes(),
+                       profile="full").decode("utf8")
+        name, save = "Qilin Remastered", "qilin_remastered_3qv_m1"
+        probe = HERE / "qilin_smoke.lua"
+    else:
+        raw = MINER.read_text("utf8")
+        name, save = "Quantum Miner", "quantum_miner_m1"
+        probe = HERE.parents[1] / "experiments/miner-tic80/smoke.lua"
+    lua, *parts = re.split(r"^__(\w+)__\r?\n", raw, flags=re.M)
+    resources = dict(zip(parts[::2], parts[1::2]))
+    source = convert(lua)
+    namespace = save + ("_smoke" if smoke else "")
+    header = f'-- title: {name}\n-- script: lua\n-- saveid: {namespace}\nlocal save_name="{save}"'
+    blocks = [header, audio(resources), (HERE/"audio.lua").read_text("utf8"),
+              (HERE/"host.lua").read_text("utf8"),
+              miner_source(source) if game == "miner" else source]
+    if smoke:
+        blocks.append(probe.read_text("utf8"))
+    return "\n".join(blocks), tiles(resources["gfx"])
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("game", choices=["qilin", "miner"])
+    parser.add_argument("output", type=Path)
+    parser.add_argument("--smoke", action="store_true", help="append native self-test and exit")
+    args = parser.parse_args()
+    dest = args.output
+    code, data = build(args.game, args.smoke)
+    src = code.encode("utf8")
+    if len(src) >= 65536 or dest.suffix != ".tic":
+        parser.error("Expected one code bank under 65536 bytes and a .tic output")
+    dest.write_bytes(chunk(12, PALETTE) + chunk(1, data) + chunk(5, src))
+    print(f"{dest}: {len(src)} source bytes, {len(data)} tile bytes")
