@@ -1,15 +1,21 @@
-# Source scope for Qilin Remastered M2.5
+# Source scope for Qilin Remastered M2.6.5 Lite
 
-This record describes the source directory. See [web notices](../NOTICE.txt) for the accompanying browser export.
+See [web notices](../NOTICE.txt) for the browser export. This build uses MicroQiskit Lite assembled from Full with the dialogue and tutorial modules.
 
 This example combines material with different terms. Read the repository
 [license map](../../LICENSE), [NOTICE](../../NOTICE) and
 [examples policy](../../0UsefulExamples/LICENSE_SCOPE.md). No single license covers the cartridge.
 
-## M2.5 web build
+## M2.6.5 portraits
 
-This export uses MicroQiskit Lite derived from Full at assembly time.
-It retains the upstream notices and omits unused gates and math helpers.
+The requester supplied two 32×32 pixel arrays in this task for
+Qilin Remastered. Daedalus starts at sprite 128 and the final red-capped Pilot
+at 132. Both occupy the lower graphics bank shared with extended map rows
+32–47 (columns 0–31). Keep those bytes reserved. The arrays are separate
+from the upstream Qilin graphics and from the reusable dialogue code.
+The requester approved including both portraits in this repository and the QArcade web demo. No separate license for standalone reuse was supplied.
+
+## M2 review build
 
 The AI-assisted training.lua adapter and lesson text belong to this example.
 The menu adapts the supplied Qilin menu_draw palette, composition and tiles
@@ -27,9 +33,12 @@ is reproduced in [NOTICE](NOTICE). Retain it for copies and substantial
 portions of the original work within its grant. It does not supersede
 separate component terms.
 
-M1 adapts Survival formations, timing and attack rules. The graphics,
-label, sprite flags, map, sound effects and music sections match the supplied
-cartridge after line-ending and final whitespace normalization. Color
+M1 adapts Survival formations, timing and attack rules. The label, sprite flags, map, sound effects and music sections match the supplied
+cartridge after line-ending and final whitespace normalization. The upper
+graphics bank retains original art at its original indices. M2.6.5 cleared
+35 unused 8×8 cells in the derivative only (14, 18, 25, 27, 29–31, 64–77,
+88–93, 104–109, 120, 123). This includes the previous portraits. The
+reference cartridge above retains the complete original art. Color
 remapping, clipping and animation timing happen at runtime. The historical
 [Qilin cartridge](../../5QShooter_wsLu/qilin.p8) was a comparison reference.
 
@@ -59,12 +68,10 @@ remapping, clipping and animation timing happen at runtime. The historical
 New game-specific code, visual presentation and documentation remain
 reserved under the parent examples policy pending maintainer designation.
 No new grant is made for game content, branding or third-party material.
-Existing upstream permissions remain in place. No PICO-8 executable,
-native export or proprietary runtime is included.
+Existing upstream permissions remain in place. The browser export includes the PICO-8 web runtime under its own terms.
 
 OpenAI Codex assisted with implementation, layout iterations, tests and
 documentation under maintainer direction. Source and asset comparisons,
-native gameplay checks and framework regressions were performed. Human
-review of rights, attribution and distribution terms remains pending.
+native gameplay checks and framework regressions were performed. The maintainer approved the Academy PR and requested this web build.
 When packaging a release, include the applicable notices and license texts
 with the cartridge and confirm the historical import and content scope.
