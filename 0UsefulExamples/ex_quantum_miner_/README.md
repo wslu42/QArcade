@@ -18,7 +18,7 @@ Release H or X to place it. Hold X and move sideways to pick a cyclic CX target,
 
 ## Academy
 
-Choose Academy with Up/Down (P2 E/D). The player confirming with O (P1 Z or P2 W) takes all six untimed lessons. O advances Pilot's cards. Release all buttons before editing. Pause → Main Menu leaves either mode. In a duel, O on the result screen starts a rematch.
+Choose Academy with Up/Down (P2 E/D). The player confirming with O (P1 Z or P2 W) takes all six untimed lessons. Text reveals at twice Qilin's speed. Press O to show the whole page, then release and press again when the green O appears in the lower right. Release all buttons before editing. Pause → Main Menu leaves either mode. In a duel, O on the result screen starts a rematch.
 
 | Chapter | Steps | Practice |
 |---|---|---|
@@ -29,7 +29,7 @@ Choose Academy with Up/Down (P2 E/D). The player confirming with O (P1 Z or P2 W
 | Bell | 9–11 | X0 and CX(0,1), empty partial hit, then H0 and CX(0,1). |
 | GHZ and trials | 12–15 | H0, CX(0,1), CX(0,2). Solve three new targets without gate hints. |
 
-For CX(0,2), hold X at q0, tap Left twice and release X. The first twelve exercises check the prescribed gates. The trials allow alternative solutions. Pilot shows nonzero counts for 45 frames using the same 16 shots. A correct circuit can miss due to sampling. Rebuild after every Run, including retries. Pause → Retry Step repeats the briefing. Training never changes duel scores. Assemble with the tutorial and adapter below.
+For CX(0,2), hold X at q0, tap Left twice and release X. The first twelve exercises check the prescribed gates. The trials allow alternative solutions. Pilot shows nonzero counts for 45 frames using the same 16 shots. A correct circuit can miss due to sampling. Rebuild after every Run, including retries. Pause → Retry Step repeats the briefing. Training never changes duel scores. Assemble with dialogue, tutorial and the adapter below.
 
 ## Scoring
 
@@ -51,7 +51,7 @@ Four rubies and a sapphire open the round. Bell becomes eligible after 60 second
 From the framework folder, choose an unused output filename. Open the resulting cart in PICO-8.
 
 ```sh
-python tools/assemble_modules.py ../ex_quantum_miner_/ex_quantum_miner.p8 Quantum-Miner-M1.p8 --profile lite --tutorial --adapter ../ex_quantum_miner_/academy.lua --native
+python tools/assemble_modules.py ../ex_quantum_miner_/ex_quantum_miner.p8 Quantum-Miner-M1.p8 --profile lite --dialogue --tutorial --adapter ../ex_quantum_miner_/academy.lua --native
 ```
 
 Pilot is the requester-supplied 32×32 portrait from [Qilin Remastered](../ex_qilin_remastered_/LICENSE_SCOPE.md), sprite 132, used here at the requester's direction. No standalone reuse license is granted.
@@ -78,7 +78,7 @@ Derived from QArcade's Qilin 3Qv PVP. The source retains Full MicroQiskit (IBM, 
 
 ## Academy 課程
 
-在選單用上下鍵（P2 用 E/D）選 Academy。按 O 確認的玩家（P1 Z 或 P2 W）負責六堂不限時練習。用 O 翻閱 Pilot 提示卡，放開所有鍵後再操作。兩種模式都能從暫停選單選 Main Menu 返回。對戰結算後按 O 再戰。
+在選單用上下鍵（P2 用 E/D）選 Academy。按 O 確認的玩家（P1 Z 或 P2 W）負責六堂不限時練習。以 Qilin 兩倍速度逐字顯示。按 O 可立即顯示整頁，對話框右下角亮起綠色 O 後，放開再按即可繼續。放開所有鍵後再操作。兩種模式都能從暫停選單選 Main Menu 返回。對戰結算後按 O 再戰。
 
 | 章節 | 步驟 | 操作 |
 |---|---|---|
@@ -89,7 +89,7 @@ Derived from QArcade's Qilin 3Qv PVP. The source retains Full MicroQiskit (IBM, 
 | Bell 連線 | 9–11 | X0 與 CX(0,1)、空跑只中一端、H0 與 CX(0,1)。 |
 | GHZ 與測驗 | 12–15 | H0、CX(0,1)、CX(0,2)，最後三題沒有閘提示。 |
 
-在 q0 按住 X，向左點兩次再放開 X 即為 CX(0,2)。前 12 步核對指定閘與層次，測驗可用其他解法。Pilot 將同一批 16 次量測中非零的次數顯示 45 幀。電路正確也可能因抽樣不足而未命中。每次執行後都要重新搭建，包括重試。暫停選單的 Retry Step 可重新查看說明。練習不計入對戰。組裝時需加入教學模組與轉接程式。
+在 q0 按住 X，向左點兩次再放開 X 即為 CX(0,2)。前 12 步核對指定閘與層次，測驗可用其他解法。Pilot 將同一批 16 次量測中非零的次數顯示 45 幀。電路正確也可能因抽樣不足而未命中。每次執行後都要重新搭建，包括重試。暫停選單的 Retry Step 可重新查看說明。練習不計入對戰。組裝時需加入對話、教學模組及轉接程式。
 
 ## 計分
 
@@ -111,7 +111,7 @@ X0 瞄準 001，再加入 H1 可採 001 與 011。若兩處皆為紅寶石，量
 在框架目錄執行下列指令，輸出檔名需尚未使用。以 PICO-8 開啟產生的卡匣。
 
 ```sh
-python tools/assemble_modules.py ../ex_quantum_miner_/ex_quantum_miner.p8 Quantum-Miner-M1.p8 --profile lite --tutorial --adapter ../ex_quantum_miner_/academy.lua --native
+python tools/assemble_modules.py ../ex_quantum_miner_/ex_quantum_miner.p8 Quantum-Miner-M1.p8 --profile lite --dialogue --tutorial --adapter ../ex_quantum_miner_/academy.lua --native
 ```
 
 Pilot 為使用者提供並指定使用的 [Qilin Remastered](../ex_qilin_remastered_/LICENSE_SCOPE.md) 32×32 頭像，起始編號 132。未另授予獨立使用權。

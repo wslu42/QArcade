@@ -1,21 +1,21 @@
--- Pilot Academy. Link with the framework tutorial director.
+-- Pilot Academy. Link with dialogue and tutorial.
 -- chapter | title | value | first | second | recipe | pages | debrief
-local script=[[1|read the rock|1|0|-1|-|i'm pilot. see three/tall bars? each tall/bar reads 1. here/all three say 111.;now find three short/bars. they read 000./left to right, the/bits are q2 q1 q0.;an empty circuit/gives 000. run takes/16 shots. each shot/gives one address.|all 16 landed at 000./4 or more at a site/makes it a hit. run/empties your grid.
-2|flip a bit|1|1|-1|x|compare 000 and 001./only the right bar/changed. x flips/one bit.;your right column is/q0. tap ❎ and let/go. see the gate in/layer 1, then run.|x on q0 gave 001./each shot hit the/same blue gem./one point.
-2|change lanes|1|2|-1|y|i added x on q0./⬇️ clears its column./move left to q1 and/raise the middle bar.|010. the middle bar/is tall. gates stack/upward. run clears/all three columns.
-3|one ruby|2|1|-1|x|four rubies. aim for/001 again. can you/take just that one/with a single flip?|one ruby is worth 1./in a duel the other/three stay in play.
-4|split the shots|2|0|1|h|x always gave 001./tap 🅾️ to put h on/q0. this is the/hadamard gate.;h prepares a/superposition. look/for 000 and 001. one/address per shot.|both counts met 4./one point per ruby./two points total,/no bonus.
-4|sample again|2|0|1|h|rebuild h on q0./will the same gates/give exactly the/same counts?|counts can change/or repeat. an even/8 and 8 is optional.
-4|switch partners|2|0|2|j|choose any two reds/one bit apart. try/000 and 010. which/bar changes now?|h on q1 split the/middle bit. rubies/have no fixed/partner.
-4|blue limit|1|0|1|h|two blue gems. try/h on q0. see what/happens when both/reach four shots.|both lit up, but/blue needs a single/hit. two blues earn/zero. try x0 alone.
-5|learn cx|1|3|-1|xa|first use x on q0./cx flips its target/only if its control/is 1.;hold ❎ on q0. tap/⬅️ once for q1. let/go of ❎. now q0/controls q1.|001 became 011./both bits are 1./this cx alone did/not entangle them.
-5|one end|4|0|3|-|orange bell gems/pay 4 together./run empty to hit/just the 000 end.|one end alone pays/zero. a link means/hit both in one run.
-5|bell pair|4|0|3|ha|replace x with h on/q0. use the same cx/from q0 to q1.;q1 flips on the 1/branch. predict the/two addresses before/you run.|h then cx entangled/q0 and q1. both ends/earned 4. counts do/not prove the state.
-6|ghz|6|0|7|hab|rebuild bell with/h on q0 and cx to/q1. keep q0 as the/control.;add cx to q2. hold/❎ and tap ⬅️ twice,/releasing ⬅️ each/time. release ❎.;now q2 flips on the/same branch. look/at 111 below. can/you hit both ends?|three qubits share/a ghz state. 000/and 111 earned 6./now fly solo.
-6|trial 1 of 3|1|5|-1|*|no hints. mine/the blue gem below./read all three bars.|101. the outer two/bits changed.
-6|trial 2 of 3|2|1|3|*|take 001 and 011/in one run among/four rubies.|only the middle bit/varies. two rubies,/two points.
-6|trial 3 of 3|4|0|6|*|a new bell link./the top end is 000.;the lower end is/110. link both in/one run for 4.|academy complete!/read the bars, plan/your gates, then/run. ready to duel?]]
-local reason
+local script=[[1|read the rock|1|0|-1|-|i'm pilot. see three tall bars? each tall bar reads 1. here all three say 111.;now find three short bars. they read 000. left to right, the bits are q2 q1 q0.;an empty circuit gives 000. run takes 16 shots. each shot gives one address.|all 16 landed at 000. 4 or more at a site makes it a hit. run empties your grid.
+2|flip a bit|1|1|-1|x|compare 000 and 001. only the right bar changed. x flips one bit.;your right column is q0. tap ❎ and let go. see the gate in layer 1, then run.|x on q0 gave 001. each shot hit the same blue gem. one point.
+2|change lanes|1|2|-1|y|i added x on q0. ⬇️ clears q0. move left to q1. flip the middle bit.|010. the middle bar is tall. gates stack upward. run clears all three columns.
+3|one ruby|2|1|-1|x|four rubies. aim for 001 again. can you take just that one with a single flip?|one ruby is worth 1. in a duel the other three stay in play.
+4|split the shots|2|0|1|h|x always gave 001. tap 🅾️ to put h on q0. this is the hadamard gate.;h prepares a superposition. look for 000 and 001. one address per shot.|both counts met 4. one point per ruby. two points total, no bonus.
+4|sample again|2|0|1|h|rebuild h on q0. will the same gates give exactly the same counts?|counts can change or repeat. an even 8 and 8 is optional.
+4|switch partners|2|0|2|j|choose any two reds one bit apart. try 000 and 010. which bar changes now?|h on q1 split the middle bit. rubies have no fixed partner.
+4|blue limit|1|0|1|h|two blue gems. try h on q0. see what happens when both reach four shots.|both lit up, but blue needs a single hit. two blues earn zero. try x0 alone.
+5|learn cx|1|3|-1|xa|first use x on q0. cx flips its target only if its control is 1.;hold ❎ on q0. tap ⬅️ once for q1. let go of ❎. now q0 controls q1.|001 became 011. both bits are 1. this cx alone did not entangle them.
+5|one end|4|0|3|-|orange bell gems pay 4 together. run empty to hit just the 000 end.|one end alone pays zero. a link means hit both in one run.
+5|bell pair|4|0|3|ha|replace x with h on q0. use the same cx from q0 to q1.;q1 flips on the 1 branch. predict the two addresses before you run.|h then cx entangled q0 and q1. both ends earned 4. counts do not prove the state.
+6|ghz|6|0|7|hab|rebuild bell with h on q0 and cx to q1. keep q0 as the control.;add cx to q2. hold ❎ and tap ⬅️ twice, releasing ⬅️ each time. release ❎.;now q2 flips on the same branch. look at 111 below. can you hit both ends?|three qubits share a ghz state. 000 and 111 earned 6. now fly solo.
+6|trial 1 of 3|1|5|-1|*|no hints. mine the blue gem below. read all three bars.|101. the outer two bits changed.
+6|trial 2 of 3|2|1|3|*|take 001 and 011 in one run among four rubies.|only the middle bit varies. two rubies, two points.
+6|trial 3 of 3|4|0|6|*|a new bell link. the top end is 000.;the lower end is 110. link both in one run for 4.|academy complete! read the bars, plan your gates, then run. ready to duel?]]
+local reason,box,talk
 local course,choice,task,stats,points,page,pages,delay,prior,split_now
 local recipes={x={0,"x"},y={1,"x"},h={0,"h"},j={1,"h"},a={0,"c1"},b={0,"c2"}}
 
@@ -40,6 +40,7 @@ local function setup()
  delay=0
  page=1
  pages=split(task[7],";",false)
+ talk()
  reset_player_ui()
  reset_player_states()
  if course.i==3 then player_states[student+1].grid[1][1]="x" end
@@ -124,7 +125,7 @@ end
 function academy_input()
  if student and delay>0 then
   delay-=1
-  if delay==0 then qa_event(course,"effect_complete") end
+  if delay==0 then qa_event(course,"effect_complete") talk() end
   return true
  end
  if not ready then return false end
@@ -151,9 +152,14 @@ function academy_input()
   end
   return false
  end
- if not btnp(4,student) then return true end
- ready=false
- if not stats and page<#pages then page+=1 return true end
+ local confirm=btnp(4,student)
+ if confirm then ready=false end
+ -- Two reveal ticks, at most one confirmation per frame.
+ if not qa_read(box,confirm) then
+  if not confirm then qa_read(box,false) end
+  return true
+ end
+ if not stats and page<#pages then page+=1 talk() return true end
  if stats and course.i==5 and course.result=="pass" then prior=stats["000"].." + "..stats["001"] end
  qa_event(course,"dialogue_complete")
  local state=course.state
@@ -180,9 +186,12 @@ local function guide(pulse)
  end
  local q,k,d=next_gate(st.grid)
  local msg="⬆️ run"
- local x=student==0 and 103 or 5
+ local ctrl=student==0 and layout.controller or layout.controller_left
+ local cells=ctrl.grid
  if q then
-  qa_focus(x+(2-q)*8,94+(3-d)*8,9,9,0,pulse%24<16 and 11 or 7)
+  local x=ctrl.x+cells.x+(num_qubits-1-q)*cells.col_pitch
+  local y=ctrl.y+cells.y+(circuit_depth-d)*cells.row_pitch
+  rect(x-1,y-1,x+cells.cell_w+1,y+cells.cell_h+1,pulse%24<16 and 11 or 7)
   if st.cursor_q!=q then
    msg=(st.cursor_q<q and "⬅️" or "➡️").." to q"..q
   elseif k=="clear" then msg="⬇️ clear q"..q
@@ -199,16 +208,27 @@ local function guide(pulse)
 end
 
 local function debrief()
- if course.result=="sample" then return "right circuit! one/count fell below 4./run cleared it./rebuild and retry." end
+ if course.result=="sample" then return "right circuit! one count fell below 4. run cleared it. rebuild and retry." end
  if course.result=="fail" then
-  if reason then return reason.."/check the bars and/try a new circuit." end
-  if task[3]>=4 and points==0 then return "need both ends in/one run. check the/control and target./rebuild from zero." end
-  if course.i==1 then return "leave all slots/empty. press up/without a gate." end
-  if task[3]==1 then return "blue needs just one/hit. check the tall/bars and rebuild." end
-  return "check the changed/bit. x flips it./h splits the shots./build again."
+  if reason then return reason.." check the bars and try a new circuit." end
+  if task[3]>=4 and points==0 then return "need both ends in one run. check the control and target. rebuild from zero." end
+  if course.i==1 then return "leave all slots empty. press up without a gate." end
+  if task[3]==1 then return "blue needs just one hit. check the tall bars and rebuild." end
+  return "check the changed bit. x flips it. h splits the shots. build again."
  end
- if course.i==6 then return "before "..prior.."/now    "..split_now.."/counts may differ/or stay the same." end
+ if course.i==6 then return "before "..prior.." now    "..split_now.." counts may differ or stay the same." end
  return task[8]
+end
+
+talk=function()
+ local i=course.i
+ local top=task[4]>=4 or (task[5]>=4 and page==#pages) or (i==1 and page==1)
+ if stats then
+  local a,b=task[4],task[5]
+  split_now=stats[states[a+1]]..(b<0 and "" or " + "..stats[states[b+1]])
+ end
+ box=qa_say({x=0,y=top and 13 or 55,w=128,h=36,face=132,size=32,bg=0,edge=5,
+  ink=stats and course.result!="pass" and 9 or 7},stats and debrief() or pages[page])
 end
 
 function academy_draw()
@@ -226,8 +246,6 @@ function academy_draw()
  local i=course.i
  local pulse=flr(time()*30)
  local trial=task[6]=="*"
- local top=task[4]>=4 or (task[5]>=4 and page==#pages) or (i==1 and page==1)
- local y=top and 12 or 54
  print("p"..(student+1).." "..task[1].."/6 "..task[2],2,2,student==0 and 12 or 14)
  if not trial and (not stats or delay>0) then
   for j=4,5 do
@@ -249,26 +267,20 @@ function academy_draw()
    end
   end
  else
-  panel(0,y,127,y+37)
-  spr(132,3,y+3,4,4)
-  local msg=pages[page]
   local tag=page<#pages and "next" or "try"
-  local color=7
   if stats then
    local pass=course.result=="pass"
    tag=pass and (i==15 and "end" or "next") or "retry"
    local a,b=task[4],task[5]
-   split_now=stats[states[a+1]]..(b<0 and "" or " + "..stats[states[b+1]])
-   msg=debrief()
-   color=pass and 7 or 9
    rectfill(0,0,127,10,0)
    print(states[a+1].."="..stats[states[a+1]]..(b<0 and "" or " "..states[b+1].."="..stats[states[b+1]]),2,2,7)
-   print(pass and "+"..points or "0",66,2,color)
+   print(pass and "+"..points or "0",66,2,box.s.ink)
   end
-  print("🅾️ "..tag,94,2,11)
-  for j,line in ipairs(split(msg,"/",false)) do
-   print(line,38,y+5+(j-1)*8,color)
-  end
+  qa_box(box)
+  if box.ready then
+   print("🅾️",118,box.s.y+27,11)
+   print("🅾️ "..(#box.p>1 and "next" or tag),94,2,11)
+  else print("🅾️ show",94,2,6) end
  end
  return true
 end
