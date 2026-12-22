@@ -1,6 +1,6 @@
 <a name="english"></a>
 
-# Qilin Remastered · M2.5
+# Qilin Remastered · M2.6.3
 
 [English](#english) · [台灣正體中文](#zh-tw)
 
@@ -8,11 +8,13 @@
 
 On [QArcade](https://wslu42.github.io/QArcade/), click Play now and ▶. Choose with ↑↓ and press Z. Training teaches the controls. Press Z for dialogue and release before editing. Practice keeps targets still. Return via Pause → Main Menu. Only Survival saves scores.
 
-Stop descending formations before they reach the eight binary addresses.
-Each matching formation scores one kill. Misses accumulate, and the game
+Stop descending Clusters before they reach the Fireline.
+Each matching Cluster scores one kill. Misses accumulate, and the game
 continues as the enemies speed up. Beat your saved best across runs.
 
 The key map sits below the Composer. See the [M2 training plan](PLAN.md#english) for lesson details.
+
+In this development build, Training lesson 04 shows nonzero Counts above the Fireline for 1.5 seconds after firing effects finish.
 
 ## Play
 
@@ -33,37 +35,69 @@ controls and temporarily displays feedback above the grid.
 
 ## Aim
 
-Read the lanes from **111** on the left to **000** on the right.
-Each group of three bars is one address. A tall bar means 1 and a
-short bar means 0. The brighter bottom row repeats the same addresses.
-Up alone hits 000. Tap X on the starting column and fire for 001.
-For a linked 000 and 011 pair, tap O, hold X, tap Left, release X and fire.
+Each Lane in the Field has one [Glyph](../../docs/terminology/README.md#english). Read three Bits from left to right. Tall is High and short is Low. The Fireline repeats the same Glyphs. Up alone targets the three short bars on the right. X on Q0 raises the right bar. For the pair with all bars short and the two right bars tall respectively, tap O, hold X, tap Left, release X and press Up.
 
-Each run takes 16 samples. Every address with four or more samples gets
-a laser. A formation must match the entire set of active lanes exactly.
-One shot can destroy several identical formations. Hits resolve instantly.
-The laser and the six-frame bursts are visual effects only. If no lane qualifies,
-the shot produces no beam. Sampling can change the outcome even when you
-repeat the same circuit.
+One Run takes 16 Shots. Measure once per Shot. Each Outcome adds one to its Count. Fire one Laser per Lane reaching the Fire Threshold of four. A Cluster contains one or more Cores. A Link requires hitting both in one Run. It makes no claim about Entanglement.
 
-Survival starts with mixed formations. The pause menu also offers single,
-Hada, Bell, GHZ and random-pair practice families. Changing family resets
-the current score. The best score is shared across families.
+## Reading the result
 
-## Reading a shot
+In priority order, with the same resolution rules as M2.5, the development build displays
 
-- HIT +N means an exact match. Beams stop at the farthest matching formation.
-  Each hit flashes white for three frames before bursting.
-- PARTIAL means one end of a linked pair was addressed. The beam stops at the
-  struck end. A pulse travels along the link to the yellow endpoint and back.
-  Both ends must be hit in the same run.
-- EXTRA means a whole formation was covered along with unwanted lanes.
-  All beams go dim, reach at most 44 pixels and blink together. Remove the extra lanes.
-- MISS means no overlap. NO BEAM means no address reached four samples.
+- HIT for an Exact Match of Laser and Cluster Lanes. Survival adds +N for all identical matches. Lasers stop at the farthest match. A three-frame flash precedes the six-frame burst.
+- NO LASER when all Counts fall below four.
+- WEAK when a whole Cluster is covered with extra Lasers. All Lasers shorten and flicker.
+- PARTIAL when only part of a Cluster is covered. The Laser stops at the Core and a pulse travels along the Link and back.
+- MISS when Lasers overlap no Core.
 
-A hit takes priority over mismatch effects. Without a hit, EXTRA takes
-priority in the text, and other partially covered pairs can still pulse.
-Missed counts formations that escape, not shots that miss.
+Effects follow instant resolution. Survival starts mixed. Changing to single, Hada, Bell, GHZ or random pairs resets the current score and keeps the shared best.
+
+## Series decisions
+
+The [Academy script](ACADEMY.md#english) and future mode names are planned. The published M2.5 build still uses EXTRA and NO BEAM.
+
+| ID | Approved decision |
+|---|---|
+| A1 | Glyph: visual representation of classical register bitstring. |
+| A2 | Bit: classical register bit. |
+| A3 | High / Low correspond to 1 / 0. |
+| A4 | Glyph = 符文. |
+| A5 | Glyph System is the shared visual encoding system. |
+| A6 | Background and Fireline Glyphs use the same name. |
+| A7 | Unified internal bit order; external arrangement game-specific. |
+| B1 | Field. |
+| B2 | Lane. |
+| B3 | Fireline. |
+| B4 | Core. |
+| B5 | Cluster, including single-Core clusters. |
+| B6 | Link; not necessarily entanglement. |
+| C1 | Composer. |
+| C2 | Qubit / Bit; Quantum Register / Classical Register. |
+| C3 | Gate for operation and interface symbol. |
+| C4 | Layer / Slot. |
+| C5 | Run / Measure / Fire. |
+| C6 | Shot / Outcome / Count. |
+| D1 | Laser. |
+| D2 | Fire Threshold. |
+| D3 | Exact Match. |
+| D4 | Result-oriented: HIT, PARTIAL, WEAK, MISS, NO LASER; cancel additional energy diagnostics. |
+| D5 | Combat effects use developer descriptions only. |
+| D6 | Separate game and quantum-state classifications. |
+| E1 | QILIN: Quantum Interference Laser Integrated Network; Quantum Defense System. |
+| E2 | QDaV: Quantum DaVinci Program; quantum operator training program. |
+| E3 | Daedalus: Mentor. |
+| E4 | Pilot. |
+| E5 | Academy / Simulator / Mission. |
+| F1 | Glyph/Bit → Classical Register/Measurement → Computational Basis; basis ket introduced later. |
+| F2 | High/Low before 0/1. |
+| F3 | Operate H and observe before introducing Superposition. |
+| F4 | X → H/Superposition → CNOT → Bell/Entanglement → GHZ; basic and advanced Academy separated. |
+| F5 | Shot → Outcome → Count → Fire Threshold. |
+| F6 | Hybrid educational language. |
+| G1 | Semantic consistency; portable technical code naming; player vocabulary consistent within series. |
+| G2 | Shared quantum-information and Composer terminology; series-specific combat and worldbuilding. |
+| G3 | English canonical; official Traditional Chinese translations. |
+| G4 | Full names first; abbreviations or inline symbols later. |
+| G5 | Documentation through branch and PR; implementation separately scheduled. |
 
 ## Cartridge
 
@@ -84,17 +118,19 @@ The game includes components with different reuse terms.
 
 <a name="zh-tw"></a>
 
-# Qilin 重製版・M2.5
+# Qilin 重製版・M2.6.3
 
 [English](#english) · [台灣正體中文](#zh-tw)
 
 在 [QArcade](https://wslu42.github.io/QArcade/) 點「立即試玩」與 ▶，用 ↑↓ 選模式、Z 確認。Training 用 Z 推進對話，放開後再編輯電路。Practice 提供靜止目標。暫停後選 Main Menu 回首頁。只有 Survival 儲存成績。
 
-阻止敵方編隊抵達底部的八個二進位位址。每擊破一組編隊得一分。漏掉的編隊會累計，敵人也會逐漸加速。挑戰自己保存的最高分！
+阻止敵方群集抵達發射線。每擊破一組群集得一分。漏掉的群集會累計，敵人也會逐漸加速。挑戰自己保存的最高分！
 
 [組裝 M2.5 教學、練習與生存模式卡匣](../qilin-game-framework/modules/README.md#zh-tw)。網頁發行版使用 MicroQiskit Lite。原始卡匣保留 Full，直接進入 Survival。
 
 操作對照表位於電路編輯器下方。課程內容請見 [M2 訓練規劃](PLAN.md#zh-tw)。
+
+開發版 Training 第 04 課的射擊特效結束後，在發射線上方顯示非零次數 1.5 秒。
 
 ## 操作
 
@@ -112,24 +148,37 @@ The game includes components with different reuse terms.
 
 ## 瞄準
 
-航道從左側 **111** 排到右側 **000**。每三根柱子表示一個位址，長柱為 1，短柱為 0。底部較亮的一列重複標示相同位址。空電路直接按上會射向 000。在起始欄短按 X 再射擊會射向 001。若要同時命中相連的 000 和 011，先短按 O，按住 X、按一下左、放開 X，再射擊。
+戰場每條航道對應一個[符文](../../docs/terminology/README.md#zh-tw)。由左至右讀三個位元，長柱為高，短柱為低。發射線重複相同符文。直接按 ↑ 瞄準最右方三短柱。在 Q0 放 X 可使右柱變高。要同時打三短柱與右兩柱高的目標，短按 O、按住 X、短按左、放開 X 再按 ↑。
 
-每次執行量測 16 次，出現至少 4 次的位址各發出一道雷射。所有啟動的航道必須與編隊完全相符。一次可擊破多組相同編隊。命中立即判定，雷射與六幀爆破只用於視覺回饋。沒有位址達標時不會發射。同一電路重複取樣也可能得到不同結果。
-
-生存模式預設使用混合編隊。暫停選單另有單體、Hada、Bell、GHZ 與隨機雙體練習。切換類型會重設當局分數，各類型共用最高分。
+每次執行取樣 16 次，每次量測得到一個結果，該結果累計一次。達到四次發射門檻的航道各發射一道雷射。一個群集包含一個以上核心。連結要求同一次執行命中兩端，與糾纏判定無關。
 
 ## 判讀射擊結果
 
-- HIT +N 表示完全符合。光束停在最遠的命中編隊，敵人閃白三幀後爆破。
-- PARTIAL 表示只命中相連雙體的一端。光束停在該端，脈衝沿連線到黃色端點再返回。兩端需在同一次執行中擊中。
-- EXTRA 表示涵蓋整組編隊卻多射了其他航道。全部光束變暗、縮短至最多 44 像素並同步閃爍。請移除多餘航道。
-- MISS 表示完全沒對上。NO BEAM 表示沒有位址達到四次。
+開發版維持 M2.5 判定順序。
 
-命中效果優先。未命中時文字優先顯示 EXTRA，其他部分命中的雙體仍可出現脈衝。漏失統計計算逃脫的編隊數，不計算射偏的次數。
+- HIT 表示雷射航道與群集完全吻合。Survival 的 +N 計入所有相同群集。雷射停在最遠命中處，閃白三幀後爆破六幀。
+- NO LASER 表示沒有航道達到四次。
+- WEAK 表示涵蓋整組但雷射過多，所有雷射縮短並閃爍。
+- PARTIAL 表示只涵蓋部分核心。雷射停在核心，脈衝沿連結往返。
+- MISS 表示雷射未碰到任何核心。
+
+判定立即生效，動畫隨後播放。Survival 預設混合群集。切換單體、Hada、Bell、GHZ 或隨機配對時重設當局得分，保留共用最高分。
+
+## 系列決策
+
+[學院課程](ACADEMY.md#zh-tw)與新模式名稱仍在規劃。已發行的 M2.5 仍顯示 EXTRA 與 NO BEAM。
+
+- A1–7　符文表示古典位元字串，長短柱對應高低與 1、0。背景和發射線共用符文系統。位序統一，排列由遊戲決定。
+- B1–6　戰場、航道、發射線、核心、群集與連結依上文定義。
+- C1–6　電路編輯器分層設格放置量子閘。區別量子與古典暫存器、執行與量測、取樣與結果次數。
+- D1–6　使用上述五種結果，不增設能量診斷。特效描述供開發使用，敵人類別與量子態分開。
+- E1–5　QILIN 為量子防禦系統。量子達文西計畫 QDaV 由導師 Daedalus 指導駕駛員。預定模式為學院、模擬器與任務。
+- F1–6　先操作與觀察，再介紹術語。基礎課由 X、H 到受控反閘、貝爾態與 GHZ 態，進階另列。
+- G1–5　共用量子與編輯器術語，世界觀由系列定義。英文為準，附台灣正體中文。先全名後縮寫。文件透過分支與 PR 審查，實作另排。
 
 ## 卡匣
 
-本例使用 QArcade 單人 3Qv 控制器和內嵌 MicroQiskit。美術、封面、地圖、旗標、音效、音樂與編隊樣式來自[原版 Qilin](https://github.com/wslu42/qilin)。儲存庫內的原始檔沒有標頭。原生遊玩請使用另行匯出的卡匣，或在本機副本開頭加上 PICO-8 標準標頭、版本 32 和 Lua 區段標記。
+本例使用 QArcade 單人 3Qv 控制器和內嵌 MicroQiskit。美術、封面、地圖、旗標、音效、音樂與群集樣式來自[原版 Qilin](https://github.com/wslu42/qilin)。儲存庫內的原始檔沒有標頭。原生遊玩請使用另行匯出的卡匣，或在本機副本開頭加上 PICO-8 標準標頭、版本 32 和 Lua 區段標記。
 
 ## 致謝與重用
 

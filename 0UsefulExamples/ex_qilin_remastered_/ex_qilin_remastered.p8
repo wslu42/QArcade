@@ -718,15 +718,19 @@ function start_survival()
  spawn()
 end
 
+-- Keep simulation and effect keys independent of player-facing labels.
+function shot_label()
+ return result=="extra" and "weak" or result=="no beam" and "no laser" or result
+end
+
 function measure_circuit()
  local hits=fire_grid(enemies)
  fresh_timer,blocked_timer,h_q=0,0,-1
  beam=0
- message,message_timer="no beam",30
+ message,message_timer=shot_label(),30
  if laser_mask==0 then return end
  beam=7
  sfx(2,2)
- message=result
  if hits>0 then
   killed=killed+min(32767-killed,hits)
   message="hit +"..hits
@@ -880,6 +884,11 @@ end
 
 
 
+-- Only the three bars, without the grey strip baked into sprites 96-103.
+function draw_glyph(value,x,y)
+ sspr((7-value)*8+1,49,5,4,x+1,y)
+end
+
 function draw_survival()
  rectfill(0,0,79,127,6)
  rectfill(2,2,77,125,0)
@@ -889,7 +898,7 @@ function draw_survival()
  pal(7,15)
  for i=0,7 do
   for y=8,104,16 do spr(80+i,lane(i),y) end
-  spr(96+i,lane(i),120)
+  draw_glyph(7-i,lane(i),120)
  end
  pal()
  clip(2,2,76,118)

@@ -40,6 +40,12 @@ The original DTB code is excluded.
 
 ## Dialogue API
 
+Optional style.icon(index,x,y) draws a game-owned 8×8 inline icon. Use @0
+through @9 in plain P8SCII dialogue. Each occupies eight pixels and one
+reveal step. Slots 16–25 are reserved internally in icon mode. Without
+this callback @digits stay literal. Restore any changed palette in the callback.
+Qilin uses @0–@7. The framework imposes no lane or sprite order.
+
 - `qa_say(style,text,passive)` queues wrapped pages. Supply nonempty,
   single-paragraph P8SCII text and x, y, w, h, bg, edge, ink. Use the default
   4/8 pixel font, height 8 × rows + 4 and at least 16 text pixels after
@@ -125,6 +131,10 @@ pico8 -run .qilin-cache/PLAY_M25.p8
 與[教學計畫](../../ex_qilin_remastered_/PLAN.md#zh-tw)。未移植原版 DTB。
 
 ## 對話 API
+
+選用 style.icon(index,x,y) 可由遊戲繪製 8×8 行內圖示。純文字中以 @0 至 @9 表示，
+每個圖示寬八像素，逐字顯示時占一步。啟用時內部保留字碼 16–25，未啟用時 @ 與數字照常呈現。
+回呼若修改色盤須自行還原。Qilin 使用 @0 至 @7，框架不指定航道或素材順序。
 
 - `qa_say(style,text,passive)` 將文字換行並排入頁面佇列。傳入非空的單段 P8SCII 文字與
   x、y、w、h、bg、edge、ink。採標準 4／8 px 字型，高度為行數乘 8 加 4，

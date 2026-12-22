@@ -6,16 +6,26 @@ local menu,free,choice=false,false,1
 local welcome,coach,box,lesson,held
 local style={x=0,y=90,w=128,h=28,face=75,size=24,bg=0,edge=6,ink=7,voice=11,nextfx=12}
 
-local course=[[1|empty grid|7||---------|press ⬆️ to run the empty grid.|an empty grid sends all 16 shots to 000.
-2|flip bit|6||x--------|tap ❎ on q0. press ⬆️ to hit 001.|x flips a bit. q0 is the last bit on the right.
-3|clear|3||------x--|⬇️ clears q0. tap ⬅️ twice to q2. tap ❎ then ⬆️.|oops! clear my stray x. flip the first bit for 100.
-4|two lanes|6|7|h--------|tap 🅾️ on q0 for h. press ⬆️ to fire.|h splits the shots between 000 and 001. hit both.
-5|bell pair|4|7|hc1-------|tap 🅾️. hold ❎, tap ⬅️, release ❎. press ⬆️.|after h, cnot links q0 to q1. aim for 000 and 011.
+-- Game-owned icon palette. The dialogue module knows no lane order.
+style.icon=function(value,x,y)
+ if value<8 then
+  pal(14,4)
+  pal(7,15)
+  draw_glyph(value,x,y+1)
+  pal()
+ end
+end
+
+local course=[[1|first run|7||---------|press ⬆️ to run the empty circuit.|each glyph has three bits. @0 has three low bits.
+2|flip bit|6||x--------|tap ❎ on q0. press ⬆️ to hit @1.|x flips q0. see the right bit go from low @0 to high @1.
+3|clear|3||------x--|⬇️ clears q0. tap ⬅️ twice to q2. tap ❎ then ⬆️.|oops! clear my stray x. use q2 to hit @4.
+4|two lanes|6|7|h--------|tap 🅾️ on q0 for h. press ⬆️ to fire.|try h. watch the counts above @0 and @1.
+5|bell pair|4|7|hc1-------|tap 🅾️. hold ❎, tap ⬅️, release ❎. press ⬆️.|after h, cnot flips q1 if q0 is high. aim for @0 and @3.
 6|absorb|4|7|---------|press ⬆️ alone. watch the pulse return.|what if you hit only one end of the link?|partial
 6|sync|4|7|hc1-------|tap 🅾️. hold ❎, tap ⬅️, release ❎. press ⬆️.|the link absorbed it. hit both ends at once!
-7|extra|7||h--------|tap 🅾️ then ⬆️. watch both beams fade.|try h against just 000. an extra lane drains power.|extra
-7|exact|7||---------|fire the empty grid with ⬆️.|the grid cleared after firing. aim only at 000.
-8|test 1/3|5||---x-----|tap ⬅️ then ❎ then ⬆️.|three targets. take your time. first, hit 010.
+7|weak|7||h--------|tap 🅾️ then ⬆️. watch the lasers.|try h against @0. too many lasers weaken the attack.|extra
+7|exact|7||---------|run the empty circuit with ⬆️.|the composer is clear. aim only at @0.
+8|test 1/3|5||---x-----|tap ⬅️ then ❎ then ⬆️.|three targets. take your time. first, hit @2.
 8|test 2/3|3|7|------h--|tap ⬅️ twice then 🅾️ then ⬆️.
 8|test 3/3|1|7|---hc2----|tap ⬅️ then 🅾️. hold ❎, tap ⬅️, release ❎. press ⬆️.]]
 local function validate(g,r)
@@ -132,7 +142,7 @@ function measure_circuit()
  fire_grid(enemies)
  if not free then qa_event(coach,"measurement_ready",result) end
  fresh_timer,blocked_timer=0,0
- message,message_timer=result=="hit" and "hit +1" or result,30
+ message,message_timer=shot_label(),30
  if laser_mask!=0 then beam=7 sfx(2,2) end
 end
 
@@ -167,11 +177,17 @@ function _update()
     else coach.state="practice" begin_input_handoff() end
     return
    end
+   -- Preview the Academy sampling cue only in the guided H exercise.
+   if lesson[1]==4 then
+    coach.peek=(coach.peek or 46)-1
+    if coach.peek>0 then return end
+    coach.peek=nil
+   end
    qa_event(coach,"effect_complete")
-   local msg="match the target bits."
+   local msg="match the glyphs."
    if coach.result=="pass" then
     if coach.i==#coach.steps then
-     msg="four of sixteen lights a lane. happy shooting!"
+     msg="four shots out of 16 fire a laser. happy shooting!"
     else
      qa_event(coach,"dialogue_complete")
      intro()
@@ -182,9 +198,9 @@ function _update()
    elseif coach.tries>=3 then msg=lesson[6]
    elseif coach.tries==2 then msg="read bits from right to left: q0, q1, q2."
    elseif result=="partial" then msg="the link absorbed it. hit both ends at once."
-   elseif result=="extra" then msg="extra lanes weaken the shot. match exactly."
-   elseif result=="no beam" then msg="no lane reached four counts. try fewer gates."
-   elseif result=="miss" then msg="no overlap. check the target bits."
+   elseif result=="extra" then msg="too many lasers. match the cluster exactly."
+   elseif result=="no beam" then msg="no lane got four shots. try fewer gates."
+   elseif result=="miss" then msg="no overlap. check the glyphs."
    elseif result=="hit" then msg="hit! now use the requested gates." end
    speak(msg)
   end
@@ -256,8 +272,13 @@ function _draw()
    end
   end
   for i=0,7 do
-   if band(lesson.mask,2^(7-i))>0 then qa_focus(lane(i),119,8,8,phase,15) end
+   if phase%24<18 and band(lesson.mask,2^(7-i))>0 then rect(lane(i)-1,118,lane(i)+7,125,15) end
   end
  end
- if box then qa_box(box) else draw_key_hint() end
+ if coach.peek then
+  for i,s in ipairs(states) do
+   local n=counts[s]
+   if n>0 then print(n,lane(8-i)+(n<10 and 2 or 0),111,6) end
+  end
+ elseif box then qa_box(box) else draw_key_hint() end
 end

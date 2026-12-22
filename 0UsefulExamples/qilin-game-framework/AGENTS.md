@@ -85,6 +85,12 @@ Follow the framework-owned versus game-owned boundary documented in
 `docs/QILIN_AGENT_PREVIEW_WORKFLOW.md`. Do not add preview-only metadata or
 behavior to the cartridge.
 
+## Portable vocabulary
+
+Use [shared terminology](../../docs/terminology/README.md). Keep bit order
+independent of lane placement. Games own icon art, palette and story.
+Preserve the technical meaning of layout.mission and gate symbols.
+
 ## MicroQiskit profiles
 
 Keep the Full engine in source. Prefer --profile lite for new X/H/CX games.
