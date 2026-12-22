@@ -14,22 +14,22 @@ Two players race for 180 seconds in one Crystal Cavern. Read the three bars belo
 | H / X | Z / X or N / M | W / Q |
 | Start or replay | Z or N | W |
 
-Release H or X to place it. Hold X and move sideways to pick a cyclic CX target, then release X. The selected qubit is the control. Clear removes gates involving the selected qubit. Run keeps the grid but simulates from 000 each time. O+X is reserved. Release all buttons after start or replay. Native KEYCONFIG can differ. The QArcade PVP web host swaps P2 H / X to Q / W. This build is local.
+Release H or X to place it. Hold X and move sideways to pick a cyclic CX target, then release X. The selected qubit is the control. Clear removes gates involving the selected qubit. Run submits the circuit and immediately empties all three columns for that player, even on a miss. The selected qubit and the other player’s grid stay put. Each simulation starts at 000. O+X is reserved. Release all buttons after start or replay. Native KEYCONFIG can differ. The QArcade PVP web host swaps P2 H / X to Q / W. This build is local.
 
 ## Academy
 
 Choose Academy with Up/Down (P2 E/D). The player confirming with O (P1 Z or P2 W) takes all six untimed lessons. O advances Pilot's cards. Release all buttons before editing. Pause → Main Menu leaves either mode. In a duel, O on the result screen starts a rematch.
 
-| Lesson | Goal | Try |
+| Chapter | Steps | Practice |
 |---|---|---|
-| 1. Read the rock | 000 | Run the empty circuit |
-| 2. Sapphire | 001 | X0 |
-| 3. Single ruby | 010 | X1 |
-| 4. Ruby split | 000 and 010 among four rubies | H1 |
-| 5. Bell link | 000 and 011 | H0, CX(0,1) |
-| 6. GHZ link | 000 and 111 | H0, CX(0,1), CX(0,2) |
+| Read the rock | 1 | Compare 111 and 000. Run empty. |
+| Sapphire | 2–3 | X0, then clear a separate prefilled X0 and try X1. |
+| Single ruby | 4 | X0 among four rubies. |
+| Sampling | 5–8 | Build H0 twice, switch to H1, then test the blue limit with H0. |
+| Bell | 9–11 | X0 and CX(0,1), empty partial hit, then H0 and CX(0,1). |
+| GHZ and trials | 12–15 | H0, CX(0,1), CX(0,2). Solve three new targets without gate hints. |
 
-Numbers refer to qubits. For CX(0,2), hold X at q0, tap Left twice and release X. The lab checks the theoretical distribution as well as the 16 samples. A wrong distribution resets the grid on retry. If only the sample missed, rerun the same grid. The lab awards no duel points. Build with the tutorial and adapter below to include Academy.
+For CX(0,2), hold X at q0, tap Left twice and release X. The first twelve exercises check the prescribed gates. The trials allow alternative solutions. Pilot shows nonzero counts for 45 frames using the same 16 shots. A correct circuit can miss due to sampling. Rebuild after every Run, including retries. Pause → Retry Step repeats the briefing. Training never changes duel scores. Assemble with the tutorial and adapter below.
 
 ## Scoring
 
@@ -74,22 +74,22 @@ Derived from QArcade's Qilin 3Qv PVP. The source retains Full MicroQiskit (IBM, 
 | H / X | Z / X 或 N / M | W / Q |
 | 開始或重玩 | Z 或 N | W |
 
-放開 H 或 X 才會加入閘。按住 X 並左右循環選取目標，再放開即可加入 CX，原選取位元為控制端。清除會移除涉及所選位元的閘。執行後保留電路，每次從 000 模擬。O+X 為保留組合。開始或重玩後請放開所有鍵。本機可透過 KEYCONFIG 改鍵。QArcade 雙人網頁版將 P2 的 H / X 對調為 Q / W。本版僅供本機驗收。
+放開 H 或 X 才會加入閘。按住 X 並左右循環選取目標，再放開即可加入 CX，原選取位元為控制端。清除會移除涉及所選位元的閘。送出電路後立即清空該玩家的全部三欄，未命中也一樣。保留所選位元，不影響另一位玩家。每次都從 000 模擬。O+X 為保留組合。開始或重玩後請放開所有鍵。本機可透過 KEYCONFIG 改鍵。QArcade 雙人網頁版將 P2 的 H / X 對調為 Q / W。本版僅供本機驗收。
 
 ## Academy 課程
 
 在選單用上下鍵（P2 用 E/D）選 Academy。按 O 確認的玩家（P1 Z 或 P2 W）負責六堂不限時練習。用 O 翻閱 Pilot 提示卡，放開所有鍵後再操作。兩種模式都能從暫停選單選 Main Menu 返回。對戰結算後按 O 再戰。
 
-| 課程 | 目標 | 建議操作 |
+| 章節 | 步驟 | 操作 |
 |---|---|---|
-| 1. 讀三柱 | 000 | 空電路直接執行 |
-| 2. 藍寶石 | 001 | X0 |
-| 3. 紅寶石單採 | 010 | X1 |
-| 4. 紅寶石雙採 | 從四顆中採 000 和 010 | H1 |
-| 5. Bell 連線 | 000 和 011 | H0、CX(0,1) |
-| 6. GHZ 連線 | 000 和 111 | H0、CX(0,1)、CX(0,2) |
+| 讀三柱 | 1 | 比較 111、000，空電路執行。 |
+| 藍寶石 | 2–3 | X0。下一題先清除教練另行預置的 X0，再試 X1。 |
+| 紅寶石單採 | 4 | 在四顆紅礦中用 X0 單採。 |
+| 取樣與雙採 | 5–8 | 兩次自行建立 H0，再試 H1，最後用 H0 驗證藍礦限制。 |
+| Bell 連線 | 9–11 | X0 與 CX(0,1)、空跑只中一端、H0 與 CX(0,1)。 |
+| GHZ 與測驗 | 12–15 | H0、CX(0,1)、CX(0,2)，最後三題沒有閘提示。 |
 
-數字代表量子位元。CX(0,2) 的操作是在 q0 按住 X，向左點兩次再放開 X。課程會核對理論分布與 16 次抽樣。分布錯誤時，重試會清空電路。若只因抽樣不足，會保留電路供再次執行。練習分數不計入對戰。組裝時需加入下方的教學模組與轉接程式才有課程。
+在 q0 按住 X，向左點兩次再放開 X 即為 CX(0,2)。前 12 步核對指定閘與層次，測驗可用其他解法。Pilot 將同一批 16 次量測中非零的次數顯示 45 幀。電路正確也可能因抽樣不足而未命中。每次執行後都要重新搭建，包括重試。暫停選單的 Retry Step 可重新查看說明。練習不計入對戰。組裝時需加入教學模組與轉接程式。
 
 ## 計分
 

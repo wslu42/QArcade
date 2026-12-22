@@ -922,7 +922,13 @@ function _update()
   end
 
   if btnp(2,player_id) and not x_down then
-    if student then lesson_run() else claim(state_index,run_grid(grid)) end
+    -- Detach the submitted grid. Never clear a saved reference in place.
+    local sent=grid
+    grid=blank_grid()
+    fresh_timer,blocked_timer=0,0
+    cancel_controller_input()
+    local counts=run_grid(sent)
+    if student then lesson_run(sent,counts) else claim(state_index,counts) end
   elseif btnp(3,player_id) and not x_down then
     clear_qubit_gates(grid,cursor_q)
     fresh_timer=0
