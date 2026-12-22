@@ -6,13 +6,13 @@ This example combines material with different terms. Read the repository
 
 ## M2.6.5 portraits
 
-The requester supplied two 32×32 pixel arrays in this task for local
-Qilin review. Daedalus starts at sprite 128 and the final red-capped Pilot
+The requester supplied two 32×32 pixel arrays in this task for
+Qilin Remastered. Daedalus starts at sprite 128 and the final red-capped Pilot
 at 132. Both occupy the lower graphics bank shared with extended map rows
 32–47 (columns 0–31). Keep those bytes reserved. The arrays are separate
 from the upstream Qilin graphics and from the reusable dialogue code.
-No independent redistribution license was supplied for the portraits.
-Confirm publication rights before distributing a build containing them.
+The requester approved including both portraits in this repository through
+the Academy PR. No separate license for standalone reuse was supplied.
 
 ## M2 review build
 
