@@ -192,6 +192,7 @@ if __name__ == "__main__":
     parser.add_argument("game", choices=["qilin", "miner", "miner4", "miner4-preview"])
     parser.add_argument("output", type=Path)
     parser.add_argument("--smoke", action="store_true", help="append native self-test and exit")
+    parser.add_argument("--web", action="store_true", help="add the 4Q web keyboard adapter")
     args = parser.parse_args()
     dest = args.output
     if args.game == "miner4-preview":
@@ -202,6 +203,11 @@ if __name__ == "__main__":
         code += "\n" + (HERE / "miner4_preview.lua").read_text("utf8")
     else:
         code, data = build(args.game, args.smoke)
+    if args.web:
+        if args.game != "miner4" or args.smoke:
+            parser.error("--web requires the playable miner4 target")
+        adapter = (HERE / "miner4_web.lua").read_text("utf8")
+        code = code.replace("local held,pressed", adapter + "\nlocal held,pressed", 1)
     src = code.encode("utf8")
     if len(src) >= 65536 or dest.suffix != ".tic":
         parser.error("Expected one code bank under 65536 bytes and a .tic output")

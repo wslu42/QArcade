@@ -66,3 +66,30 @@ h1{margin-top:10px}.play{font-size:15px;padding:14px}.guide{margin-left:9px;font
 article{padding:16px}dialog{padding:10px}dialog h2{font-size:14px}
 }
 .card span{position:relative;padding-right:44px}.card span:after{position:absolute;right:20px;top:28px}
+#featured{overflow:hidden;touch-action:pan-y}
+.reel{display:flex;transition:transform .52s cubic-bezier(.2,.7,.2,1)}
+.reel .hero{flex:0 0 100%;min-width:0}
+.mine canvas{position:absolute;inset:0;height:100%;z-index:-2}
+.mine h1{font-size:clamp(54px,7.4vw,96px);text-shadow:0 5px #9762ef,0 10px #492775}
+#feature3 h1{text-shadow:0 5px #329ee7,0 10px #27357b}
+.reel .intro{height:100%;display:flex;flex-direction:column;align-items:flex-start}
+.reel .intro p{flex:1}
+.intro .play{align-self:flex-start}
+.intro{position:relative}
+.intro .guide{position:absolute;bottom:59px;left:calc(5% + 158px)}
+.switcher{display:flex;align-items:center;justify-content:center;gap:6px;margin:15px auto 0}
+.switcher button{padding:7px 15px;background:transparent;border-color:transparent;color:#bdb3d2;line-height:1.4}
+.switcher [aria-current]{color:var(--mint);border-color:#39605c;background:#173134}
+.switcher button:hover{color:var(--ink);border-color:var(--line)}
+#rotation{min-width:44px}
+@media(max-width:850px){.mine canvas{width:900px;left:auto;right:-32px}}
+@media(max-width:660px){
+  .mine canvas{height:234px;width:624px;left:auto;right:-34px}
+  .mine h1{font-size:clamp(39px,14vw,66px)}
+  .intro .guide{left:calc(6% + 133px);bottom:42px}
+  .switcher{gap:2px}
+  .switcher button{padding:8px clamp(4px,1.7vw,10px);font-size:13px}
+  #rotation{min-width:30px}
+  .switcher button:not([data-slide]){font-size:17px}
+}
+@media(prefers-reduced-motion:reduce){.reel{transition:none}}

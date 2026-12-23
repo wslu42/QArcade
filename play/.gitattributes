@@ -1,3 +1,6 @@
 # Preserve PICO-8 exporter output byte for byte.
 */index.js binary
 */index.html binary
+miner4/tic80.js binary
+miner4/tic80lua.wasm binary
+miner4/cart.tic binary

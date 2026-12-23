@@ -1,7 +1,18 @@
 QArcade web demos
 =================
 
-All builds except Qilin and 3Qv PVP use QArcade revision 9bd2cf61c10e073e4fdfd980773cfa7057817505
+Miner demos use QArcade revision 524718d55ed963d4371ef036fe512c505372d859.
+miner3   Quantum Miner M1.1 (PICO-8 Lite with Academy). The web shell
+         loads keys.js to map ESDF and Q/W to the second controller.
+miner4   Quantum Miner 4Q. Build from the repository root with
+         python -B ports/tic80/build.py miner4 play/miner4/cart.tic --web
+         The Lua player (tic80.js and tic80lua.wasm) is from TIC-80.
+         https://github.com/nesbox/TIC-80
+         See miner4/LICENSE, miner4/THIRD_PARTY_LICENSES.md and miner4/LICENSES/.
+         Game sprites and the Pilot portrait retain their source terms.
+         See 0UsefulExamples/ex_quantum_miner_/README.md for credits.
+
+All other builds except Qilin and 3Qv PVP use QArcade revision 9bd2cf61c10e073e4fdfd980773cfa7057817505
 https://github.com/wslu42/QArcade/tree/9bd2cf61c10e073e4fdfd980773cfa7057817505/0UsefulExamples/
 
 qilin    ex_qilin_remastered_/ex_qilin_remastered.p8
