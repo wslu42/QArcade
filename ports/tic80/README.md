@@ -44,6 +44,13 @@ Bell and GHZ independently avoid repeating their last pair when possible.
 
 ## Build and test
 
+The separate 4Q layout study runs with
+`python -B ports/tic80/build.py miner4-preview ../miner4-preview.tic`.
+It displays one fixed 240×136 frame with two 4×4 composers. The left
+circuit targets 0000 and 0011, the right 1100 and 0111. Both are checked
+against expected counts. Nine deposits illustrate spacing only. Use
+the regular `miner` target for the playable 3Q duel.
+
 From the repository root with Python 3.10+, choose output paths outside
 the checkout. These commands overwrite the named output.
 

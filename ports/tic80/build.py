@@ -174,12 +174,19 @@ def build(game, smoke=False):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("game", choices=["qilin", "miner"])
+    parser.add_argument("game", choices=["qilin", "miner", "miner4-preview"])
     parser.add_argument("output", type=Path)
     parser.add_argument("--smoke", action="store_true", help="append native self-test and exit")
     args = parser.parse_args()
     dest = args.output
-    code, data = build(args.game, args.smoke)
+    if args.game == "miner4-preview":
+        if args.smoke:
+            parser.error("The 4Q layout preview has no game loop")
+        code, data = build("miner", False)
+        code = code.replace("quantum_miner_m1", "quantum_miner_4q_preview")
+        code += "\n" + (HERE / "miner4_preview.lua").read_text("utf8")
+    else:
+        code, data = build(args.game, args.smoke)
     src = code.encode("utf8")
     if len(src) >= 65536 or dest.suffix != ".tic":
         parser.error("Expected one code bank under 65536 bytes and a .tic output")
