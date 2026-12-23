@@ -53,7 +53,37 @@ def miner_source(lua):
         call = f"memcpy({dest},{src},5312)"
         assert lua.count(call) == 1
         lua = lua.replace(call, f"cavern_cache({save})")
+    # Hook the duel only. Scoring and ore respawn stay in M1.
+    # Replace both old under-bed markers with the animated picks.
+    start = lua.index("   for a in all(f.hits) do", lua.index("function hud()"))
+    end = lua.index("   end\n", start)
+    lua = lua[:start] + lua[end + len("   end\n"):]
+    hooks = {
+        "flashes={}": "flashes={} reset_iron()",
+        "sfx(({[0]=0,[1]=1,[2]=2,[4]=3,[6]=4})[points],p-1)":
+            "iron_swing(p,hits,points)",
+        "ores[a]=nil": "if claims[a] then fracture(a,m) end ores[a]=nil",
+        "local size=m.kind<4 and 18 or m.kind==4 and 20 or 24":
+            "local size=m.kind<4 and 22 or 24",
+        "field()\n hud()": "field()\n draw_iron(0)\n hud()",
+    }
+    for old, new in hooks.items():
+        if lua.count(old) != 1:
+            raise ValueError(f"expected one Miner hook: {old}")
+        lua = lua.replace(old, new)
     return (HERE / "miner.lua").read_text("utf8") + "\n" + lua
+
+
+def iron_tiles(gfx):
+    # Team-neutral 16x16 PICO poses from 62a9683, plus the dotted ghost.
+    rows = gfx.strip().splitlines()
+    rows += ["0"*128] * (128-len(rows))
+    art = (HERE / "iron.gfx").read_text("ascii").splitlines()
+    for y, row in zip([*range(48, 64), *range(96, 128)], art, strict=True):
+        if rows[y].strip("0"):
+            raise ValueError(f"Miner tile overlap on row {y}")
+        rows[y] = row
+    return "\n".join(rows)
 
 
 def tiles(gfx):
@@ -109,8 +139,15 @@ def build(game, smoke=False):
     blocks = [header, audio(resources), (HERE/"audio.lua").read_text("utf8"),
               (HERE/"host.lua").read_text("utf8"),
               miner_source(source) if game == "miner" else source]
+    if game == "miner":
+        resources["gfx"] = iron_tiles(resources["gfx"])
     if smoke:
-        blocks.append(probe.read_text("utf8"))
+        test = probe.read_text("utf8")
+        if game == "miner":
+            blocks.append((HERE/"iron_smoke.lua").read_text("utf8"))
+            assert test.count('trace("PASS")') == 1
+            test = test.replace('trace("PASS")', 'check_iron() trace("PASS")')
+        blocks.append(test)
     return "\n".join(blocks), tiles(resources["gfx"])
 
 

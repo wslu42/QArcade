@@ -26,6 +26,13 @@ match the entire Cluster with no extra lanes. The best score uses TIC
 persistent memory, separate from PICO-8 saves. In Miner, P1 is right and
 P2 left. Match the three-bit addresses to mine before time expires.
 
+Miner uses the 16×16 Iron pickaxes from PICO-8 revision 62a9683. The
+blade is steel for one address, red and pink for two (including Bell),
+or gold for complementary addresses. Three or four qualifying addresses
+show stationary dotted outlines. The handle shows the player color.
+Scoring is immediate. Contact, sound and fracture follow after 14 display
+frames. You can edit the next circuit during the swing.
+
 ## Build and test
 
 From the repository root with Python 3.10+, choose output paths outside
@@ -54,7 +61,9 @@ carts separate. Test without probes for hands-on acceptance.
   where the games do not access maps, labels or flags at runtime.
 * host.lua implements compact glyphs, 16-color remaps, tile rendering,
   clipped scaled strips, gamepad edges and a 30 Hz update inside 60 Hz TIC.
-  miner.lua handles only the M1 terrain cache.
+  miner.lua handles the M1 terrain cache and 60 Hz cosmetic frames.
+  iron.gfx supplies tile rows 48–63 and 96–127. iron_smoke.lua exercises
+  both players, fracture cleanup, simultaneous claims and rapid submissions.
 * audio.lua synthesizes waves from the games' note data and loops Qilin
   pattern 2, with a music fade and foreground effects. Timbre, envelopes,
   channel arbitration and timing are approximations. The compact font,
