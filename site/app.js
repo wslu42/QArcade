@@ -1,5 +1,7 @@
 const $=s=>document.querySelector(s)
 const games={
+  miner4:['Quantum Miner 4Q · TIC-80'],
+  miner3:['Quantum Miner 3Q · PICO-8','ex_quantum_miner_'],
   qilin:['Qilin Remastered M2.6.5 Lite','ex_qilin_remastered_','3Qv'],
   photon:['Photon Runner','photon_runner','3Qv'],
   orchard:['Quantum Orchard','ex_quantum_orchard_','4Qv'],
@@ -17,6 +19,12 @@ const base='https://github.com/wslu42/QArcade/tree/main/0UsefulExamples/'
 const label=id=>games[id]?.[0]||(id==='pvp'?'3Qv PVP':id)
 const source=id=>base+(games[id]?.[1]||'qilin-game-framework/framework/qilin_game_framework_'+(id==='pvp'?'3Qv_pvp':id)+'.p8')
 function controls(id){
+  if(id==='miner3'||id==='miner4')return [
+    t('Click ▶, then press Z to start.','點 ▶ 後按 Z 開始。')+(id==='miner3'?t(' Choose Duel or Academy with ↑↓.','用 ↑↓ 選擇對戰或學院。'):''),
+    t('2P left · S/F select · E run · D clear · Q = H · W = X','左側 2P　S/F 選位 · E 執行 · D 清除 · Q 放 H · W 放 X'),
+    t('1P right · ←/→ select · ↑ run · ↓ clear · Z = H · X = X','右側 1P　←/→ 選位 · ↑ 執行 · ↓ 清除 · Z 放 H · X 放 X'),
+    t('CX · Hold W (2P) or X (1P), select a target and release.','CX　按住 W（2P）或 X（1P），選好目標後放開。')
+  ].join('\n')
   if(id==='pvp')return [
     t('Left · 2P    S/F select · E run · D clear · Q = H · W = X','左側 2P　S/F 選位 · E 執行 · D 清除 · Q 放 H · W 放 X'),
     t('Right · 1P    ←/→ select · ↑ run · ↓ clear · N/Z = H · M/X = X','右側 1P　←/→ 選位 · ↑ 執行 · ↓ 清除 · N/Z 放 H · M/X 放 X'),
@@ -97,17 +105,19 @@ document.addEventListener('click',e=>{
   const id=e.target.closest('[data-game]')?.dataset.game
   if(!id)return
   $('#title').textContent=label(id)
-  $('#source').href=id==='qilin'?$('.guide').href:source(id)
-  $('#keys').textContent=t('Click ▶ inside the player. ','點播放器內的 ▶ 開始。')+(id==='pvp'?'\n':id==='qilin'?t('↑↓ choose a mode, Z to start or advance. ','↑↓ 選模式，按 Z 開始或繼續對話。'):id==='pong'?t('Press Z to start. ','按 Z 開始。'):'')+controls(id)
+  const guide=id==='qilin'?$('#featureQilin .guide'):e.target.closest('.hero')?.querySelector('.guide')
+  $('#source').href=guide?.href||source(id)
+  $('#keys').textContent=id.startsWith('miner')?controls(id):t('Click ▶ inside the player. ','點播放器內的 ▶ 開始。')+(id==='pvp'?'\n':id==='qilin'?t('↑↓ choose a mode, Z to start or advance. ','↑↓ 選模式，按 Z 開始或繼續對話。'):id==='pong'?t('Press Z to start. ','按 Z 開始。'):'')+controls(id)
   const frame=document.createElement('iframe')
   frame.title=label(id)
   frame.allowFullscreen=true
   frame.src='play/'+id+'/index.html'+(id==='qilin'?'?v=m265-lite':'')
   screenBox.replaceChildren(frame)
   modal.showModal()
+  schedule()
 })
 $('#close').onclick=()=>modal.close()
-modal.onclose=()=>screenBox.replaceChildren()
+modal.onclose=()=>{screenBox.replaceChildren();schedule()}
 $('#full').onclick=async()=>{
   try{await screenBox.requestFullscreen();screenBox.firstChild.focus()}
   catch{window.open(screenBox.firstChild.src,'_blank','noopener')}
@@ -117,7 +127,59 @@ $('#lang').onclick=()=>{
   localStorage.setItem('qarcade-lang',zh?'zh':'en')
   render()
 }
-window.onhashchange=route
+const featured=$('#featured'),slides=[...featured.querySelectorAll('.hero')]
+const buttons=[...featured.querySelectorAll('[data-slide]')]
+let current=0,timer,paused=matchMedia('(prefers-reduced-motion: reduce)').matches
+function schedule(){
+  clearTimeout(timer)
+  const active=featured.querySelector('.hero:focus-within,.hero button:hover,.hero a:hover')
+  if(!paused&&!document.hidden&&!modal.open&&!$('#home').hidden&&!active)
+    timer=setTimeout(()=>showSlide(current+1),7000)
+}
+function showSlide(index){
+  current=(index+slides.length)%slides.length
+  slides.forEach((slide,i)=>{
+    slide.inert=i!==current
+    if(i===current)buttons[i].setAttribute('aria-current','true')
+    else buttons[i].removeAttribute('aria-current')
+  })
+  $('.reel').style.transform='translateX('+(-100*current)+'%)'
+  schedule()
+}
+function rotation(){
+  $('#rotation').textContent=paused?'▶':'Ⅱ'
+  $('#rotation').setAttribute('aria-label',paused?'Resume / 繼續':'Pause / 暫停')
+  schedule()
+}
+$('#rotation').onclick=()=>{
+  paused=!paused
+  if(!paused)$('#rotation').blur()
+  rotation()
+}
+buttons.forEach((button,i)=>button.onclick=()=>showSlide(i))
+$('#back').onclick=()=>showSlide(current-1)
+$('#forward').onclick=()=>showSlide(current+1)
+for(const link of featured.querySelectorAll('.hero a,.hero button')){
+  link.addEventListener('mouseenter',schedule)
+  link.addEventListener('mouseleave',schedule)
+}
+let swipe
+featured.addEventListener('touchstart',e=>{swipe=e.touches[0];clearTimeout(timer)},{passive:true})
+featured.addEventListener('touchend',e=>{
+  const end=e.changedTouches[0]
+  if(swipe&&Math.abs(end.clientX-swipe.clientX)>Math.max(48,Math.abs(end.clientY-swipe.clientY)))
+    showSlide(current+(end.clientX<swipe.clientX?1:-1))
+  swipe=null
+  schedule()
+},{passive:true})
+featured.addEventListener('touchcancel',()=>{swipe=null;schedule()})
+featured.addEventListener('focusin',schedule)
+featured.addEventListener('focusout',()=>setTimeout(schedule,0))
+document.addEventListener('visibilitychange',schedule)
+window.onhashchange=()=>{route();schedule()}
+minerArt($('#feature4 canvas'),true)
+minerArt($('#feature3 canvas'),false)
 illustrate($('#sky'),'sky')
 render()
 route()
+rotation()

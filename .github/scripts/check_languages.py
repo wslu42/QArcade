@@ -6,7 +6,8 @@ import sys
 from html.parser import HTMLParser
 
 QILIN = "0UsefulExamples/ex_qilin_remastered_/README.md"
-PORTAL = {QILIN, "docs/GETTING_STARTED.md", "docs/CREATE_YOUR_FIRST_GAME.md"}
+PORTAL = {QILIN, "0UsefulExamples/ex_quantum_miner_/README.md",
+          "docs/GETTING_STARTED.md", "docs/CREATE_YOUR_FIRST_GAME.md"}
 DOCUMENTS = PORTAL | {
     "README.md", "docs/AI_COLLABORATION_GUIDE.md",
     "docs/GAME_CONTRIBUTION_GUIDE.md", "docs/GAME_LICENSE_GUIDE.md",

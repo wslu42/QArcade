@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>QArcade · Quantum games</title>
-<link rel="stylesheet" href="site/style.css">
+<link rel="stylesheet" href="site/style.css?v=miner1">
 <script defer src="site/art.js"></script>
-<script defer src="site/app.js?v=m265-lite"></script>
+<script defer src="site/miner.js"></script>
+<script defer src="site/app.js?v=miner1"></script>
 </head>
 <body>
 <header><div class="wrap row">
@@ -16,7 +17,27 @@
 </div></header>
 <main class="wrap">
 <section id="home">
-<div class="hero">
+<section id="featured" aria-label="Featured games" aria-roledescription="carousel">
+<div class="reel">
+<div class="hero mine" id="feature4">
+<canvas width="384" height="144" aria-hidden="true"></canvas>
+<div class="intro">
+<b data-zh="★ 精選遊戲　／　TIC-80">★ FEATURED GAME　/　TIC-80</b>
+<h1>QUANTUM</h1><strong>MINER 4Q</strong>
+<p data-zh="雙人共用 16 個礦位。用 4×4 電路搶挖糾纏礦，留意晶洞深處的神祕光芒。">Two players, 16 deposits. Build a 4×4 circuit to mine linked crystals before your rival does. Watch for a glimmer deep in the cavern.</p>
+<button class="play" data-game="miner4" data-zh="▶　試玩 4Q">▶　Play 4Q</button>
+<a class="guide" href="https://github.com/wslu42/QArcade/tree/main/ports/tic80#quantum-miner-4q" data-zh="玩法說明 ↗">How to play ↗</a>
+</div></div>
+<div class="hero mine" id="feature3" inert>
+<canvas width="384" height="144" aria-hidden="true"></canvas>
+<div class="intro">
+<b data-zh="★ 精選遊戲　／　PICO-8">★ FEATURED GAME　/　PICO-8</b>
+<h1>QUANTUM</h1><strong>MINER 3Q</strong>
+<p data-zh="跟著 Pilot 在學院練習讀礦和編排電路，再和好友展開三分鐘採礦對決。">Learn to read the rock with Pilot in the Academy, then challenge a friend to a three-minute mining duel.</p>
+<button class="play" data-game="miner3" data-zh="▶　試玩 3Q">▶　Play 3Q</button>
+<a class="guide" data-doc href="https://github.com/wslu42/QArcade/blob/main/0UsefulExamples/ex_quantum_miner_/README.md#english" data-zh="玩法說明 ↗">How to play ↗</a>
+</div></div>
+<div class="hero" id="featureQilin" inert>
 <canvas id="sky" width="384" height="144" aria-hidden="true"></canvas>
 <div class="intro">
 <b data-zh="★ 精選遊戲">★ FEATURED GAME</b>
@@ -25,6 +46,16 @@
 <button class="play" data-game="qilin" data-zh="▶　立即試玩">▶　Play now</button>
 <a class="guide" data-doc href="https://github.com/wslu42/QArcade/blob/main/0UsefulExamples/ex_qilin_remastered_/README.md#english" data-zh="玩法說明 ↗">How to play ↗</a>
 </div></div>
+</div>
+<div class="switcher">
+<button id="back" aria-label="Previous / 上一張">‹</button>
+<button data-slide="0" aria-current="true">Miner 4Q</button>
+<button data-slide="1">Miner 3Q</button>
+<button data-slide="2">Qilin</button>
+<button id="forward" aria-label="Next / 下一張">›</button>
+<button id="rotation" aria-label="Pause / 暫停">Ⅱ</button>
+</div>
+</section>
 <h2 data-zh="遊戲收藏">Game library</h2>
 <div class="grid" id="cards"></div>
 </section>
