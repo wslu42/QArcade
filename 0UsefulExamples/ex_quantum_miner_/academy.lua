@@ -35,6 +35,8 @@ function academy_menu()
 end
 
 local function setup()
+ tick=0
+ flashes={}
  task=course.steps[course.i]
  stats=nil
  delay=0
@@ -91,12 +93,9 @@ local function next_gate(g)
 end
 
 local function grade(g,c)
- local hits={}
  local i=course.i
- for j,s in ipairs(states) do
-  if c[s]>=4 then add(hits,j-1) end
- end
- points=award(hits)
+ local hits
+ hits,points=measure_hits(student+1,c)
  reason=#hits==0 and "no address reached 4." or #hits>2 and "too many hits." or task[3]>=4 and #hits==1 and "only one end hit." or nil
  if task[6]!="*" and next_gate(g) then return "fail" end
  if i==10 then return "pass" end
@@ -124,6 +123,7 @@ end
 
 function academy_input()
  if student and delay>0 then
+  tick+=1
   delay-=1
   if delay==0 then qa_event(course,"effect_complete") talk() end
   return true

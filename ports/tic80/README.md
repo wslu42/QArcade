@@ -2,6 +2,8 @@
 
 A local build target for the unmodified PICO-8 sources. The original
 [Quantum Miner experiment](../../experiments/miner-tic80/) stays frozen.
+Miner builds use the [frozen M1 source](../../experiments/miner-tic80/miner_m1.p8)
+so PICO-8 sprite and gameplay updates can evolve independently.
 This target uses the Full MicroQiskit source in each game. Qilin includes
 the M2.6.5 dialogue, tutorial and training adapter. Miner uses its M1
 two-player base without the optional Academy.

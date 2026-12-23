@@ -44,7 +44,11 @@ Each Run samples 16 shots. An address counts if measured at least four times. Ma
 
 Try X0 for 001. Add H1 to target 001 and 011 together. If both hold rubies, counts of 9 and 7 give two points, even across spawn pairs. Taking one leaves the other. No bonus. For Bell 001/100 try X0, H2, CX(2,0). For GHZ 001/110 use X0, H2, CX(2,1), CX(2,0). Simultaneous hits score independently on one snapshot. Each ore disappears once.
 
-Four rubies and a sapphire open the round. Bell becomes eligible after 60 seconds, GHZ after 120. Ordinary ores last 24 seconds and linked ores 36. An orange bar warns of expiry. Refill capacity returns after one second. A pair may wait for room.
+Four rubies and a sapphire open the round. Bell becomes eligible after 60 seconds, GHZ after 120. Ordinary ores last 24 seconds and linked ores 36. An orange bar warns of expiry. Refill delay is fixed at removal and increases each minute (1, 1.5, 2 seconds). In the final minute refills stop at four live deposits instead of five. Existing deposits remain until mined or expired. Bell and GHZ separately avoid their previous pair whenever another legal pair is free. A pair may wait for room.
+
+Each address needs at least four shots. One qualifying address gives a steel BASE blade. Two give red and pink HADA blades (including Bell), or yellow and orange GHZ blades if all three bits differ. Three or four leave stationary gray dotted outlines. No pickaxe appears below threshold. The head center and handle are blue for P1 and pink for P2. In a duel, only scored ore flashes and breaks apart. Scoring is immediate, so you can keep editing during the swing.
+
+Bell and GHZ have moving highlights and two or three flowing strands respectively. Only GHZ emits gold particles. Map rows 0–16 hold path coordinates, wave offsets and light colors.
 
 ## Build and credits
 
@@ -104,7 +108,11 @@ Derived from QArcade's Qilin 3Qv PVP. The source retains Full MicroQiskit (IBM, 
 
 X0 瞄準 001，再加入 H1 可採 001 與 011。若兩處皆為紅寶石，量測為 9 次與 7 次，跨生成組合也得 2 分。單採後另一顆保留，雙採無額外加分。Bell 001/100 可用 X0、H2、CX(2,0)。GHZ 001/110 可用 X0、H2、CX(2,1)、CX(2,0)。同幀依同一盤面各自計分，重疊礦石只移除一次。
 
-開局四紅一藍。經過 60 秒可生成 Bell，120 秒後開放 GHZ。普通礦維持 24 秒，連線礦維持 36 秒。橘色短線提示即將消失。礦石離場一秒後恢復補位名額，雙礦可能等候足夠空位。
+開局四紅一藍。經過 60 秒可生成 Bell，120 秒後開放 GHZ。普通礦維持 24 秒，連線礦維持 36 秒。橘色短線提示即將消失。補位延遲由礦石離場時間決定，三個階段依序為 1、1.5、2 秒。最後一分鐘補位上限由五顆降至四顆，既有礦石保留至採走或到期。Bell 與 GHZ 各自避免連續生成在相同的一對地址。若僅有上一組合法，仍允許重複，雙礦可能等候足夠空位。
+
+每個地址至少量測到四次才達標。一個地址達標時，BASE 鎬刃呈鐵灰色。兩個地址達標時，若三個位元都相異，使用黃橙色 GHZ，其他組合（含 Bell）使用紅粉色 HADA。三或四個地址達標時只留下靜止的淡灰色點狀殘影。沒有地址達標時不出鎬。鎬頭中央與整段握柄採用隊色，P1 亮藍，P2 粉紅。對戰時只有得分的礦石會閃白、碎落。分數立即結算，揮鎬時可繼續編輯電路。
+
+Bell 和 GHZ 礦體都會反光，分別以雙股和三股光絲相連。只有 GHZ 礦體和連線會發出金色粒子。地圖第 0–16 列存放連線座標、波形與脈衝配色。
 
 ## 組裝與來源
 

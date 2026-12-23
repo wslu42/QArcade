@@ -1,5 +1,10 @@
 # Quantum Miner on TIC-80 · Phase 0
 
+The adjacent `miner_m1.p8` is the unmodified source from a9a8e48,
+including its original notices. Both TIC-80 builders depend on that
+specific controller and tile layout. The current PICO-8 game lives in
+[`ex_quantum_miner_`](../../0UsefulExamples/ex_quantum_miner_/README.md#english).
+
 Build from this checkout with Python 3.10+ and a writable output directory.
 From the repository root, run
 
