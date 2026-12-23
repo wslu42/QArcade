@@ -2,8 +2,9 @@
 local function cavern_cache(save)
  for j=0,82 do
   local screen=(Y+11+j)*120+X//2
-  local cache=0x8000+j*64
-  if save then memcpy(cache,screen,64) else memcpy(screen,cache,64) end
+  local pitch=screen_w//2
+  local cache=0x8000+j*pitch
+  if save then memcpy(cache,screen,pitch) else memcpy(screen,cache,pitch) end
  end
 end
 
@@ -13,7 +14,8 @@ local swings,rocks={},{}
 local function reset_iron() swings,rocks={},{} end
 
 local function iron_swing(p,hits,points)
- local base=#hits==1 and 96 or (#hits==2 and distance(hits[1],hits[2])==3 and 224 or 192)
+ local span=#hits==2 and distance(hits[1],hits[2]) or 0
+ local base=#hits==1 and 96 or (span>=3 and 224 or 192)
  -- Keep an earlier scoring strike through contact on rapid resubmission.
  for i=#swings,1,-1 do
   local old=swings[i]
@@ -21,7 +23,7 @@ local function iron_swing(p,hits,points)
    table.remove(swings,i)
   end
  end
- table.insert(swings,{player=p,start=tick+1,hits=hits,base=base,points=points})
+ table.insert(swings,{player=p,start=tick+1,hits=hits,base=base,points=points,violet=span==4})
  if points==0 then sfx(0,p-1) end
 end
 
@@ -31,12 +33,12 @@ local function fracture(a,m)
  local size=m.kind<4 and 22 or 24
  local x,y=mx(a),my(a)
  local top=y-size+(size==24 and 2 or 1)
- local rock={start=tick,kind=m.kind,bits={},ink=({12,8,0,9,0,10})[m.kind]}
+ local rock={start=tick,kind=m.kind,bits={},ink=({12,8,0,9,0,10,0,3})[m.kind]}
  rocks[a]=rock
  for i=0,size-1 do
   local u=x+i-size//2
   local sx=m.id%5*24+(m.flip and size-1-i or i)*24//size
-  for v=top,edge[y*128+u]-1 do
+  for v=top,edge[y*screen_w+u]-1 do
    local j=v-top
    local c=sget(sx,m.id//5*24+(v>=y and 22 or j*24//size))
    if c~=0 then
@@ -77,7 +79,7 @@ local function shatter(a,r,t)
   line(x,y-8,x,y+7,7)
   circfill(x,y,4-f,7)
  end
- for i=1,(r.kind==6 and 20 or 13) do
+ for i=1,(r.kind>=6 and 20 or 13) do
   local angle=i*2.4
   local vx,vy=math.cos(angle),math.sin(angle)
   if f<9 then
@@ -113,7 +115,7 @@ local function pick(a,s,p,t)
   end
  end
  local team=p==1 and 12 or 14
- local ink=s.base==96 and 6 or s.base==192 and 8 or 10
+ local ink=s.violet and 3 or s.base==96 and 6 or s.base==192 and 8 or 10
  local k=keys[1]
  for _,v in ipairs(keys) do if v[1]<=t then k=v end end
  if t>=10 and t<19 then
@@ -126,13 +128,14 @@ local function pick(a,s,p,t)
   end
  end
  pal(3,team)
+ if s.violet then pal(10,7) pal(9,3) end
  spr(s.base+k[2]*2,x+k[3],y+k[4],2,2)
  pal()
 end
 
 local function draw_iron(subframe)
  if waiting or game_complete then return end
- clip(0,11,128,83)
+ clip(0,11,screen_w,83)
  for a,r in pairs(rocks) do
   local t=2*(tick-r.start)+subframe
   if t<40 then shatter(a,r,t) else rocks[a]=nil end
@@ -142,7 +145,7 @@ local function draw_iron(subframe)
    local p=s.player
    local t=2*(tick-s.start)+subframe
    if t==14 and s.points>0 then
-    sfx(({[1]=1,[2]=2,[4]=3,[6]=4})[s.points],p-1)
+    sfx(({[1]=1,[2]=2,[4]=3,[6]=4,[8]=4})[s.points],p-1)
    end
    if t<42 then
     for _,a in ipairs(s.hits) do pick(a,s,p,t) end
@@ -155,7 +158,7 @@ end
 -- column for leftward pairs, and cross beds only between address bars.
 local paths={}
 local function route(a,b)
- local key=a*8+b
+ local key=a*16+b
  if paths[key] then return paths[key] end
  local x,u=mx(a),mx(b)
  local sign=sgn(u-x)
@@ -170,13 +173,13 @@ local function route(a,b)
  end
  if my(a)==my(b) then
   for i=5,width-5 do
-   local h=flr(my(a)-22+12*((i-32)/27)^4+.5)
+   local h=flr(my(a)-22+12*((i-width/2)/(width/2-5))^4+.5)
    path[#path+1]={x+sign*i,h,true}
   end
- elseif width==32 then
+ elseif width<=32 then
   segment(5,25,16,34)
   segment(16,34,16,62)
-  segment(16,62,27,68)
+  segment(16,62,width-5,68)
  else
   segment(6,25,16,34)
   segment(16,34,16,46)
@@ -190,29 +193,42 @@ local function route(a,b)
  return path
 end
 
-local function spark(px,py,f,star)
+local function spark(px,py,f,star,violet)
  local c=f<3 and 7 or f<10 and 10 or f<15 and 9 or 4
+ if violet then c=f<3 and 7 or f<11 and 3 or 13 end
  if star and f>=4 and f<7 then
-  line(px-1,py,px+1,py,10)
-  line(px,py-1,px,py+1,10)
+  line(px-1,py,px+1,py,violet and 3 or 10)
+  line(px,py-1,px,py+1,violet and 3 or 10)
   c=7
  end
  pset(px,py,c)
 end
 
-local function helix(a,b,ghz,t)
+local function helix(a,b,ghz,t,violet,reveal)
  local path=route(a,b)
  local function dot(v,d,c)
   pset(v[1]+(v[3] and 0 or -d),v[2]+(v[3] and d or 0),c)
  end
  for i,v in ipairs(path) do
   local m=i-#path//2
-  local d=flr(1.65*math.sin(m*.32-t*math.pi/12)+.5)
-  dot(v,-d,(m+t)%24<4 and (ghz and 7 or 10) or (ghz and 9 or 4))
-  dot(v,d,(m-t)%24<3 and 7 or ghz and 10 or 9)
-  if ghz then dot(v,0,(m-t*2)%24<4 and 7 or 10) end
+  local phase=m*.32-t*math.pi/12
+  if violet then
+   -- Four quarter-cycle offsets braid two opposing pulses.
+   local front=min(i-1,#path-i)*2/(#path-1)
+   for j=0,3 do
+    local d=flr(2.6*math.sin(phase+j*math.pi/2)+.5)
+    local pulse=(m+j*6+(j%2==0 and t or -t))%24
+    local ink=pulse<3 and 7 or j%2==0 and 13 or 3
+    dot(v,d,front>reveal and 2 or ink)
+   end
+  else
+   local d=flr(1.65*math.sin(phase)+.5)
+   dot(v,-d,(m+t)%24<4 and (ghz and 7 or 10) or (ghz and 9 or 4))
+   dot(v,d,(m-t)%24<3 and 7 or ghz and 10 or 9)
+   if ghz then dot(v,0,(m-t*2)%24<4 and 7 or 10) end
+  end
  end
- if not ghz then return end
+ if not ghz or (violet and reveal<1) then return end
  for n=0,(#path-8)//4 do
   local f=(t+n*7)%24
   if f<18 then
@@ -220,37 +236,39 @@ local function helix(a,b,ghz,t)
    local d=(n%2==0 and 1 or -1)*(2+f*.24)
    local px=flr(v[1]+(v[3] and f*.13 or -d)+.5)
    local py=flr(v[2]+(v[3] and d or f*.14)-f*.09+.5)
-   spark(px,py,f,n%5==2)
+   spark(px,py,f,n%5==2,violet)
   end
  end
 end
 
 -- Follow the mirrored sprite's nontransparent facets. Paired glints
 -- share a clock, independent of sampling and ore generation.
-local function facets(x,y,m,t)
- local ghz=m.kind==6
+local function facets(x,y,m,t,reveal)
+ local ghz=m.kind>=6
  local phase=(t*1.2)%46-8
+ if m.kind==8 and reveal<1 then phase=reveal*32 end
  for i=0,23 do
   local u=x-12+(m.flip and 23-i or i)
   local j=flr(phase-i*.52)
   for v=j,j+2 do
-   if v>=0 and v<21 and y-22+v<edge[y*128+u] then
-    local ink=sget(m.id*24+i,v)
+   if v>=0 and v<21 and y-22+v<edge[y*screen_w+u] then
+    local ink=sget(m.id%5*24+i,m.id//5*24+v)
     if ink>0 then
      local shine=v==j+1 and 7 or ink==4 and 9 or 10
+     if m.kind==8 then shine=v==j+1 and 7 or 3 end
      pset(u,y-22+v,shine)
     end
    end
   end
  end
- if ghz then
+ if ghz and (m.kind~=8 or reveal>=1) then
   for i=0,5 do
    local f=(t+i*11+x/4)%24
    if f<17 then
     local side=i%2==0 and 1 or -1
     local h=y-5-(i//2)*4-f*.68
     local u=x+side*(10+1.6*math.sin(i+f*.25))
-    spark(flr(u),flr(h),f,i==2 or i==5)
+    spark(flr(u),flr(h),f,i==2 or i==5,m.kind==8)
    end
   end
  end
@@ -259,14 +277,17 @@ end
 local function resonance()
  local first={}
  local t=(tick*2+(half and 1 or 0))*16/60
- clip(0,11,128,83)
- for a=0,7 do
+ clip(0,11,screen_w,83)
+ for a=0,(wide_mine and 15 or 7) do
   local m=ores[a]
   if m and m.kind>=4 then
    local b=first[m.kind]
-   if b then helix(b,a,m.kind==6,t) end
+   -- Both ends light toward the middle over 0.8s. Hits stay live throughout.
+   local reveal=m.kind==8 and min(1,(tick-m.born+(half and .5 or 0))/24) or 1
+   local light=m.kind==8 and t*1.5 or t
+   if b then helix(b,a,m.kind>=6,light,m.kind==8,reveal) end
    first[m.kind]=a
-   facets(mx(a),my(a),m,t)
+   facets(mx(a),my(a),m,light,reveal)
   end
  end
  clip()

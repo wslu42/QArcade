@@ -47,13 +47,15 @@ local function pal(a,b)
  else for i=0,15 do poke4(0x7fe0+i,i) end end
 end
 
-local X,Y=56,4
+local wide_mine=save_name=="quantum_miner_4q"
+local X,Y=wide_mine and 0 or 56,wide_mine and 0 or 4
+local screen_w,screen_h=240-2*X,136-2*Y
 local function clip(x,y,w,h)
  if x then
   x,y=flr(x),flr(y)
   local a,b=max(0,x),max(0,y)
-  _G.clip(X+a,Y+b,max(0,min(128,x+w)-a),max(0,min(128,y+h)-b))
- else _G.clip(X,Y,128,128) end
+  _G.clip(X+a,Y+b,max(0,min(screen_w,x+w)-a),max(0,min(screen_h,y+h)-b))
+ else _G.clip(X,Y,screen_w,screen_h) end
 end
 local function cls() _G.clip() _G.cls(0) clip() end
 local function pset(x,y,c) pix(X+flr(x),Y+flr(y),c) end

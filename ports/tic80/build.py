@@ -95,7 +95,7 @@ def miner_source(lua):
     return (HERE / "miner.lua").read_text("utf8") + "\n" + lua
 
 
-def iron_tiles(gfx):
+def iron_tiles(gfx, four=False):
     # Team-neutral 16x16 PICO poses from 62a9683, plus the dotted ghost.
     rows = gfx.strip().splitlines()
     rows += ["0"*128] * (128-len(rows))
@@ -104,6 +104,12 @@ def iron_tiles(gfx):
         if rows[y].strip("0"):
             raise ValueError(f"Miner tile overlap on row {y}")
         rows[y] = row
+    if four:
+        violet = (HERE / "ghz4.gfx").read_text("ascii").splitlines()
+        for y, row in zip(range(24, 48), violet, strict=True):
+            if len(row) != 24 or rows[y][24:48].strip("0"):
+                raise ValueError(f"Invalid GHZ-4 tile row {y}")
+            rows[y] = rows[y][:24] + row + rows[y][48:]
     return "\n".join(rows)
 
 
@@ -152,16 +158,25 @@ def build(game, smoke=False):
         raw = MINER.read_text("utf8")
         name, save = "Quantum Miner", "quantum_miner_m1"
         probe = HERE.parents[1] / "experiments/miner-tic80/smoke.lua"
+    if game == "miner4":
+        name, save = "Quantum Miner 4Q", "quantum_miner_4q"
+        probe = HERE / "miner4_smoke.lua"
     lua, *parts = re.split(r"^__(\w+)__\r?\n", raw, flags=re.M)
     resources = dict(zip(parts[::2], parts[1::2]))
     source = convert(lua)
     namespace = save + ("_smoke" if smoke else "")
     header = f'-- title: {name}\n-- script: lua\n-- saveid: {namespace}\nlocal save_name="{save}"'
     blocks = [header, audio(resources), (HERE/"audio.lua").read_text("utf8"),
-              (HERE/"host.lua").read_text("utf8"),
-              miner_source(source) if game == "miner" else source]
-    if game == "miner":
-        resources["gfx"] = iron_tiles(resources["gfx"])
+              (HERE/"host.lua").read_text("utf8")]
+    if game == "miner4":
+        # Reuse the simulator, input handler and composer, not M1's 3Q rules.
+        controller = source[:source.index("function draw_key_hint()")]
+        blocks.extend([(HERE/"miner.lua").read_text("utf8"), controller,
+                       (HERE/"miner4.lua").read_text("utf8")])
+    else:
+        blocks.append(miner_source(source) if game == "miner" else source)
+    if game in ("miner", "miner4"):
+        resources["gfx"] = iron_tiles(resources["gfx"], game == "miner4")
     if smoke:
         test = probe.read_text("utf8")
         if game == "miner":
@@ -174,7 +189,7 @@ def build(game, smoke=False):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("game", choices=["qilin", "miner", "miner4-preview"])
+    parser.add_argument("game", choices=["qilin", "miner", "miner4", "miner4-preview"])
     parser.add_argument("output", type=Path)
     parser.add_argument("--smoke", action="store_true", help="append native self-test and exit")
     args = parser.parse_args()
@@ -190,5 +205,9 @@ if __name__ == "__main__":
     src = code.encode("utf8")
     if len(src) >= 65536 or dest.suffix != ".tic":
         parser.error("Expected one code bank under 65536 bytes and a .tic output")
-    dest.write_bytes(chunk(12, PALETTE) + chunk(1, data) + chunk(5, src))
+    palette = PALETTE
+    if args.game == "miner4":
+        # Green is a remapped team mask on pickaxes. Use its RGB slot for violet.
+        palette = PALETTE[:9] + bytes.fromhex("a05bff") + PALETTE[12:]
+    dest.write_bytes(chunk(12, palette) + chunk(1, data) + chunk(5, src))
     print(f"{dest}: {len(src)} source bytes, {len(data)} tile bytes")
