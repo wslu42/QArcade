@@ -46,7 +46,7 @@ Try X0 for 001. Add H1 to target 001 and 011 together. If both hold rubies, coun
 
 Four rubies and a sapphire open the round. Bell becomes eligible after 60 seconds, GHZ after 120. Ordinary ores last 24 seconds and linked ores 36. An orange bar warns of expiry. Refill capacity returns after one second. A pair may wait for room.
 
-The pickaxe tips show how many addresses reached four shots. One is blue, two are yellow, and three or four leave only stationary gray dotted outlines. No pickaxe appears below threshold. The head center and handle are blue for P1 and pink for P2. In a duel, only scored ore flashes and breaks apart. Scoring is immediate, so you can keep editing during the swing.
+Each address needs at least four shots. One qualifying address gives a steel BASE blade. Two give red and pink HADA blades (including Bell), or yellow and orange GHZ blades if all three bits differ. Three or four leave stationary gray dotted outlines. No pickaxe appears below threshold. The head center and handle are blue for P1 and pink for P2. In a duel, only scored ore flashes and breaks apart. Scoring is immediate, so you can keep editing during the swing.
 
 ## Build and credits
 
@@ -108,7 +108,7 @@ X0 瞄準 001，再加入 H1 可採 001 與 011。若兩處皆為紅寶石，量
 
 開局四紅一藍。經過 60 秒可生成 Bell，120 秒後開放 GHZ。普通礦維持 24 秒，連線礦維持 36 秒。橘色短線提示即將消失。礦石離場一秒後恢復補位名額，雙礦可能等候足夠空位。
 
-十字鎬的兩端鎬尖顏色表示達到四次量測門檻的地址數。單鎬是藍色，雙鎬是黃色，三或四鎬只留下靜止的淡灰色點狀殘影。沒有地址達標時不出鎬。鎬頭中央與整段握柄採用隊色，P1 亮藍，P2 粉紅。對戰時只有得分的礦石會閃白、碎落。分數立即結算，揮鎬時可繼續編輯電路。
+每個地址至少量測到四次才達標。一個地址達標時，BASE 鎬刃呈鐵灰色。兩個地址達標時，若三個位元都相異，使用黃橙色 GHZ，其他組合（含 Bell）使用紅粉色 HADA。三或四個地址達標時只留下靜止的淡灰色點狀殘影。沒有地址達標時不出鎬。鎬頭中央與整段握柄採用隊色，P1 亮藍，P2 粉紅。對戰時只有得分的礦石會閃白、碎落。分數立即結算，揮鎬時可繼續編輯電路。
 
 ## 組裝與來源
 
