@@ -678,23 +678,15 @@ function draw_h_gate(x,y,color)
   line(x+2,y+3,x+4,y+3,color)
 end
 
-function mark_blocked(q,target)
-  blocked_q=q
-  blocked_target=target
-  blocked_timer=36
-
-end
-
 function try_add_gate(q,gate)
-  local d=append_gate(grid,q,gate)
-
-  if d>0 then
+  if append_gate(grid,q,gate)>0 then
     blocked_timer=0
-    return true
+    return
   end
 
-  mark_blocked(q,cx_target_of(gate))
-  return false
+  blocked_q=q
+  blocked_target=cx_target_of(gate)
+  blocked_timer=36
 end
 
 function cancel_controller_input()
@@ -724,12 +716,7 @@ function begin_input_handoff()
 end
 
 function update_input_handoff()
-  for index=1,2 do
-    activate_player_state(index)
-    cancel_controller_input()
-    save_player_state(index)
-  end
-  activate_player_state(1)
+  begin_input_handoff()
   if standard_buttons_up() then
     input_handoff=false
     for index=1,2 do
@@ -744,12 +731,6 @@ function update_input_handoff()
   end
 end
 
--- game-owned modal hook. extend this with dialogue or overlays.
-function modal_confirm_pressed()
-  return btnp(4)
-end
-
-function modal_input_active() return waiting or lesson_box end
 -- game-owned hook for a future traditional/quantum mode switch.
 function request_control_mode_switch()
 end
@@ -781,7 +762,7 @@ end
 
 function active_input_owner()
   if game_complete then return "completion" end
-  if modal_input_active() then return "modal" end
+  if waiting or lesson_box then return "modal" end
   if input_handoff then return "handoff" end
   if mode_chord or any_mode_chord_down() then
     return "mode_chord"
@@ -805,7 +786,7 @@ function _update()
     if academy_input and academy_input() then return end
     if not ready then
       ready=standard_buttons_up()
-    elseif modal_confirm_pressed() or btnp(4,1) then
+    elseif btnp(4) or btnp(4,1) then
       if game_complete then start_round() end
       waiting=false
       begin_input_handoff()
@@ -1113,26 +1094,30 @@ end
 
 -- Enumerate candidates so a full or fragmented board never spins.
 function place(kind,dist,neighbor)
- local options={}
+ -- Retain the last legal pair only as a fallback. Sorted addresses
+ -- identify the pair regardless of which end was hit first.
+ local options,backup={}
  for a=0,7 do
   if not ores[a] then
    if dist==0 then add(options,{a}) end
    for b=a+1,7 do
     local ok=not neighbor or distance(a,neighbor)==1 or distance(b,neighbor)==1
     if ok and not ores[b] and distance(a,b)==dist then
-     add(options,{a,b})
+     if previous[kind]==a*8+b then backup={a,b}
+     else add(options,{a,b}) end
     end
    end
   end
  end
- if #options==0 then return false end
- local pair=rnd(options)
+ local pair=rnd(options) or backup
+ if not pair then return end
+ if kind>=4 then previous[kind]=pair[1]*8+pair[2] end
  for j,a in ipairs(pair) do
   local id=kind==1 and flr(rnd(2)) or kind==2 and j*3-1 or kind/2+1
   ores[a]={kind=kind,id=id,flip=j==2 and kind>=4,
    until_tick=tick+(kind>=4 and 1080 or 720)}
  end
- return true
+ return pair[1]
 end
 
 function populate(limit)
@@ -1142,7 +1127,9 @@ function populate(limit)
   if m.kind==2 then r+=1 end
   rare=max(rare,m.kind)
  end
- local tier=tick>=3600 and 6 or tick>=1800 and 4 or 0
+ local tier=split("0,4,6")[tick\1800+1]
+ -- Existing deposits finish normally when the refill cap drops.
+ if tier==6 then limit=min(limit,4) end
  if tier>rare then
   if n+2<=limit and place(tier,tier/2) then
    n+=2
@@ -1151,10 +1138,7 @@ function populate(limit)
   end
  end
  if n+2<=limit and r<3 and place(2,1) then n+=2 end
- while n<limit do
-  place(1,0)
-  n+=1
- end
+ for i=n+1,limit do place(1,0) end
 end
 
 function start_round()
@@ -1165,16 +1149,14 @@ function start_round()
  game_complete=false
  tick=0
  pending={}
+ previous={}
  ores={}
  totals={0,0}
  flashes={}
  falling={}
  claims={}
- place(2,1)
  -- Guarantee at least one cross-pair H opportunity at the start.
- local neighbor
- for a in pairs(ores) do neighbor=a end
- place(2,1,neighbor)
+ place(2,1,place(2,1))
  populate(5)
 end
 
@@ -1220,7 +1202,8 @@ function settle()
     m.until_tick=tick+19
    end
    ores[a]=nil
-   add(pending,tick+30)
+   -- Lock in the delay at removal: 1, 1.5, then 2 seconds.
+   add(pending,tick+30+15*(tick\1800))
   end
  end
  claims={}
@@ -1230,7 +1213,7 @@ function settle()
   ready=false
   begin_input_handoff()
  elseif pending[1] and tick>=pending[1] then
-  while pending[1] and tick>=pending[1] do deli(pending,1) end
+  repeat deli(pending,1) until not pending[1] or tick<pending[1]
   populate(5-#pending)
  end
 end
