@@ -48,6 +48,8 @@ Four rubies and a sapphire open the round. Bell becomes eligible after 60 second
 
 Each address needs at least four shots. One qualifying address gives a steel BASE blade. Two give red and pink HADA blades (including Bell), or yellow and orange GHZ blades if all three bits differ. Three or four leave stationary gray dotted outlines. No pickaxe appears below threshold. The head center and handle are blue for P1 and pink for P2. In a duel, only scored ore flashes and breaks apart. Scoring is immediate, so you can keep editing during the swing.
 
+Bell and GHZ have moving highlights and two or three flowing strands respectively. Only GHZ emits gold particles. Map rows 0–16 hold path coordinates, wave offsets and light colors.
+
 ## Build and credits
 
 From the framework folder, choose an unused output filename. Open the resulting cart in PICO-8.
@@ -109,6 +111,8 @@ X0 瞄準 001，再加入 H1 可採 001 與 011。若兩處皆為紅寶石，量
 開局四紅一藍。經過 60 秒可生成 Bell，120 秒後開放 GHZ。普通礦維持 24 秒，連線礦維持 36 秒。橘色短線提示即將消失。礦石離場一秒後恢復補位名額，雙礦可能等候足夠空位。
 
 每個地址至少量測到四次才達標。一個地址達標時，BASE 鎬刃呈鐵灰色。兩個地址達標時，若三個位元都相異，使用黃橙色 GHZ，其他組合（含 Bell）使用紅粉色 HADA。三或四個地址達標時只留下靜止的淡灰色點狀殘影。沒有地址達標時不出鎬。鎬頭中央與整段握柄採用隊色，P1 亮藍，P2 粉紅。對戰時只有得分的礦石會閃白、碎落。分數立即結算，揮鎬時可繼續編輯電路。
+
+Bell 和 GHZ 礦體都會反光，分別以雙股和三股光絲相連。只有 GHZ 礦體和連線會發出金色粒子。地圖第 0–16 列存放連線座標、波形與脈衝配色。
 
 ## 組裝與來源
 
