@@ -59,7 +59,21 @@ def miner_source(lua):
     end = lua.index("   end\n", start)
     lua = lua[:start] + lua[end + len("   end\n"):]
     hooks = {
-        "flashes={}": "flashes={} reset_iron()",
+        "flashes={}": "flashes={} reset_iron() previous={}",
+        "local options={}": "local options,backup={}",
+        "add(options,{a,b})": (
+            "if previous[kind]==a*8+b then backup={a,b} "
+            "else add(options,{a,b}) end"
+        ),
+        "if #options==0 then return false end\n local pair=rnd(options)": (
+            "local pair=#options>0 and rnd(options) or backup\n"
+            " if not pair then return false end\n"
+            " if kind>=4 then previous[kind]=pair[1]*8+pair[2] end"
+        ),
+        "if tier>rare then": (
+            "if tier==6 then limit=min(limit,4) end\n if tier>rare then"
+        ),
+        "add(pending,tick+30)": "add(pending,tick+30+15*(tick//1800))",
         "sfx(({[0]=0,[1]=1,[2]=2,[4]=3,[6]=4})[points],p-1)":
             "iron_swing(p,hits,points)",
         "ores[a]=nil": "if claims[a] then fracture(a,m) end ores[a]=nil",

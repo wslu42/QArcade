@@ -38,6 +38,10 @@ and drifting gold sparks on the link and crystals. Both ore types reflect
 a moving highlight. Link paths are cached by address pair and drawn at
 60 Hz without consuming simulation randomness.
 
+Miner M1.1 sets the refill delay at removal (1, 1.5 and 2 seconds
+in successive minutes). The last minute limits refills to four deposits.
+Bell and GHZ independently avoid repeating their last pair when possible.
+
 ## Build and test
 
 From the repository root with Python 3.10+, choose output paths outside

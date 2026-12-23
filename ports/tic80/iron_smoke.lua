@@ -1,5 +1,32 @@
 local function check_iron()
+ for _,t in ipairs({1799,1800,3599,3600}) do
+  start_round()
+  tick=t-1
+  for a in pairs(ores) do claims[a]=true end
+  settle()
+  local wait=t<1800 and 30 or t<3600 and 45 or 60
+  assert(pending[1]==t+wait,"delay")
+  for i=1,wait-1 do settle() end
+  assert(not next(ores),"early spawn")
+  settle()
+  local n=0
+  for a in pairs(ores) do n=n+1 end
+  assert(n==(tick>=3600 and 4 or 5),"capacity")
+ end
+ for k=4,6,2 do
+  for i=1,64 do
+   ores={}
+   local old=previous[k]
+   assert(place(k,k/2) and previous[k]~=old,"repeat")
+  end
+  local old=previous[k]
+  for a=0,7 do
+   if ores[a] then ores[a]=nil else ores[a]={kind=1} end
+  end
+  assert(place(k,k/2) and previous[k]==old,"only pair")
+ end
  start_round()
+ assert(not next(previous),"pair reset")
  waiting=false
  local checked=0
  for a=0,6 do
