@@ -71,6 +71,13 @@ def miner_source(lua):
         if lua.count(old) != 1:
             raise ValueError(f"expected one Miner hook: {old}")
         lua = lua.replace(old, new)
+    # Replace the old field link renderer, keeping the game rules intact.
+    lua = lua[:lua.index("function strand(")] + lua[lua.index("function field()"):]
+    start = lua.index("   if m.kind>=4 then", lua.index("function field()"))
+    lua = lua[:start] + lua[lua.index("   -- Ordinary", start):]
+    lua = lua.replace("cavern_cache(false)\n local first", "cavern_cache(false)")
+    end = lua.index("\nend\n", lua.index("function field()"))
+    lua = lua[:end] + "\n resonance()" + lua[end:]
     return (HERE / "miner.lua").read_text("utf8") + "\n" + lua
 
 

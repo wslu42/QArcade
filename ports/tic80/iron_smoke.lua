@@ -1,4 +1,33 @@
 local function check_iron()
+ start_round()
+ waiting=false
+ local checked=0
+ for a=0,6 do
+  for b=a+1,7 do
+   local k=distance(a,b)*2
+   if k>=4 then
+    ores={}
+    for _,h in ipairs({a,b}) do
+     ores[h]={kind=k,id=k//2+1,flip=h==b,until_tick=9999}
+    end
+    local path=route(a,b)
+    assert(#path>40 and abs(path[1][1]-mx(a))<=6,"link start")
+    assert(abs(path[#path][1]-mx(b))<=7,"link end")
+    local function sample(t)
+     tick=t
+     field()
+     local digest=0
+     for _,v in ipairs(path) do
+      digest=(digest*17+pix(X+v[1],Y+v[2]))%65521
+     end
+     return digest
+    end
+    assert(sample(1)~=sample(10),"motion")
+    checked=checked+1
+   end
+  end
+ end
+ assert(checked==16,"coverage")
  for p=1,2 do
   for mode=1,6 do
    start_round()

@@ -151,10 +151,131 @@ local function draw_iron(subframe)
  clip()
 end
 
+-- Routes are stable for the life of the cart. Mirror across the source
+-- column for leftward pairs, and cross beds only between address bars.
+local paths={}
+local function route(a,b)
+ local key=a*8+b
+ if paths[key] then return paths[key] end
+ local x,u=mx(a),mx(b)
+ local sign=sgn(u-x)
+ local width=abs(u-x)
+ local path={}
+ local function segment(ax,ay,bx,by)
+  local n=max(abs(bx-ax),abs(by-ay))
+  for i=0,n-1 do
+   path[#path+1]={x+sign*flr(ax+(bx-ax)*i/n+.5),
+                   flr(ay+(by-ay)*i/n+.5),abs(bx-ax)>=abs(by-ay)}
+  end
+ end
+ if my(a)==my(b) then
+  for i=5,width-5 do
+   local h=flr(my(a)-22+12*((i-32)/27)^4+.5)
+   path[#path+1]={x+sign*i,h,true}
+  end
+ elseif width==32 then
+  segment(5,25,16,34)
+  segment(16,34,16,62)
+  segment(16,62,27,68)
+ else
+  segment(6,25,16,34)
+  segment(16,34,16,46)
+  segment(16,46,21,51)
+  segment(21,51,width-21,51)
+  segment(width-21,51,width-16,56)
+  segment(width-16,56,width-16,62)
+  segment(width-16,62,width-5,68)
+ end
+ paths[key]=path
+ return path
+end
+
+local function spark(px,py,f,star)
+ local c=f<3 and 7 or f<10 and 10 or f<15 and 9 or 4
+ if star and f>=4 and f<7 then
+  line(px-1,py,px+1,py,10)
+  line(px,py-1,px,py+1,10)
+  c=7
+ end
+ pset(px,py,c)
+end
+
+local function helix(a,b,ghz,t)
+ local path=route(a,b)
+ local function dot(v,d,c)
+  pset(v[1]+(v[3] and 0 or -d),v[2]+(v[3] and d or 0),c)
+ end
+ for i,v in ipairs(path) do
+  local m=i-#path//2
+  local d=flr(1.65*math.sin(m*.32-t*math.pi/12)+.5)
+  dot(v,-d,(m+t)%24<4 and (ghz and 7 or 10) or (ghz and 9 or 4))
+  dot(v,d,(m-t)%24<3 and 7 or ghz and 10 or 9)
+  if ghz then dot(v,0,(m-t*2)%24<4 and 7 or 10) end
+ end
+ if not ghz then return end
+ for n=0,(#path-8)//4 do
+  local f=(t+n*7)%24
+  if f<18 then
+   local v=path[5+n*4]
+   local d=(n%2==0 and 1 or -1)*(2+f*.24)
+   local px=flr(v[1]+(v[3] and f*.13 or -d)+.5)
+   local py=flr(v[2]+(v[3] and d or f*.14)-f*.09+.5)
+   spark(px,py,f,n%5==2)
+  end
+ end
+end
+
+-- Follow the mirrored sprite's nontransparent facets. Paired glints
+-- share a clock, independent of sampling and ore generation.
+local function facets(x,y,m,t)
+ local ghz=m.kind==6
+ local phase=(t*1.2)%46-8
+ for i=0,23 do
+  local u=x-12+(m.flip and 23-i or i)
+  local j=flr(phase-i*.52)
+  for v=j,j+2 do
+   if v>=0 and v<21 and y-22+v<edge[y*128+u] then
+    local ink=sget(m.id*24+i,v)
+    if ink>0 then
+     local shine=v==j+1 and 7 or ink==4 and 9 or 10
+     pset(u,y-22+v,shine)
+    end
+   end
+  end
+ end
+ if ghz then
+  for i=0,5 do
+   local f=(t+i*11+x/4)%24
+   if f<17 then
+    local side=i%2==0 and 1 or -1
+    local h=y-5-(i//2)*4-f*.68
+    local u=x+side*(10+1.6*math.sin(i+f*.25))
+    spark(flr(u),flr(h),f,i==2 or i==5)
+   end
+  end
+ end
+end
+
+local function resonance()
+ local first={}
+ local t=(tick*2+(half and 1 or 0))*16/60
+ clip(0,11,128,83)
+ for a=0,7 do
+  local m=ores[a]
+  if m and m.kind>=4 then
+   local b=first[m.kind]
+   if b then helix(b,a,m.kind==6,t) end
+   first[m.kind]=a
+   facets(mx(a),my(a),m,t)
+  end
+ end
+ clip()
+end
+
 local host_frame=TIC
 function TIC()
  host_frame()
- if half and not waiting and not game_complete and (next(swings) or next(rocks)) then
+ if half and started and not waiting and not game_complete then
   field()
   draw_iron(1)
  end

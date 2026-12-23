@@ -33,6 +33,11 @@ show stationary dotted outlines. The handle shows the player color.
 Scoring is immediate. Contact, sound and fracture follow after 14 display
 frames. You can edit the next circuit during the swing.
 
+Bell uses two flowing orange strands. GHZ adds a pulsing central strand
+and drifting gold sparks on the link and crystals. Both ore types reflect
+a moving highlight. Link paths are cached by address pair and drawn at
+60 Hz without consuming simulation randomness.
+
 ## Build and test
 
 From the repository root with Python 3.10+, choose output paths outside
