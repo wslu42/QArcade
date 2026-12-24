@@ -1,6 +1,11 @@
 QArcade web demos
 =================
 
+farmer   Quantum Farmer. Build from source with
+         python -B ports/tic80/farmer/build.py play/farmer/cart.tic
+         Uses the existing TIC-80 Lua runtime from miner4, notices below.
+         QDAV game design and original AI-assisted Lua and pixel art.
+
 Miner demos use QArcade revision 524718d55ed963d4371ef036fe512c505372d859.
 miner3   Quantum Miner M1.1 (PICO-8 Lite with Academy). The web shell
          loads keys.js to map ESDF and Q/W to the second controller.

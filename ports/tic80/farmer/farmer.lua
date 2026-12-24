@@ -1,0 +1,1007 @@
+-- title: Quantum Farmer - Field Academy
+-- author: QDAV
+-- script: lua
+-- saveid: qdav-farmer-academy
+local palette="09132611243b20395616748800000099999983fff17049afba83ffff80baae5937ffaa47ffe88c64ecadfffffff6ffff"
+local skies={"DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDPDDDDDDDDDDDDDDDDDDDDDDDDDDDDPDDDDDDDPDDDDDPDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDIIDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDIIDDDDDDDDDDDDDDDPDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDIDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDIDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDIDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDIDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDIDDDDDDDPDDDDDDDDDDDDDDDDDDDDDPDDDDDDDDDDDDDDDDDDDDDDDDDDDIDDDDDDDDDDDDDDDDDDDDDDDDDPDDDDDDDDDDDDDDDDDDDDDDDDDDDDIDDDDIDDDDDDDDDDDDDDDDDDDDDDDDDDDDNNNDDDDDDDDDDDDIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIPIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIINNNINNNBBBBBIIIIIIIIIIIIIIIIIIINNNIIIIIIIIIIIIIIIIIIIIPIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIBBBBBBBBBBBBBIIIIIIIIIIILLLLLIIBBBBBNNNIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIJJJJJJJJJJJJJJJJJIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIINNNNNNNNNNNNJJJJIIIIIIIILLLLLLLBBBBBBBBBIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIINNNNNNDDDDDDDDDDDDNNNNNNNIIIIIMMMMMLLNNNNNNNNNNIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIINNNIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIPIIIIIIIIIIIIIIIIIIIIIIICCCCCCCCCCCCCBBBBDBBBBBIIIIIIMPNNNNNCDDDDDDDDBNNNNNNIIIIIIPIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIBBBBBIIJJJJJJJJJJJJJJJIIIIIIIIIIIIIIIIIIIIIIIIIIJJJJJJJJIIIIIIIIIPIIIIIIIIICCCCCCCCCCCBBBBBBBBIIIIIIIIPPPPCCCCCCCCCCBBBBBBBJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJNNNNNNNJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJIJPJJJJJJJJJJJJJJJJJJCCCCCCBBBJBJJJJIJJJJJJPPPPPPCMCCCCCCBBJBBJJIJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJNNNDDDDDDDNNNNNJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJCCCCCCBJJJJJJJJJJJJJJJPPPPPPPMLCCCCCJJJJJJJJJJJJJJJJJJJJJJJJJJJJJIJJJJJJJJJJPJJJJJCCCCCCCCBDBBBJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJPJJJJJJJJJJJJJJJJJJJJJJJJJJJJJCCCCJJJJJJJJJJJJJJJJPPPPPPPMLLJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJIJJJJJJJJJJJCCCCCCBBBJJJJJJJJJJPJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJPJJIJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJPPPPPPPMLLJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJCCCCCBBJJJJJJJJJJJJJJJJJJJJJJJJJJJJJCJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJPPPPPPMMLLJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJCJCJJJJJCJJJJJJJJCJJJJJJJJCJJJJJJCCCCCJJJJJJJJJJJJJJJCJJJJJJJJJJJJJJJJJCJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJCPPPPPMLLLLLLLLLLLCLLLLLLLLLLLLLLLLLLLLLLLLLLCLLLLLLLLLLLLLLLLLCLLLLLLCCCCCLLLLCCCCCJJJJCCCCCJJJCCCCCCCLLLLLLLLLLLLCCCCCLLLLLLLLLLLLLCCCCCLLLLLLLLLLLLLLLCLLLLLLLLLLLLLLADAAMMLLLLADAALLCCCCADAALADAALADAALLCLLLLLLCCCCCLLLLLLCLLLLLLCCCCADAACADAACADAACCCCCCCCCCCADAACCCCCCADAACLLLCLLLLCCCCCCCCCLLLLCLLLLCCCCCCCCCJJJJJJLLLLLCCCCCLLLLADAALADAAAAACCLLLCAAAACADAACAAAACAAAACAAAACADAACADAACADAACCCCCCADAACCCCCCAAAACAAAACAAAACADAACADAACAAAACCCCCCAAAACCCCCCADAACADAACADAACCCCCCCCCCCCCCCCADAACLLLCCADAACCCCCCAAAACAAAAAAACADAACAAAACAAAACAAAACAAAACAAAACAAAACAAAACAAAACADAACAAAACADAACAAAACAAAACAAAACAAAACAAAACAAAACADAACAAAACADAACAAAACAAAACAAAACADAACADAACADAACAAAACADAACAAAACADAACAAAACAAA","DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDGGGMMMMMGGGDDDDPPPPPDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDGGGMMPPPMMGGGDDDPPPPPDDDDDDDHHHHHCCCDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDGGMPPPPPPPMGGDDDPPPPPDDDDDHHHHHHHHHCCCDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDGGMMPPPPPPPMMGGDDDPPPDDDDDHHHHHHHHHHHCCCDDDDDDDDDDDDDDPDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDGGMPPPPPPPPPMGGDDDDDDDDDDHHHHHHHHHHHHHCCCDDDDPPPPPPPPPPPPPDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDGGMPPPPPPPPPMGGDDDDDDDDDHHHHHHHHHIIIHHHCCCPPPGGGGGGGGGGGGPDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDNNNDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDGGMPPPPPPPPPMGGDDDDDDDDDHHHHHIIIIIIIIHHCCCCGGDDDDDDDDDDDCCCDDDDDDDDDDDDDDDDDDDDDNNNDNNNBBBBBDDDDDDDDDDDDDDDDDDDNNNDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDGGMMPPPPPPPMMGGDDDDDDDDHHIIIIIIIIHHHHHHHCCCDDDDDDDDDDDPCPCCCDDDDDDDDDDDDDDDDDDDBBBBBBBBBBBBBDDDDDDDDDDDDDDDDDDBBBBBNNNDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDPPPPPPPPPPPPPGGMPPPPPPPMGGDDDDDDDDDHIIIIIHHHHHHHHHHHCCCCDDDDDDDDPPPCCCCCDDDDDDDDDDDDDDDDDDDNNNNNNNNNNNNPPPPDDDDDDDDDDDDDDDBBBBBBBBBDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDGGGMMPPPMMGGGDDDDDDDDDHIHHHHHHHHHHHHHHHCCCCDDDDDDPPPGGCCCCCDDDDDDDDDDDDDNNNNNNDDDDDDDDDDDDNNNNNNNDDDDDDDDDDDDNNNNNNNNNNDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDNNNMMMMMGGGDDDDDDDDDPHHHHHHHHHHHHHHHHHCCCCDDDDPPGGGDDDCCCDDDDDDDDDDDDDDDCCCCCCCCCCCCCBBBBDBBBBBDDDDDDDDNNNNNCDDDDDDDDBNNNNNNDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDBBBBBGGGGGGPPPPPPPPPPGHHHHHHHHHHHHHHIHHCCCCDPPPGGPPPPPPPDDDDDDDDDDDDDDDDDDDCCCCCCCCCCCBBBBBBBBDDDDDDDDGGGGCCCCCCCCCCBBBBBBBGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGNNNNNNNGGGGGGGGGGGGGPPGGGGHHHHHHHHHHIIIIHHHCCPPPGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGCCCCCCBBBGBGGGGGGGGGGGGGGGGGCGCCCCCCBBGBBGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGNNNDDDDDDDNNNNNGGGGGPPPGGGGGGHHHHHHIIIIIIIIHHPPPGGGGGGGGGGGGGGGGGPPPPPPPPPPPPPPPGGGGGGGCCCCCCBGGGGGGGGGGGGGGGGGGGGGGGGCCCCCPPPPPPPPPPPPPGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGCCCCCCCCBDBBBGGGGPPGGGGGGGGGCHIIIIIIIIHHPPPPGGGCCGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGCCCCGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGCCCCCCBBBGGGGGPGGGGGGGGGGGGIIIIIHHHPPPGGGGCCCCGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGPPPPPPPPPPPPPPPPPPPPPGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGCCCCCBBGGGGPPGGGGGGGGGGGGGCHHPPPPPGGCHHHCCCCCGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGCGCGGGGGCGPGGGGGGCGGGGGPPPCPGGGGGCCCCCCCCCCPPPPGGGGGGCGGGGGGGGGGPPPPPPPCPPPPPPPPPPPPPGGGGGGGGGGGGGGGGGGGCPPPPPPPPPPPPPPPPPCPPPPPPPPPPPPPPPPPPPPPPPPPPCPPPPPPPPPPPPPPPPPCPPPPPPCCCCCPPPPCCCCCPPPGCCCCCHHHCCCCCCCCCCPPPPPPPPPCCCCCPPPPPPPPPPPPPCCCCCPPPPPPPPPPPPPPPCPPPPPPPPPPPPPPADAAPPPPPPADAAPPCCCCADAAPADAAPADAAPPCPPPPPPCCCCCPPPPPPCPPPPPPCCCCADAACADAACADAACCCCCCCCCCCADAACCCCCCADAACPPPCPPPPCCCCCCCCCPPPPCPPPPCCCCCCCCCPPPPPPPPPPPCCCCCPPPPADAAPADAAAAACCPPPCAAAACADAACAAAACAAAACAAAACADAACADAACADAACCCCCCADAACCCCCCAAAACAAAACAAAACADAACADAACAAAACCCCCCAAAACCCCCCADAACADAACADAACCCCCCCCCCCCCCCCADAACPPPCCADAACCCCCCAAAACAAAAAAACADAACAAAACAAAACAAAACAAAACAAAACAAAACAAAACAAAACADAACAAAACADAACAAAACAAAACAAAACAAAACAAAACAAAACADAACAAAACADAACAAAACAAAACAAAACADAACADAACADAACAAAACADAACAAAACADAACAAAACAAA","CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCPCCCCCCCCCCCCCCCCCCCCCCCCCCCCPCCCCCCCPCCCCCPCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCIICCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCIICCCCCCCCCCCCCCCPCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCICCCCCCCCCCCCCCCCCCCCCCCCCCCCCCICCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCICCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCICCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCICCCCCCCPCCCCCCCCCCCCCCCCCCCCCPCCCCCCCCCCCCCCCCCCCCCCCCCCCICCCCCCCCCCCCCCCCCCCCCCCCCPCCCCCCCCCCCCCCCCCCCCCCCCCCCCICCCCICCCCCCCCCCCCCCCCCCCCCCCCCCCCMMMCCCCCCCCCCCCDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDIDDDDDDDDDDDIDDDDDDDDDDDDDDDDDDDDDPDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDMMMDMMMBBBBBDDDDDDDDDDDDDDDDDDDMMMDDDDDDDDDDDDDDDDDDDDPDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDIDDDDDDDDDIDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDBBBBBBBBBBBBBDDDDDDDDDDDDDDDDDDBBBBBMMMDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDLLLLLLLLLLLLLLLLLDDDDDDDDDDDDIDDDDDDDDDDDDDDDDDDDDDDDDDDIDIDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDMMMMMMMMMMMMLLLLDDDDDDDDDDDDDDDBBBBBBBBBDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDIDDDDDDDDDDDDDDDDDDDDDDDDDDIDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDIDDDDDDMMMMMMKKKKKKKKKKKKMMMMMMMLLLLLDDDDDDDMMMMMMMMMMDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDMMMDDDDIDDDIDDDDDDDDDDIDDDDDDDDDDDDDDDDDDDDDDDDDPDDDDDDDDDDIDDDDDDDDDDDDCCCCCCCCCCCCCBBBBKBBBBBLLLLLLDDMMMMMCKKKKKKKKBMMMMMMDDDDDDPDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDBBBBBDDLLLLLLLLLLLLLLLDDDDDDDDDDDDDDDDDDDDDDDDDDLLLLLLLLDDDDDDDDDPDIDDDDDDDCCCCCCCCCCCBBBBBBBBLLLMMMMMLLLLCCCCCCCCCCBBBBBBBLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLMMMMMMMLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLILPLLLLLLLLLLLLLLLLLLCCCCCCBBBLBLLLLLMMMMMMLPLLLLCLCCCCCCBBLBBLLILLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLMMMKKKKKKKMMMMMLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLCCCCCCBLLLLLLLLMMMMMMMLLLLLLLLLCCCCCLLLLLLLLLLLLLLLLLLLLLLLLLLLLLILLLLLLLLLLPLLLLLCCCCCCCCBKBBBLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLPLLLLLLLLLLLLLLLLLLLLLLLLLLLLLCCCCLLLLLLLLMMMMMMMMLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLILLLLLLLLLLLCCCCCCBBBLLLLLLLLLLPLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLPLLILLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLMMMMMMMMLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLCCCCCBBLLLLLLLLLLLLLLLLLLLLLLLLLLLLLCLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLMMMMMMMMLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLCLCLLLLLCLLLLLLLLCLLLLLLLLCLLLLLLCCCCCLLLLLLLLLLLLLLLCLLLLLLLLLLLLLLLLLCLLLLLLLLLLLLLLLLLLLLLLLLMMMMMMMMCMMMMMMMMMMMMMMMMMCMMMMMMMMMMMMMMMMMMMMMMMMMMCMMMMMMMMMMMMMMMMMCMMMMMMCCCCCMMMMCCCCCLLLLCCCCCLLLCCCCCCCMMMMMMMMMMMMCCCCCMMMMMMMMMMMMMCCCCCMMMMMMMMMMMMMMMCMMMMLLMMMMMMMMADAAMMMMMMADAAMMCCCCADAAMADAAMADAAMMCMMMMMMCCCCCMMMMMMCMMMMMMCCCCADAACADAACADAACCCCCCCCCCCADAACCCCCCADAACMMMCMMMMCCCCCCCCCMMMMCMMMMCCCCCCCCCLLLLLLMMMMMCCCCCMMMLADAAMADAAAAACCMMMCAAAACADAACAAAACAAAACAAAACADAACADAACADAACCCCCCADAACCCCCCAAAACAAAACAAAACADAACADAACAAAACCCCCCAAAACCCCCCADAACADAACADAACCCCCCCCCCCCCCCCADAACMMMCCADAACCCCCCAAAACAAAAAAACADAACAAAACAAAACAAAACAAAACAAAACAAAACAAAACAAAACADAACAAAACADAACAAAACAAAACAAAACAAAACAAAACAAAACADAACAAAACADAACAAAACAAAACAAAACADAACADAACADAACAAAACADAACAAAACADAACAAAACAAA"}
+local gr={0,1,3,2}
+local names={"SPIRA","AXON","HELIX","PRIME"}
+local clr={14,8,11,6}
+local cost={1,1,2,2}
+local lvl={{4,8,12,16},{4,8,12,16},{4,8,12,19},{4,8,12,32}}
+local day,score,roe,L,gates,deck,weather,archive,counts,P,mode,sub,first,kind,sel,cq,cl,ctrl,frame,flip,over,detail
+local tick,menu,option=0,true,1
+local courses={
+ {id="0",name="FIRST LIGHT",days=4,roe=0,h=1,x=2},
+ {id="I",name="BELL LINK",days=8,roe=0,h=2,x=1},
+ {id="II",name="ROE CYCLE",days=12,roe=8,h=2,x=2},
+ {id="III",name="STORM FRONT",days=16,roe=12,h=2,x=2},
+ {id="IV",name="COHERENCE",days=32,roe=14,h=2,x=2}
+}
+-- Guided mode advances from the chosen course. Free play returns to the title.
+local guided,stage,days,Q,N,layers=true,0,4,3,8,4
+local function fresh(i,t)
+ return {a=i,t=t,s=0,e=0,n=0,age=0}
+end
+local function pop(x)
+ local n=0
+ while x>0 do n=n+(x&1) x=x>>1 end
+ return n
+end
+local function bin(i)
+ local s=""
+ for j=Q-1,0,-1 do s=s..((i>>j)&1) end
+ return s
+end
+local function xy(i)return gr[(i&3)+1],gr[(i>>2)+1] end
+local function pos(i)local x,y=xy(i) return 21+41*x,43+26*y end
+local function near(a,b)
+ local x,y=xy(a) local u,v=xy(b)
+ return math.abs(x-u)+math.abs(y-v)==1
+end
+local function at(i)
+ for _,o in ipairs(L) do if o.a==i or o.b==i then return o end end
+end
+local function shuffle(t)
+ for i=#t,2,-1 do local j=math.random(i) t[i],t[j]=t[j],t[i] end
+ return t
+end
+local function clear() gates={} for d=1,layers do gates[d]={} end ctrl=nil end
+local function gate(l,q,k,r)
+ local row=gates[l]
+ for i=#row,1,-1 do local t=row[i]
+  if t.q==q or t.r==q or r and (t.q==r or t.r==r) then table.remove(row,i) end
+ end
+ if k then row[#row+1]={q=q,k=k,r=r} end
+end
+local function wire(a,b)
+ clear()
+ local c,n=nil,2
+ for j=0,Q-1 do
+  if b and ((a~b)>>j)&1==1 then
+   if not c then c=j gate(1,j,"H") else gate(n,c,"C",j) n=n+1 end
+  end
+  if (a>>j)&1==1 then gate(layers,j,"X") end
+ end
+end
+local function prob()
+ local A={}
+ for i=0,N-1 do A[i]=i==0 and 1 or 0 end
+ for _,row in ipairs(gates) do
+  for _,g in ipairs(row) do
+   local bit=1<<g.q
+   if g.k=="C" then bit=1<<g.r end
+   for i=0,N-1 do
+    if i&bit==0 then local j=i|bit
+     if g.k=="H" then A[i],A[j]=(A[i]+A[j])/math.sqrt(2),(A[i]-A[j])/math.sqrt(2)
+     elseif g.k=="X" or (i>>g.q)&1==1 then A[i],A[j]=A[j],A[i] end
+    end
+   end
+  end
+ end
+ P={}
+ for i=0,N-1 do P[i]=A[i]^2 end
+end
+local addr,run,hb,xb,links,phase,notice,oldAddr
+local bell,pending,surface
+local nights={2,3,4,4}
+local paidP,paidR,ship,focusPod
+local function remap()
+ addr={} for i=1,N do addr[i]=i-1 end shuffle(addr)
+ clear() prob() counts={} bell=nil
+end
+local function dawn()
+ pending={} run,hb,xb,links,frame,sub,detail=1,courses[stage+1].h,courses[stage+1].x,{},0,"field",""
+ focusPod=nil ship={} paidP=0 paidR=0 remap()
+end
+local function climate()
+ weather={}
+ for i=1,days do weather[i]=0 end
+ if stage<3 then return end
+ local sizes=shuffle(stage==3 and {2,3} or {2,2,3,3})
+ local wind=shuffle(stage==3 and {2,2,3,3,4} or {2,2,2,2,2,3,3,3,4,4})
+ local gaps={}
+ for i=0,days-#wind do gaps[i+1]=i end
+ shuffle(gaps)
+ local cuts={}
+ for i=1,#sizes do cuts[i]=gaps[i] end
+ table.sort(cuts)
+ local used=0
+ for i,size in ipairs(sizes) do
+  for j=1,size do used=used+1 weather[cuts[i]+used]=wind[used] end
+ end
+end
+local function init()
+ surface=nil
+ stage=option-1
+ local c=courses[option]
+ days=c.days
+ Q=stage<2 and 3 or 4
+ N=1<<Q layers=Q+1
+ day,score,roe,L,sel,kind,cq,cl,menu,over,mode=1,0,c.roe,{},0,1,0,1,false,false,1
+ if stage<2 then
+  for i=0,7 do L[i+1]=fresh(i,stage==0 and 1 or i<4 and 1 or 3) end
+ end
+ climate() dawn()
+end
+
+-- Only Helix and Prime can convert a post-harvest drop into a third payout.
+local function canRebloom(o)
+ return o.t==3 or o.t==4
+end
+local function hasRebloom(o)
+ return canRebloom(o) and o.re
+end
+local function advance(o)
+ local old=o.s
+
+ local k=lvl[o.t]
+ o.s=o.e<4 and 0 or o.e<8 and 1 or o.e<12 and 2 or (o.e>=k[4] and o.age==nights[o.t]) and 4 or 3
+ if o.s==4 and old<4 then
+ if old<3 or (o.bud or 0)>tick then o.flash=tick+24 end
+ if canRebloom(o) and o.drop and o.n==1 and not o.re then
+  o.drop=nil o.re=true o.spark=tick
+ end
+ elseif o.s==3 and old<3 then o.bud=tick+24 end
+end
+local function remaining(o) return nights[o.t]-o.age end
+local function left(o) return (o.t==1 and 1 or hasRebloom(o) and 3 or 2)-o.n end
+
+local function shield(i)
+ local n=0
+ for _,o in ipairs(L) do if o.t==2 and not o.out and o.s>=2 and near(o.a,i) then n=math.max(n,o.s) end end
+ return n
+end
+local function budget()
+ local h,x=0,0
+ for _,row in ipairs(gates) do for _,g in ipairs(row) do
+ if g.k=="H" then h=h+1 elseif g.k=="X" then x=x+1 end
+ end end
+ return h,x
+end
+local focus,guidePage
+
+local function reward(o)
+ if o.out or o.s~=4 or o.t==2 or left(o)<=0 then return 0 end
+ if o.t==4 then return o.n==2 and 1 or 4 end
+ return o.n==2 and 11 or 19
+end
+local function forecast()
+ local p,r=0,0
+ for _,o in ipairs(L) do if o.t==4 then r=r+reward(o) else p=p+reward(o) end end
+ return p,r
+end
+local targets,net,storm
+local function measure()
+ local h,x=budget()
+ if h>hb or x>xb then detail="GATE LIMIT" return end
+ hb=hb-h xb=xb-x
+ prob() counts={} targets={} net=0
+ for i=0,N-1 do counts[i]=0 if P[addr[i+1]]>1e-7 then targets[#targets+1]=i end end
+ for j=1,16 do
+ local r=math.random()
+ for i=0,N-1 do r=r-P[addr[i+1]] if r<0 or i==N-1 then counts[i]=counts[i]+1 break end end
+ end
+ for _,o in ipairs(L) do
+ o.before=o.e o.sent=o.out and 0 or counts[o.a] net=net+o.sent
+ end
+ frame=1
+end
+local function inject()
+ if stage>0 and frame==13 and #targets==2 then
+ local a,b=targets[1],targets[2] local u,v=at(a),at(b)
+ if u and v and not u.out and not v.out and u.t==1 and v.t==1 and u.sent*v.sent>0 and pop(addr[a+1]~addr[b+1])>=2 then
+ bell={a,b,born=tick,value=6} pending[#pending+1]=bell
+ for k=#links,1,-1 do if links[k][1]==a and links[k][2]==b then table.remove(links,k) end end
+ links[#links+1]=bell
+ end end
+ if frame>=19 and frame<=49 then
+ for _,o in ipairs(L) do if o.sent>0 then
+ o.e=o.before+o.sent*(frame-18)//31 advance(o)
+ end end end
+ -- Resolve the first successful Link after its counts reach the field.
+ if frame==49 and stage==4 and bell and pending[1]==bell then
+  for _,o in ipairs(L) do
+   if o.t==3 and o.s==4 and not o.out then
+    bell.value=12 bell.source=o.a break
+   end
+  end
+ end
+end
+
+local function dusk()
+ paidP,paidR,ship=0,0,{}
+ for _,o in ipairs(L) do
+ local v=reward(o)
+ if v>0 then
+ local f={o=o,v=v,extra=o.n==2}
+ ship[#ship+1]=f
+ if left(o)==1 or not focusPod then focusPod=o.a end
+ end end
+ for i,f in ipairs(ship) do f.start=79+(i-1)*40//math.max(1,#ship-1) end
+end
+local function payout()
+ for _,f in ipairs(ship) do local o=f.o
+ if frame==f.start then
+ o.n=o.n+1 o.last=tick
+ if left(o)==0 then o.out=true o.endAt=tick end
+ elseif frame==f.start+34 then
+ if o.t==4 then roe=roe+f.v paidR=paidR+f.v else score=score+f.v paidP=paidP+f.v end
+ end
+ end
+end
+local function interference(pair)
+ return math.max(0,weather[day]-math.min(shield(pair[1]),shield(pair[2])))
+end
+local function nightLoss(o,w,s)
+ if o.out or o.e<=0 or o.t==2 then return 0 end
+ local residual=math.max(0,w-s)
+ if o.t==1 then return residual>=3 and 1 or 0 end
+ return math.min(o.e,residual)
+end
+local function midnight()
+ for j,p in ipairs(pending) do
+ p.loss=interference(p) p.start=180+(j-1)*29 p.paid=0
+ end
+ storm={} surface=nil
+ for i=0,N-1 do storm[i]=shield(i) end
+ for _,o in ipairs(L) do
+ o.loss=nightLoss(o,weather[day],storm[o.a])
+ end
+end
+local function night()
+ for _,o in ipairs(L) do if not o.out then
+ local old=o.s
+ o.e=o.e-o.loss
+ if o.t>=3 and o.loss>0 and o.e==0 then o.out=true o.collapse=true
+ else
+ o.age=math.min(nights[o.t],o.age+1)
+ advance(o)
+ if canRebloom(o) and old==4 and o.s<4 and o.n==1 and not o.re then o.drop=true end
+ end
+ end end
+end
+local function rising()
+ if menu or over or day>=days then return 0 end
+ return math.max(0,math.min(1,(frame-307)/96))
+end
+local function finish()
+ links={} pending={} bell=nil
+ for i=#L,1,-1 do
+  local o=L[i]
+  if o.out then
+   if stage==1 then L[i]=fresh(o.a,o.t) else table.remove(L,i) end
+  end
+ end
+ frame=0
+ if day==days then over=true pmem(10+stage,math.max(score,pmem(10+stage))) if guided then pmem(2,math.max(pmem(2),math.min(5,option+1))) end return end
+ day=day+1 dawn()
+end
+local function progress()
+ frame=frame+1
+ if frame>163 then
+ for _,p in ipairs(pending) do
+ if frame==p.start+69+3*p.paid and p.paid<p.value-p.loss then
+ score=score+1 p.paid=p.paid+1
+ end end end
+ if frame<73 then inject()
+ elseif frame==73 and run==1 then run=2 remap() frame=0 focus("grid")
+ elseif frame==73 then dusk()
+ elseif frame<163 then payout()
+ elseif frame==163 then midnight()
+ elseif frame==225 then night()
+ elseif frame>=(day==days and 307 or 403) then finish() if not over then focus("grid") end end
+end
+
+local function txt(s,x,y,c)print(s,x,y,c or 15,true,1,true)end
+local function panel(x,y,w,h,c)rect(x,y,w,h,c)end
+local function move()
+ local dx,dy=0,0
+ if btnp(2,18,5) then dx=-1 elseif btnp(3,18,5) then dx=1 end
+ if btnp(0,18,5) then dy=-1 elseif btnp(1,18,5) then dy=1 end
+ return dx,dy
+end
+local target,moved,hq,lock,blocked,untilTick
+focus=function(s)
+ if s=="help" then guidePage=stage+1 end
+ sub=s target=nil moved=false hq=nil lock=true detail="" blocked=nil
+end
+local function depth(q,r)
+ local lo,hi=math.min(q,r or q),math.max(q,r or q)
+ for d,row in ipairs(gates) do
+ local ok=true
+ for _,g in ipairs(row) do
+ if math.max(g.q,g.r or g.q)>=lo and math.min(g.q,g.r or g.q)<=hi then ok=false break end
+ end
+ if ok then return d end
+ end
+end
+local function warn(s)
+ blocked=s untilTick=tick+55
+end
+local function append(q,k,r)
+ local d=depth(q,r)
+ local h,x=budget()
+ if not d then warn("DEPTH FULL")
+ elseif k=="H" and h>=hb or k=="X" and x>=xb then warn("GATE LIMIT")
+ else gate(d,q,k,r) prob() blocked=nil end
+end
+local function compose()
+ local z,x=btn(4),btn(5)
+ if z and x then focus("grid") return end
+ if btnp(6) then focus("field") return end
+ if not x and not z and btnp(0) then
+ if run==1 and stage>=2 then focus("place") else focus("help") end return end
+ if x and not target then target=cq moved=false hq=nil end
+ if z and not hq then hq=cq end
+ local step=btnp(2) and 1 or btnp(3) and -1 or 0
+ if target then
+ if x then
+ if step~=0 then target=(target+step)%Q moved=true end
+ else
+ if not moved then append(cq,"X") elseif target~=cq then append(cq,"C",target) else warn("CX CANCEL") end
+ target=nil end
+ else
+ cq=math.max(0,math.min(Q-1,cq+step))
+ end
+ if hq and not z then if not x then append(hq,"H") end hq=nil end
+ if not x and not z and btnp(7) then
+ hq=nil blocked=nil measure()
+ if frame>0 then sub="field" else warn(detail) end
+ elseif not x and btnp(1) then
+ for d=1,layers do gate(d,cq,nil) end
+ prob() blocked=nil
+ end
+end
+local function input()
+ local dx,dy=move()
+ local a,b,x,y=btnp(4),btnp(5),btnp(6),btnp(7)
+ if menu then
+  if dy~=0 then option=(option-1+dy)%5+1 end
+  if dx~=0 then guided=not guided end
+  if a then init() focus(guided and "lesson" or "grid") end
+  return
+ end
+ if over then
+  if a and guided and option<5 then option=option+1 init() focus("lesson")
+  elseif a or b then menu=true end
+  return
+ end
+
+ if lock and frame==0 then
+ for k=0,7 do if btn(k) then return end end
+ lock=false
+ end
+ if frame>0 then progress() return end
+ if sub=="grid" then compose() return end
+ if sub=="lesson" then
+  if a then focus("grid") elseif b then menu=true end
+  return
+ end
+ if sub=="help" then
+  guidePage=(guidePage-1+dx+dy)%(stage+1)+1
+  if b then focus("quit") elseif a or x or y then focus("grid") end
+  return
+ end
+ if sub=="quit" then
+  if a then menu=true elseif b then focus("grid") end
+  return
+ end
+ if sub=="reclaim" then
+ if b then focus("field") elseif a then local o=at(sel) if o.s==4 then roe=roe+1 end o.out=true focus("field") end return end
+ if sub=="seed" then
+ repeat kind=(kind-1+dx+dy)%4+1 until stage~=2 or kind~=2
+ if b then focus("place") elseif x or y then focus("grid") elseif a and roe>=cost[kind] then
+ L[#L+1]={a=sel,t=kind,s=0,age=0,n=0,e=0}
+ roe=roe-cost[kind] focus("place")
+ end return end
+ local i,j=xy(sel)
+ sel=4*gr[(j+dy)%(N//4)+1]+gr[(i+dx)%4+1]
+ local o=at(sel)
+ if b or x then focus("grid")
+ elseif y then if sub=="place" then focus("grid") else focus("help") end
+ elseif a then
+ if not o and run==1 and stage>=2 then focus("seed")
+ elseif o and o.t==2 and run==1 and not o.out then focus("reclaim")
+ elseif o and sub=="field" and not o.out then local old=gates wire(addr[sel+1]) local _,xs=budget() if xs>xb then gates=old end prob() focus("grid") if xs>xb then warn("X LIMIT") end
+ else detail=o and "OCCUPIED" or "ONLY AT DAWN" end
+ end
+end
+local function flower(t,s,x,y)
+ local n=(t-1)*6+s
+ if s==4 and (tick//20)%2==1 then n=n+1 end
+ spr((n//5)*48+(n%5)*3,x-12,y-12,1,1,0,0,3,3)
+end
+local function sky(k)
+ local nightTime=k==4
+ local u=menu and 0 or (run-1+math.min(frame,72)/72)*0.5
+ clip(0,9,168,22)
+
+ if not menu and run==2 then
+  local f=math.min(222,frame<=72 and frame*96/72 or 96+(frame-72)*126/91)
+  u=.5+f*(1/192-f*(.000012-.000000011*f))
+ end
+ local zt=math.max(0,math.min(1,(u-.98)/.205))
+ local dawnT=rising()
+ if dawnT>0 then
+  zt=1-dawnT
+  u=-.19*(1-dawnT*dawnT)
+ end
+ local w=menu and 0 or (weather[day] or 0)
+ if zt>0 then
+ local dusk={2,3,11,12}
+ for y=0,21 do
+  local v=zt*44-y
+  local ink=dusk[1+y//6]
+  if v>20 then ink=0 elseif v>14 then ink=1 elseif v>7 then ink=2
+  elseif v>1 and y>=6 then ink=7 elseif v>-6 and y>=12 then ink=9 end
+  if dawnT>0 then
+   local h=44*dawnT+y
+   local dawnInk=({3,8,9,11})[1+y//6]
+   ink=h<22 and 0 or h<27 and 1 or h<32 and 2 or h<37 and 7 or h<40 and 8 or dawnInk
+  end
+  rect(0,y+9,168,1,ink)
+ end
+ for j=1,8 do if zt>.55+j*.05 then pix(j*47%167,10+j*7%16,5) end end
+ for x=0,167 do
+ local t=tick/(83-w*12)
+ local a=math.sin(x/19+t)+.36*math.sin(x/8-t*.7)
+ local y=math.floor(16+a*(1.2+w*.65))
+ local p=math.min(1,(zt-.38)*2.8-.60*x/168+.06*math.sin(x/32))
+ if p>.08 and y<9+zt*44-12 then
+ local r=math.floor((1+w*1.45)*math.min(1,p)*(.78+.22*math.sin(x/9+t)))
+ line(x,y-r,x,y+1,2)
+ if p>.28 then line(x,y-r//2,x,y,3) end
+ if w>=2 and p>.55 then pix(x,y,13) end
+ if w>=3 and p>.72 then pix(x,y-1,6) end
+ if w==4 and p>.85 then pix(x,y+1,13) if x%3==0 then line(x,y-r,x,y-3,3) end end
+ end end
+ elseif not nightTime then
+ for y=0,21 do
+ local z=u<.5 and 1-u*2 or 2*u-1
+ local cc=u<.5 and {3,8,9,11} or {2,3,11,12}
+ rect(0,9+y,168,1,z>(21-y)/22 and cc[1+y//6] or ({3,3,6,15})[1+y//6])
+ end
+ end
+ if u<1.18 and (dawnT==0 or dawnT>.28) then
+ local x=156-145*u+29*math.sin(math.pi*u) local y=17+1*math.sin(u*math.pi)
+ if dawnT>0 then x=156+68*(1-dawnT) end
+ local function ring(a)
+ for j=a,a+47 do
+ local t=j*math.pi/48 local d=24*math.cos(t) local b=y+4*math.sin(t)-d*.26
+ pix(x+d,b,15) pix(x+d,b+1,6)
+ end end
+ ring(48) circ(x,y,10,2) circ(x-1,y,9,7)
+ for j=-7,6,5 do line(x-6,y+j+3,x+5,y+j,8) end
+ ring(0)
+ local sx=2+163*u local sy=25+u-11*math.sin(math.pi*u)
+ circ(sx,sy,7,11) circ(sx,sy,6,12) circ(sx,sy,4,15)
+ end
+ for x=0,170,6 do rect(x,29-x%5,6,6,2) end
+ for i,x in ipairs({24,86,139}) do
+ local y=({23,25,24})[i]
+ tri(x-10,y,x+9,y,x-2,y+7,1)
+ line(x-8,y,x+7,y,zt>.64 and 2 or zt>.36 and 7 or 8)
+ rect(x-4,y-2,5,2,2) line(x-6,y+3,x-2,y+6,zt>.78 and 6 or 3)
+ end
+ clip()
+end
+
+local function showMenu()
+ cls(0) sky(1)
+ rect(168,0,72,136,1)
+ txt("Q D A V    /    F I E L D   L A B",14,2,6)
+ print("QUANTUM FARMER",17,35,15,true,2,true)
+ local c=courses[option]
+ txt("<  "..(guided and "GUIDED TOUR" or "FREE PLAY  ").."  >",48,52,12)
+ for j,v in ipairs(courses) do
+  local y=55+j*12
+  if option==j then rect(6,y-3,155,11,3) end
+  txt(v.id,11,y,option==j and 12 or 5)
+  txt(v.name,32,y,option==j and 15 or 6)
+  txt(v.days.." DAYS",127,y,15)
+ end
+ txt("UP/DOWN STAGE   Z START",31,126,15)
+ txt("STAGE "..c.id,178,8,6)
+ flower(1,4,186,33)
+ if option>=2 then flower(3,4,219,33) end
+ if option>=3 then flower(4,4,186,58) end
+ if option>=4 then flower(2,4,219,58) end
+ txt(option<3 and "3Q  4 LAYERS" or "4Q  5 LAYERS",175,74,15)
+ txt("H"..c.h.."  X"..c.x.."  "..c.roe.."R",175,86,6)
+ txt("BEST "..pmem(9+option),175,101,12)
+ txt(guided and "NEXT STAGE" or "SINGLE STAGE",175,118,5)
+end
+
+local label=txt
+local function grid()
+ local h,x=budget()
+ local active=sub=="grid" and frame==0
+ label("RUN "..run,171,87,6) label("16",171,96) label("SHOTS",171,103,5)
+ label("H "..h.."/"..(frame>0 and hb+h or hb),171,115,6)
+ label("X "..x.."/"..(frame>0 and xb+x or xb),171,124,8)
+ local function col(q)return 232-8*q end
+ local function cy(d)return 126-8*d end
+ local function plus(x,y,c)
+ circb(x,y,3,c) line(x-2,y,x+2,y,c) line(x,y-2,x,y+2,c)
+ end
+ local function cx(q,r,d,c)
+ local x,u,y=col(q),col(r),cy(d)
+ line(x,y,u,y,c) circ(x,y,1,c) plus(u,y,c)
+ end
+ for d=1,layers do local y=cy(d)
+ label(d,198,y-2,5)
+ for i=4-Q,3 do rect(205+8*i,y-3,7,7,i%2==0 and 2 or 3) end
+ for _,g in ipairs(gates[d]) do local x=col(g.q)
+ if g.r then cx(g.q,g.r,d,6)
+ elseif g.k=="H" then rect(x-3,y-3,7,7,6) label("H",x-1,y-2,0)
+ else plus(x,y,6) end end end
+ for i=4-Q,3 do label("Q"..(3-i),202+9*i,128,active and i==3-cq and 12 or 15) end
+ if active then
+ local a=col(cq) pix(a,123,12) line(a-1,124,a+1,124,12) line(a-2,125,a+2,125,12) pix(a,126,12)
+ if target and target~=cq then local d=depth(cq,target)
+ if d then cx(cq,target,d,12) else label("FULL",172,104,10) end end end
+end
+local stages={"SEED","SPROUT","BRANCH","BLOOM","MATURE"}
+local function glyph(id,x,y,c)
+ for k=0,Q-1 do local on=(id>>(Q-1-k))&1==1 rect(x+2*k,y+(on and 0 or 2),1,on and 3 or 1,c) end
+end
+local function point(i)
+ local x,y=xy(i) return 22+41*x,51+26*y
+end
+local lessons={
+ {"Grow SPIRA and collect as many photons as you can.",
+ "Each shot adds 1 Power to its measured pod.",
+ "Match the glyph. Tall = 1. Short = 0. Q0 is right.",
+ "Try S with no gates to send 16 to 000.",
+ "The addresses shuffle after each run.",
+ "Try Z for H to split shots. X flips a bit.",
+ "SPIRA needs 16 Power and 2 nights. Dusk pays 19."},
+ {"Four SPIRA and four HELIX regrow for free.",
+ "HELIX needs 19 Power and 4 nights. Pays 19 twice.",
+ "Link two SPIRA in one run for 6 more at night.",
+ "Aim at just two glyphs differing in 2+ bits.",
+ "Example 000 + 011. Select Q0 and tap Z for H.",
+ "Hold X, move left to Q1, then release for CX.",
+ "Both addresses must receive at least one shot."},
+ {"Spend 8 Roe to start your own farm.",
+ "At dawn press UP, choose a pod and press Z.",
+ "Use arrows to pick a species. Z plants. X exits.",
+ "SPIRA costs 1. HELIX and PRIME cost 2 each.",
+ "Try one PRIME early. Give it 32 Power, 4 nights.",
+ "It returns 4 Roe twice. Replant empty pods.",
+ "Only photons count toward your score."},
+ {"Read five nights of weather from left to right.",
+ "Dark 0, violet 2, orange 3, pink 4 Power lost.",
+ "AXON protects four direct neighbors, not diagonals.",
+ "8/12/16 Power blocks 2/3/4. Full needs 3 nights.",
+ "SPIRA loses 1 if exposed to 3+. Others risk loss.",
+ "The weaker Link endpoint determines interference.",
+ "A then Z on AXON reclaims it. Mature refunds 1."},
+ {"Build a farm over 32 days. Score with both species.",
+ "First Bell Link of the day with HELIX already",
+ "mature earns 12 instead of 6 before storm loss.",
+ "If the first misses this bonus, the second pays 6.",
+ "Try maturing HELIX on Run 1, then linking on Run 2.",
+ "Budget both runs together. Keep PRIME producing.",
+ "Your final night's photons count too."}
+}
+local function help()
+ local page=sub=="help" and guidePage or stage+1
+ local c=courses[page]
+ panel(5,3,230,130,0) rectb(5,3,230,130,6)
+ txt("STAGE "..c.id.."   /   "..c.name.."   /   "..c.days.." DAYS",12,10,12)
+ for j,s in ipairs(lessons[page]) do txt(s,12,14+j*10,j==1 and 6 or 15) end
+ txt("2 RUNS x 16    H"..c.h.." X"..c.x.." DAILY   ORANGE AGE  CYAN POWER",12,95,11)
+ txt("L/R Q   Z H   X FLIP   X + L/R CX   DOWN CLEAR",12,105,6)
+ txt(sub=="lesson" and "Z BEGIN    X TITLE    S RUN    A FIELD" or "L/R PAGES      Z BACK      X EXIT MENU",12,119,12)
+end
+
+local function nightfx()
+ local w=weather[day]
+ clip(0,31,168,105)
+ if not surface then
+ surface={map={},ink={}}
+ local map=surface.map
+
+ local tiles={}
+ for _,a in ipairs(L) do if a.t==2 and not a.out and a.s>=2 then
+  local x,y=xy(a.a)
+  for j=0,3 do for i=0,3 do
+   if math.abs(i-x)+math.abs(j-y)<=1 then tiles[16*j+i]=true end
+  end end
+ end end
+ for j=0,3 do for i=0,3 do
+  local k=16*j+i
+  for dy=0,25 do for dx=0,40 do
+   local sx=dx<20 and -1 or 1 local sy=dy<13 and -16 or 16
+   local a,b=math.min(dx,40-dx),math.min(dy,25-dy)
+   local fill=tiles[k]
+   if fill and not tiles[k+sx] and not tiles[k+sy] then
+    fill=math.max(0,11.5-a)^2+math.max(0,11.5-b)^2<=144
+   elseif not fill and tiles[k+sx] and tiles[k+sy] and tiles[k+sx+sy] then
+    fill=a<7 and b<7 and (6.5-a)^2+(6.5-b)^2>49
+   end
+   if fill then map[(31+j*26+dy)*256+2+i*41+dx]=true end
+  end end
+ end end
+ for y=31,135 do for x=0,167 do
+ local j=y*256+x
+ if map[j] then
+ if not (map[j-1] and map[j+1] and map[j-256] and map[j+256]) then
+ surface.ink[#surface.ink+1]=j+((x+y)%7==0 and 11 or 8)*65536
+ elseif (x+3*y)%8==0 or (y%26<11 and (x+3*y)%8==4) then surface.ink[#surface.ink+1]=j+7*65536 end
+ end end end end
+ for _,v in ipairs(surface.ink) do if (frame>=163 or ((v%256)*7+((v>>8)%256)*13)%21<frame-142) and (frame<=353 or day==days or ((v%256)*7+((v>>8)%256)*13)%32<400-frame) then
+ local x,y,c=v%256,(v>>8)%256,v>>16
+ pix(x,y,c==7 and (x+3*y)%16==4 and 2 or c) end end
+ if frame<163 then clip() return end
+ for k=1,math.floor(w*10*math.min(1,math.max(0,1-(rising()-.25)*5))) do
+ local age=(frame+17*k)%43
+ local x=(k*67-age)%168 local y=(k*37+age*2)%131+16
+ local j=x+y*256
+ if surface.map[j] then
+ for d=0,8 do if not surface.map[j+(d+1)*(1-512)] then
+ local u,v=x+d,y-2*d
+ if d<3 then
+  circ(u,v,2,11) circ(u,v,1,12) pix(u,v,15)
+  line(u-3,v,u+3,v,12) pix(u,v,15)
+ else
+  local r=2+(d-3)//2
+  circb(u,v,r,11)
+  if d<6 then circb(u,v,r-1,12) pix(u,v,12) end
+ end
+ for m=-6,6 do for h=-6,6 do
+  local z=u+m+(v+h)*256
+  if m*m+h*h<=(8-d)^2 and surface.map[z] and not (surface.map[z+1] and surface.map[z-1] and surface.map[z+256] and surface.map[z-256]) then pix(u+m,v+h,d<3 and 12 or 11) end
+ end end
+ break end end
+ else line(x+1,y-3,x,y,13) pix(x,y,6) end end
+ clip()
+end
+
+local function bolt(x,y)
+ for _,v in ipairs({2,5,6,8,9,10,11,13,14}) do pix(x+v%4,y+v//4,6) end
+ pix(x+1,y+4,6)
+end
+local function star(x,y,c) pix(x-1,y-1,c) pix(x+1,y-1,c) pix(x+1,y+1,c) pix(x-1,y+1,c)
+ line(x-2,y,x+2,y,c) line(x,y-2,x,y+2,c) pix(x,y,15)
+end
+local function gem(x,y,c)
+ for k=-2,2 do local w=2-math.abs(k) line(x-w,y,x,y+k,c) pix(x+w,y+k,c) pix(x-w,y+k,c) end
+ pix(x,y,15)
+end
+local function pip(x,y,extra,c)
+ if extra then line(x-2,y,x+2,y,c) line(x,y-2,x,y+2,c) pix(x,y,15) else rect(x-1,y-1,3,3,c) pix(x,y,15) end
+end
+local function token(x,y,c)
+ local special=c==9 or c==8
+ if special and (tick//24)%2==1 then
+ for _,j in ipairs({-1,1}) do pix(x+j,y-1,c) pix(x+j,y+1,c) end
+ else line(x-1,y,x+1,y,c) line(x,y-1,x,y+1,c) end
+ pix(x,y,c==13 and 0 or 15)
+end
+local function bellEnds(pair)
+ local x,y=point(pair[1]) local a,b=point(pair[2])
+ local dx,dy=a-x,b-y
+ return x+4,y-9,dx,dy,math.sqrt(dx*dx+dy*dy)
+end
+-- Quantum Miner Flow helix: two counter-travelling highlights.
+local function drawBell(pair)
+ local x,y,dx,dy,len=bellEnds(pair)
+ local t=(tick-pair.born)/2
+ local steps=math.ceil(len)
+ local span=math.min(1,(tick-pair.born+1)/12,(day==days and 1 or (371-frame)/26)) if span<=0 then return end
+ local function strand(sign)
+ local px,py
+ for i=0,steps do
+ local z=i/steps local m=i-steps//2
+ local d=math.floor(1.65*math.sin(m*.32-t*math.pi/12)+.5)*sign
+ local u=math.floor(x+dx*z-d*dy/len+.5)
+ local v=math.floor(y+dy*z+d*dx/len+.5)
+ if px and math.abs(2*z-1)>=1-span then
+ local phase=(m-sign*t)%24
+ local c=phase<3 and 15 or phase<5 and 14 or sign<0 and 5 or 14
+ line(px,py,u,v,c)
+ if pair.value==12 and sign<0 then line(px,py,u,v,phase<4 and 12 or 11) end
+ end
+ px,py=u,v
+ end end
+ strand(-1) strand(1)
+end
+local function bellPhotons()
+ if frame<163 or over then return end
+ for _,p in ipairs(pending) do
+ local f=frame-p.start
+ if f>=0 and f<104 then
+ local x,y,dx,dy,len=bellEnds(p)
+ for i=0,p.value-1 do
+ local slot=i%6
+ local z=.5+(slot-2.5)*math.min(10,math.max(4,(len-16)/5))/len
+ local offset=p.value==12 and (i<6 and -2 or 2) or 0
+ local a,b=x+dx*z-offset*dy/len,y+dy*z+offset*dx/len
+ if i>=6 and f<24 and p.source then
+  local sx,sy=point(p.source)
+  local t=math.max(0,(f-i)/(24-i))
+  a,b=a*t+(sx+4)*(1-t),b*t+(sy-10)*(1-t)
+ end
+ local hit=f-(p.value==12 and 26 or 17)-(p.value-1-i)*4
+
+ local u=(f-38-i*3)/31
+ if f>=i and i>=p.value-p.loss and hit>=0 then
+ if hit<4 then star(a,b,hit<2 and 6 or 11)
+ elseif hit<10 then
+ local r=hit//2
+ pix(a+r,b-r,5) pix(a-r,b+r,5) pix(a+r,b+r,11)
+ end
+ elseif f>=i and u<1 then
+ if i>=p.value-p.loss and hit>=-12 then
+ local h=-hit
+ line(a+h,b-2*h,a+h+2,b-2*h-4,13) pix(a+h,b-2*h,6)
+ end
+ local function path(v)
+ v=math.max(0,v)
+ return math.floor(a+(61-a)*v+math.sin(v*math.pi)*(i-2.5)*2+.5),math.floor(b+(4-b)*v*v+.5)
+ end
+ if u>0 then for j=3,1,-1 do local X,Y=path(u-j/31) pix(X,Y,j==1 and 11 or 5) end end
+ local X,Y=path(u)
+ rect(X-1,Y-1,3,3,0) token(X,Y,12)
+ end end end end
+end
+
+local function sidebar(i)
+ local o=at(i) local id=addr[i+1]
+ local p,r=forecast()
+ local settling=frame>=73 and frame<163 and not over
+ if settling then
+  p,r=0,0
+  for _,f in ipairs(ship) do if f.o.t==4 then r=r+f.v else p=p+f.v end end
+ elseif frame>=163 or over then p,r=paidP,paidR end
+ rect(169,0,71,136,1)
+ label((frame>=163 or over) and "PAID" or "DUSK",172,3,settling and 15 or 5)
+ token(194,5,12) label("+"..p,198,3,12) token(219,5,13) label("+"..r,223,3,13)
+ for k=0,4 do local v=weather[day+k] if v then rect(173+k*13,11,11,2,({[0]=2,[2]=8,[3]=11,[4]=9})[v]) end end
+ glyph(id,173,18,6) label(bin(id).." "..(o and names[o.t] or "EMPTY"),185,17,15)
+ local showing
+ if settling then for _,f in ipairs(ship) do if f.o==o and frame>=f.start and frame<f.start+34 then showing=f end end end
+ if showing then
+ local pr=o.t==4
+ label("HARVEST",173,27,5)
+ token(175,39,pr and 13 or 12)
+ label("+"..showing.v..(pr and " ROE" or " PHOTON"),181,37,pr and 13 or 12)
+ label(o.out and "LAST HARVEST" or left(o).." LEFT",173,50,15)
+ elseif o and not o.out then
+ bolt(173,26) label(o.e.."/"..lvl[o.t][4].." POWER",181,26,o.e<lvl[o.t][4] and 6 or 5)
+ label("AGE  "..o.age.."/"..nights[o.t].." NIGHTS",173,34,remaining(o)>0 and 11 or 5)
+ if o.s==4 and o.t~=2 then
+ local v=reward(o) local prime=o.t==4
+ token(175,45,prime and 13 or 12) label(v..(prime and " ROE" or " PHOTON"),181,43,prime and 13 or 12)
+ label(left(o)==1 and (frame>=73 and o.last and tick-o.last<300 and "1 LEFT" or "LAST HARVEST") or "2 LEFT",173,52,12)
+ else
+ label(stages[o.s+1],173,43)
+ if o.t==2 and o.s>=2 then label("SHIELD "..o.s,173,52,8)
+
+ else local need=math.max(0,lvl[o.t][4]-o.e) label(need>0 and need.." PWR LEFT" or remaining(o).." NIGHTS LEFT",173,52,need>0 and 6 or 11) end
+ end
+ elseif o then label(o.collapse and "COLLAPSE" or frame<163 and o.endAt and "HARVESTED" or "RESET",173,28,9) label("FREE AT DAWN",173,41)
+ else label(run==1 and stage>=2 and "UP PLANT" or "EMPTY POD",173,28,12) label("S FIRE  DOWN CLR",172,39) label("Z H  X TAP/HOLD",172,50,6) end
+ rect(172,60,65,1,2)
+ if over then label("DAY "..days.." DONE",173,65,6) elseif rising()>.55 then label("NEXT DAWN",173,65,6) elseif frame>=163 then label(weather[day]==0 and "CLEAR NIGHT" or "STORM -"..weather[day],173,65,8) if #pending>0 then
+ local p=pending[frame>=255 and #pending or 1]
+ label("LINK "..p.value.."-"..p.loss.." = "..(p.value-p.loss),173,74,12)
+ else label(frame<225 and "SHIELD CHECK" or "NEXT DAWN",173,74) end
+ elseif frame>=73 then label(o and o.out and "RESET TONIGHT" or "AUTO HARVEST",173,65,12) label("+"..paidP.." P",173,74,12) label("+"..paidR.." R",209,74,13)
+ elseif frame>0 and bell then
+ label(bell.value==12 and "LINK x2" or "SPIRA LINK",173,65,15) token(175,76,12) label("NIGHT +"..(bell.value-interference(bell)),181,74,12)
+ elseif frame>0 then local re=0 for _,a in ipairs(L) do if a.spark and tick-a.spark<76 then re=re+1 end end label(re>0 and "REBLOOM x"..re or "DELIVERED",173,65,re>0 and 11 or 6) label(net.."/16 POWER",173,74)
+ else
+ if o and not o.out and o.s==4 and o.t~=2 then label(left(o)==1 and "RESET TONIGHT" or "AUTO AT DUSK",173,65,9)
+ else label(sub=="grid" and (#L==0 and roe>0 and run==1 and "UP FIRST  PLANT" or "S FIRE  A FIELD") or (o and o.t==2 and run==1 and "Z RECLAIM" or o and "Z AIM" or run==1 and stage>=2 and "Z PLANT" or "EMPTY POD"),172,65,12) end
+ if sub=="field" and o and not o.out and o.t~=2 then
+ local v=weather[day] local n=shield(i)
+ label("G"..math.max(0,v-1).." -"..v.." S"..n.." NET -"..nightLoss(o,v,n),172,74,8)
+ else label(sub=="grid" and (run==1 and stage>=2 and "UP PLANT" or "UP HELP") or sub=="place" and "X BACK" or "X BACK  S HELP",172,74,13) end
+ end
+ rect(172,82,65,1,3) grid()
+ if blocked and tick<untilTick then rect(171,63,66,18,0) label(blocked,174,69,10) end
+end
+local dim=false
+
+local fadeInk={
+ {[15]=5,[14]=5,[5]=2},
+ {[15]=8,[9]=7,[8]=7,[7]=2},
+ {[15]=11,[12]=10,[11]=10,[10]=2,[9]=10},
+ {[15]=3,[14]=3,[13]=3,[6]=3,[3]=2,[8]=7,[9]=7}
+}
+local function drain(o,x,b)
+ local f=frame-163
+ if f<42 or f>=126 or not o.loss or o.loss<=0 then return end
+ local a=math.min(1,(f-41)/10,(126-f)/36)*math.min(1,.4+o.loss*.15)
+ local n=(o.t-1)*6+((o.flash or 0)>tick and 3 or o.s)
+ if o.s==4 and (tick//20)%2==1 then n=n+1 end
+ local tile=(n//5)*48+(n%5)*3
+ for j=1,20 do for i=0,23 do
+ local c=peek4(0x8000+64*(tile+i//8+16*(j//8))+(j%8)*8+i%8)
+ local m=fadeInk[o.t][c]
+ if c~=1 and m and (i*17+j*7+i*j*3)%37<a*37 then pix(x-8+i,b-21+j,m) end
+ end end
+ for k=0,math.min(4,o.loss+1)-1 do
+ local t=(f-42-k*3)/24
+ if t>=0 and t<1 then
+ local sign=k%2==0 and -1 or 1
+ local px=x+4+sign*(2+2*(k//2)+t*7)
+ local py=b-8-k%3-9*t
+ local col=({5,8,11,13})[o.t]
+ if t<.58 then pix(px-sign,py+1,col) end
+ pix(px,py,t<.15 and 15 or t<.76 and col or 5)
+ end end
+end
+local function fieldArt()
+ local d=math.min(1,math.max(0,(frame-128)/35),math.max(0,(.84-rising())/.55))
+ dim=d>.56
+ rect(0,31,168,105,1)
+ for x=2,165,41 do line(x,31,x,135,0) end
+ for b=51,129,26 do rect(0,b+3,168,1,2) end
+ if d>0 then
+  for y=31,135 do
+   if y-31<105*d then
+    rect(0,y,168,1,(y-54)%26==0 and 1 or 0)
+    for x=2,165,41 do pix(x,y,1) end
+   end
+  end
+ end
+ for _,pair in ipairs(links) do drawBell(pair) end
+ for i=0,N-1 do
+ local x,b=point(i) local o=at(i)
+ if o then
+ if o.out and (frame>=163 or not o.endAt) then
+ local h=o.endAt and math.min(1,(frame-163)/25) or 1 if rising()>.68 then h=h+(rising()-.68)*3 end
+ if h<1.8 then for j=-2,2 do if math.abs(j)<=2-(h-1)*3 then line(x+4,b-3,x+4+j*2,b-3-math.max(0,1-h)*(8-math.abs(j)*2),5) end end end
+ else
+ clip(x-19,b-20,39,20) flower(o.t,(o.flash or 0)>tick and 3 or o.s,x+4,b-9) drain(o,x,b) clip()
+ if o.spark and tick-o.spark<58 then
+ for k=0,9 do local a=k*.628+tick*.03 local r=4+(tick-o.spark)*.17
+ pix(x+4+r*math.cos(a),b-10+r*.68*math.sin(a),k%2==0 and (o.t==3 and 9 or 8) or 15) end end
+ end end end
+end
+local function readouts()
+ local bg=dim and 0 or 1 local inspect=frame==0 and sub~="grid"
+ local main=inspect and sel or frame>=73 and focusPod or nil
+ if frame>=73 and frame<163 then
+ for _,f in ipairs(ship) do if frame>=f.start and frame<f.start+34 then main=f.o.a end end
+ end
+ for i=0,N-1 do
+ local x,b=point(i) local l=x-18 local y=b-20 local id=addr[i+1] local o=at(i)
+ local hit=not over and frame<73 and P[id]>1e-7
+ if hit and not main then main=i end
+ local c=i==main and 6 or 12
+ rect(l-1,y,9,4,bg) glyph(id,l,y,rising()>.94 and 1 or rising()>.86 and 3 or hit and c or dim and 5 or 15)
+ if o and o.out and (frame>=163 or not o.endAt) then
+ if rising()<.79 then rect(x-11,b-13,23,7,bg) label(o.collapse and "LOST" or "RESET",x-10,b-12,rising()>.68 and 2 or 5) end
+ elseif o then
+ local m=lvl[o.t][4] local en=o.e local n=remaining(o)
+ if frame>=209 and frame<225 and o.loss>0 then en=en-math.floor(o.loss*(frame-208)/17) end
+ local ready=o.s==4 and en>=m
+ local q=math.floor(o.age/nights[o.t]*m+.5)
+ rect(l,b,m,1,3) rect(l,b,math.min(m,en),1,6)
+ rect(l,b-1,m,1,2) rect(l,b-1,q,1,11)
+ if ready then
+ local u=(tick//4+i*3)%(m+10)
+ for j=0,3 do if u-j>=0 and u-j<m then pix(l+u-j,b,15) pix(l+u-j,b-1,j==0 and 15 or 12) end end
+ end
+ rect(l,b+1,m,1,0)
+ for k=1,3 do pix(l+4*k-1,b+1,15) end
+ if ready and o.t~=2 then
+ local count=left(o) local col=o.t==4 and 13 or 12
+ if count>0 then
+ rect(l,y+5,o.t==4 and 10 or 13,7,bg)
+ for j=1,count do
+ local special=hasRebloom(o) and j==count
+ local yy=y+6+(j-1)*4 local tx=l+2
+ if special and o.spark and tick-o.spark<48 then
+ local d=(tick-o.spark)/48
+ tx=tx+(1-d)*20 yy=yy-6*math.sin(math.pi*d)
+ end
+ if o.last then yy=yy+math.max(0,4-(tick-o.last)//3) end
+ token(tx,yy,special and (o.t==4 and 8 or 9) or col)
+ end
+ label(reward(o),l+5,y+6,col)
+ else label("END",l,b-9,5) end
+ else
+ rect(l,b-9,13,5,bg)
+ if ready then label("S4",l,b-9,8)
+ elseif en<m then bolt(l,b-9) label(m-en,l+5,b-9,dim and 5 or 6)
+ else circ(l+2,b-7,2,11) circ(l+3,b-8,1,bg) label(n,l+6,b-9,11) end
+ end end
+ if hit and not inspect then
+ if frame==0 then local pct=math.floor(P[id]*100+.5).."%" label(pct,x+19-4*#pct,b-16,12)
+ elseif counts[i]>0 then local live=o and not o.out local str=(live and "+" or "-")..counts[i] rect(x+18-4*#str,b-13,4*#str+2,7,0) label(str,x+19-4*#str,b-12,live and 15 or 11) end end
+ if frame>=209 and o and o.loss>0 then rect(x+10,b-15,10,7,0) label("-"..o.loss,x+11,b-14,9) end
+
+ local pre=not inspect and hit and frame==0
+ local on=not over and frame>0 and frame<73 and counts[i]>0
+ local col=on and (o and not o.out and 6 or 11) or pre and 12 or dim and 1 or 2
+ local px=x+17 local py=b-1
+ local function wire(z) return b-4+math.max(0,math.min(3,z-10)) end
+ for z=7,15 do
+  local yy=wire(z)
+  if pre or on then pix(x+z,yy-1,0) pix(x+z,yy+1,0) end
+  pix(x+z,yy,col)
+ end
+ if pre or on then
+  rect(px-3,py-3,7,7,0)
+  rectb(px-2,py-2,5,5,col)
+  pix(px-3,py,col)
+  if on then
+   rect(px-1,py-1,3,3,col) pix(px,py,15)
+   local z=14-(frame//2)%8
+   pix(x+z,wire(z),15) pix(x+z,wire(z)-1,col)
+  end
+ else
+  rect(px-2,py-2,5,5,bg) rectb(px-1,py-1,3,3,2) pix(px-2,py,2)
+ end
+ if inspect and i==sel then
+ for _,z in ipairs({-1,1}) do for _,h in ipairs({-1,1}) do local u=x+19*z local v=h<0 and y or b+2
+ line(u,v,u-z*3,v,c) line(u,v,u,v-h*2,c) end end end
+ end
+ return main or sel
+end
+local function draw()
+ if menu then showMenu() return end
+ cls(0)
+ local dark=frame>=163 or over
+ sky(dark and 4 or 1)
+ fieldArt()
+ if frame>=142 or dark then nightfx() end
+ local main=readouts()
+ label("DAY "..day,2,2) label(dark and "NIGHT" or frame>=73 and "DUSK" or frame==0 and (run==1 and "DAWN" or "NOON") or run==1 and "AM" or "PM",32,2,9)
+ star(61,4,12) label("PHOTON "..score,66,2,12) gem(135,4,13) label("ROE "..roe,140,2,13)
+ if frame>=73 and frame<163 then
+ for _,f in ipairs(ship) do
+ local u=(frame-f.start)/34
+ if u>=0 and u<1 then
+ local x,b=point(f.o.a) x=x-16 local y=b-14 local prime=f.o.t==4 local d=prime and 135 or 61
+ local c=f.extra and (prime and 8 or 9) or (prime and 13 or 12)
+ for i=3,0,-1 do local z=math.max(0,u-.025*i) local xx=x+(d-x)*z+12*math.sin(z*math.pi) local yy=y+(4-y)*z
+ if f.extra and i>0 then pix(xx+((i+tick//4)%3-1)*2,yy+i,i==3 and 5 or c) end
+ if i==0 then token(xx,yy,c) else pix(xx,yy,i==3 and 5 or c) end end
+ end end end
+ bellPhotons()
+ if Q==3 and not over then
+  rect(0,83,168,53,0)
+  label(stage==0 and "SPIRA   16 POWER + 2 NIGHTS = 19" or "HELIX   19 POWER + 4 NIGHTS = 19 x2",6,88,12)
+  label(stage==0 and "TALL 1   SHORT 0    Q2 Q1 Q0" or "H + CX   LINK TWO SPIRA FOR +6",6,98,15)
+  label("ORANGE AGE    CYAN POWER",6,108,6)
+  label("S RUN   A FIELD   UP GUIDE",6,119,15)
+ end
+ sidebar(main)
+
+ if sub=="seed" then
+ rect(169,13,71,69,1)
+ label("CHOOSE SEED",173,15,6)
+ for j=1,4 do if stage~=2 or j~=2 then label((j==kind and ">" or " ")..names[j].." "..cost[j].."R",171,14+10*j,j==kind and 12 or clr[j]) end end
+ label(lvl[kind][4].."PWR "..nights[kind].."N",173,64)
+ label(roe<cost[kind] and "NEED ROE" or ({"19 PHOTON x1","SHIELD 2/3/4","19 PHOTON x2","4 ROE x2"})[kind],173,74,roe<cost[kind] and 10 or 6)
+ elseif sub=="reclaim" then
+ rect(169,14,71,68,1) label("RECLAIM AXON?",172,23,12) label(at(sel).s==4 and "+1 ROE" or "NO REFUND",173,37,6) label("Z YES   X BACK",172,62)
+ elseif sub=="help" or sub=="lesson" then help()
+ elseif sub=="quit" then
+  rect(38,49,164,35,0) rectb(38,49,164,35,9)
+  label("END THIS SEASON?",85,56,15) label("Z TITLE    X RESUME",80,70,12)
+ end
+ if over then
+  rect(12,47,144,43,0) rectb(12,47,144,43,6)
+  label("STAGE "..courses[option].id.." COMPLETE",49,54,6)
+  label("SCORE "..score.."   BEST "..pmem(10+stage),32,67,12)
+  label(guided and option<5 and "Z NEXT   X TITLE" or "Z TITLE",53,79)
+ end
+
+end
+
+function BOOT()
+ for i=0,47 do poke(0x3fc0+i,tonumber(palette:sub(2*i+1,2*i+2),16)) end
+ option=math.max(1,math.min(5,pmem(2))) math.randomseed(tstamp())
+end
+function TIC()
+ tick=tick+1 input() draw()
+end
