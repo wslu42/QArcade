@@ -1,0 +1,67 @@
+<a name="english"></a>
+
+# Quantum Farmer · Field Academy
+
+[English](#english) · [台灣正體中文](#zh-tw)
+
+[Play online](https://wslu42.github.io/QArcade/play/farmer/) · [Download the cartridge](../../../play/farmer/cart.tic)
+
+Click the player. Choose Guided Tour or Free Play with left/right, a stage with up/down and confirm with Z. Guided Tour starts at any selected stage, shows a lesson and offers the next stage after the final night. Free Play returns to the title. There is no score gate. The cartridge uses separate local best scores for each stage.
+
+| Stage | Days | Daily H / X | Lesson |
+| --- | ---: | --- | --- |
+| 0 | 4 | 1 / 2 | Eight SPIRA. Each measured shot sends one Power. |
+| I | 8 | 2 / 1 | Four SPIRA and four Helix. Free replanting and Bell Links. |
+| II | 12 | 2 / 2 | Spend 8 Roe. Grow Prime to replenish Roe. |
+| III | 16 | 2 / 2 | Start with 12 Roe. Five storms, five-night forecast and Axon. |
+| IV | 32 | 2 / 2 | Start with 14 Roe. Ten storms and a first-Link bonus. |
+
+The first two stages use 3 qubits and 4 layers, later stages use 4 qubits and 5 layers. Each day has two runs of 16 shots. Glyphs read from high to low bit, tall for 1. Addresses change after each run.
+
+- Left/right selects a qubit. Release Z for H or X for a bit flip. Hold X, move sideways and release to add CX. Down clears the selected wire. S runs.
+- From II, press Up at dawn to plant. Pick a pod with arrows, press Z, choose a species and confirm with Z. X returns. Press A to inspect and S from inspection to read the guide. Left/right turns pages. Z returns. X opens the exit prompt.
+- Fill cyan Power and orange age. SPIRA needs 16 Power and two nights for 19 photons once. Helix needs 19 and four nights for 19 twice. Prime needs 32 and four nights for 4 Roe twice. Axon shields orthogonal neighbors. Inspect an Axon at dawn and confirm removal to reclaim 1 Roe if mature.
+- From I, target exactly two SPIRA addresses differing by two or more bits. Both must receive counts. Each Link pays 6 at night minus exposure at the less protected endpoint. In IV the first successful Link pays 12 before damage if a Helix is mature at delivery. The second always starts at 6.
+
+Build from the repository root. Run the test cart in TIC-80 with --skip --cli and look for PASS_FARMER.
+
+~~~sh
+python -B ports/tic80/farmer/build.py play/farmer/cart.tic
+python -B ports/tic80/farmer/build.py ../farmer-test.tic --smoke
+~~~
+
+The QDAV prototype uses original AI-assisted Lua, sprite and sky artwork and the Qilin Composer controls. The web player reuses the existing TIC-80 runtime. See [credits](../../../play/NOTICE.txt).
+
+<a name="zh-tw"></a>
+
+# Quantum Farmer · 農場學院
+
+[English](#english) · [台灣正體中文](#zh-tw)
+
+[線上試玩](https://wslu42.github.io/QArcade/play/farmer/) · [下載卡匣](../../../play/farmer/cart.tic)
+
+點播放器後，左右選循序引導或自由試玩，上下選關，Z 確認。循序引導可從任一關開始，先看教學，最後一晚結算後可前往下一關。自由試玩結束後回首頁。無分數門檻，各關分別記錄本機最高分。
+
+| 關卡 | 天數 | 每日 H / X | 學習內容 |
+| --- | ---: | --- | --- |
+| 0 | 4 | 1 / 2 | 預種八株 SPIRA。每次量測結果配送一點 Power。 |
+| I | 8 | 2 / 1 | SPIRA 和 Helix 各四株。免費原地補種及 Bell Link。 |
+| II | 12 | 2 / 2 | 開局 8 Roe。培養 Prime 補充 Roe。 |
+| III | 16 | 2 / 2 | 開局 12 Roe。五晚風暴、五晚預報和 Axon。 |
+| IV | 32 | 2 / 2 | 開局 14 Roe。十晚風暴與首條連線獎勵。 |
+
+前兩關有三個量子位元與四層電路，後三關為四個量子位元與五層電路。每天兩次配送，每次 16 次量測。符文從高位讀到低位，長條為 1。每次配送後地址重排。
+
+- 左右選位。放開 Z 放 H，放開 X 翻轉。按住 X 左右移動後放開加入 CX。下清除該線，S 執行。
+- 第 II 關起黎明按上種植。方向鍵選槽，Z 選物種，再按 Z 確認。X 返回。A 檢視，檢視時按 S 開指南。左右翻頁，Z 返回，X 開啟離開確認。
+- 青色 Power 和橘色年齡都滿即可產出。SPIRA 需 16 點和兩晚，單採 19 光子。Helix 需 19 點和四晚，兩採各 19。Prime 需 32 點和四晚，兩次各產 4 Roe。Axon 保護上下左右。黎明檢視並確認移除成熟 Axon 可回收 1 Roe。
+- 第 I 關起，電路只指向兩個位元差至少兩位的 SPIRA 地址，且兩端都收到 Power 即建立連線。夜間每條 6 光子，依防護較弱端扣損。第 IV 關每日首條成功連線若配送時已有成熟 Helix，扣損前為 12，第二條仍為 6。
+
+在儲存庫根目錄建置。用 TIC-80 加上 --skip --cli 執行測試卡匣，確認出現 PASS_FARMER。
+
+~~~sh
+python -B ports/tic80/farmer/build.py play/farmer/cart.tic
+python -B ports/tic80/farmer/build.py ../farmer-test.tic --smoke
+~~~
+
+本 QDAV 原型使用 AI 協作原創 Lua、像素圖與天幕，操作沿用 Qilin Composer 設計。網頁沿用現有 TIC-80 執行環境。見[來源與授權](../../../play/NOTICE.txt)。

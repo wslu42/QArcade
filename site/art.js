@@ -45,6 +45,18 @@ function illustrate(canvas,scene){
       sprite(x,10,['0001111000','0112222110','0122222221','1223322321','1222222221','1122223221','0111111110'],['#005843','#0cd672','#ff395c'],3)
     }
     for(let i=0;i<40;i++)box(i*13%w,50+i*7%13,2,2,gold)
+  }else if(scene==='farmer'){
+    for(let i=0;i<160;i++)box(i,9+4*Math.sin(i/13),1,2,mint)
+    for(const x of [28,80,132]){
+      box(x-19,54,38,4,'#203956')
+      box(x-10,54,20,2,mint)
+      for(let i=0;i<32;i++){
+        const y=53-i,dx=8*Math.sin(i/4)
+        box(x+dx,y,3,2,x===80?gold:white)
+        if(x===80)box(x-dx,y,3,2,'#ffaa47')
+      }
+      sprite(x-4,14,['00100','01110','11211','01110','00100'],[x===80?gold:white,'#19163c'],2)
+    }
   }else if(scene==='photon'){
     for(let j=0;j<6;j++){
       for(let x=0;x<w;x++)box(x,12+j*8+6*Math.sin(x/22),1,2,j===2?mint:'#8376ef')

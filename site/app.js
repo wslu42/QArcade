@@ -1,5 +1,6 @@
 const $=s=>document.querySelector(s)
 const games={
+  farmer:['Quantum Farmer',null,'TIC-80'],
   miner4:['Quantum Miner 4Q · TIC-80'],
   miner3:['Quantum Miner 3Q · PICO-8','ex_quantum_miner_'],
   qilin:['Qilin Remastered M2.6.5 Lite','ex_qilin_remastered_','3Qv'],
@@ -17,8 +18,13 @@ let zh=localStorage.getItem('qarcade-lang')==='zh'
 const t=(en,tw)=>zh?tw:en
 const base='https://github.com/wslu42/QArcade/tree/main/0UsefulExamples/'
 const label=id=>games[id]?.[0]||(id==='pvp'?'3Qv PVP':id)
-const source=id=>base+(games[id]?.[1]||'qilin-game-framework/framework/qilin_game_framework_'+(id==='pvp'?'3Qv_pvp':id)+'.p8')
+const source=id=>id==='farmer'?'https://github.com/wslu42/QArcade/tree/main/ports/tic80/farmer':base+(games[id]?.[1]||'qilin-game-framework/framework/qilin_game_framework_'+(id==='pvp'?'3Qv_pvp':id)+'.p8')
 function controls(id){
+  if(id==='farmer')return [
+    t('←/→ Guided Tour or Free Play · ↑/↓ stage · Z confirm','←/→ 循序引導或自由試玩 · ↑/↓ 選關 · Z 確認'),
+    t('←/→ qubit · Z H · X flip · hold X + ←/→ for CX','←/→ 選位 · Z 放 H · X 翻轉 · 按住 X 加 ←/→ 放 CX'),
+    t('S run · ↓ clear · ↑ plant at dawn from II · A inspect, then S guide','S 執行 · ↓ 清除 · 第 II 關起黎明按 ↑ 種植 · A 檢視後按 S 看指南')
+  ].join('\n')
   if(id==='miner3'||id==='miner4')return [
     t('Click ▶, then press Z to start.','點 ▶ 後按 Z 開始。')+(id==='miner3'?t(' Choose Duel or Academy with ↑↓.','用 ↑↓ 選擇對戰或學院。'):''),
     t('2P left · S/F select · E run · D clear · Q = H · W = X','左側 2P　S/F 選位 · E 執行 · D 清除 · Q 放 H · W 放 X'),
@@ -44,7 +50,7 @@ function render(){
     el.dataset.en??=el.textContent
     el.textContent=t(el.dataset.en,el.dataset.zh)
   })
-  $('#cards').innerHTML=['photon','orchard','pong'].map(id=>
+  $('#cards').innerHTML=['farmer','photon','orchard','pong'].map(id=>
     `<button class="card" data-game="${id}"><canvas width="160" height="64"></canvas><span>${label(id)}<small>${games[id][2]} · ${id==='pong'?t('NPC MATCH','電腦對戰'):t('SOLO','單人')}</small></span></button>`).join('')
   document.querySelectorAll('.card').forEach(el=>illustrate(el.firstChild,el.dataset.game))
   $('#layouts').innerHTML=Object.entries(variants).map(([id,[n,d,list]])=>
