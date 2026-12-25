@@ -160,6 +160,33 @@ local function pointerTest()
 end
 
 
+local function endTest()
+ guided=true option=3 init() focus("grid")
+ pmem(2,3) pmem(12,100)
+ day=7 run=2 roe=0 score=138 weather[day]=0
+ for i=1,2 do
+  local o=fresh(i-1,1)
+  o.e=16 o.age=2 advance(o) L[i]=o
+ end
+ pending={{0,1,value=6,born=tick}} links=pending
+ frame=72
+ repeat tick=tick+1 progress() until frame==0
+ assert(over and day==7 and #L==0 and score==182 and pmem(12)==182 and pmem(2)==3)
+ draw() ui.continueSeason()
+ assert(not over and day==1 and option==3 and roe==8)
+ roe=0 score=7 finish()
+ assert(over and pmem(12)==182)
+ init() finish() assert(not over and day==2)
+ option=4 init() roe=0 L={fresh(0,2)} finish()
+ assert(not over and day==2)
+ L[1].out=true finish() assert(over)
+ option=2 init()
+ for _,o in ipairs(L) do o.out=true end
+ assert(not seasonEnds()) finish() assert(not over and #L==8)
+ option=3 init() day=days roe=0 finish()
+ assert(over and pmem(2)==4)
+end
+
 local function demandTest()
  option=1 init() focus("grid")
  L[2].age=2
@@ -175,7 +202,7 @@ local function demandTest()
 end
 
 function TIC()
- local ok,msg=pcall(function() seasonTest() pointerTest() demandTest() end)
+ local ok,msg=pcall(function() seasonTest() pointerTest() endTest() demandTest() end)
  trace(ok and "PASS_FARMER" or tostring(msg))
  exit()
 end
