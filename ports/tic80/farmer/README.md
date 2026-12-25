@@ -19,7 +19,7 @@ Click the player. Choose Guided Tour or Free Play with left/right, a stage with 
 The first two stages use 3 qubits and 4 layers, later stages use 4 qubits and 5 layers. Each day has two runs of 16 shots. Glyphs read from high to low bit, tall for 1. Addresses change after each run.
 
 - Click through the title and lessons. In CIRC, pick a gate and click a cell. For CX, click the control then the target on the same row. Right-click cancels a pending placement. With no tool selected, right-click a gate or CX wire to delete the gate. Gold pod glyphs show possible outputs. RUN plays the circuit from bottom to top.
-- At dawn from Stage II, review the five growth stages in PLANT, choose a species and click an empty pod. In INFO, click a pod to pin its details and click again to release. Open INFO and click GUIDE. If both Power and nights are missing, the pod alternates between them every three seconds.
+- At dawn from Stage II, review the five growth stages in PLANT, choose a species and click an empty pod. The preview cycles through full-size sprites every second with their Power thresholds. Mature Power and nights stay visible. In INFO, click a pod to pin its details and click again to release. Open INFO and click GUIDE. If both Power and nights are missing, the pod alternates between them every three seconds.
 - Left/right selects a qubit. Release Z for H or X for a bit flip. Hold X, move sideways and release to add CX. Down clears the selected wire. S runs.
 - From II, press Up at dawn to plant. Pick a pod with arrows, press Z, choose a species and confirm with Z. X returns. Press A to inspect and S from inspection to read the guide. Left/right turns pages. Z returns. X opens the exit prompt.
 - Fill cyan Power and orange age. SPIRA needs 16 Power and two nights for 19 photons once. Helix needs 19 and four nights for 19 twice. Prime needs 32 and four nights for 4 Roe twice. Axon shields orthogonal neighbors. Inspect an Axon at dawn and confirm removal to reclaim 1 Roe if mature.
@@ -55,7 +55,7 @@ The QDAV prototype uses original AI-assisted Lua, sprite and sky artwork and the
 前兩關有三個量子位元與四層電路，後三關為四個量子位元與五層電路。每天兩次配送，每次 16 次量測。符文從高位讀到低位，長條為 1。每次配送後地址重排。
 
 - 首頁與引導都可點選。CIRC 先選閘再點格子，CX 依序點同列的控制位與目標位。右鍵取消放置。沒有選取工具時，右鍵點閘或 CX 連線可刪除整個閘。金色地址代表可能的量測結果，按 RUN 由下往上播放電路。
-- 第 II 關起，黎明可在 PLANT 查看五個生長階段，選物種後點空槽種植。INFO 點培養槽可固定詳情，再點一次解除。點 INFO 的 GUIDE 查看指南。若同時缺少 Power 和晚數，培養槽會每三秒切換一次剩餘需求。
+- 第 II 關起，黎明可在 PLANT 查看五個生長階段，選物種後點空槽種植。詳情每秒輪播一階原尺寸圖像與 Power 門檻，並固定顯示成熟所需 Power 和晚數。INFO 點培養槽可固定詳情，再點一次解除。點 INFO 的 GUIDE 查看指南。若同時缺少 Power 和晚數，培養槽會每三秒切換一次剩餘需求。
 - 左右選位。放開 Z 放 H，放開 X 翻轉。按住 X 左右移動後放開加入 CX。下清除該線，S 執行。
 - 第 II 關起黎明按上種植。方向鍵選槽，Z 選物種，再按 Z 確認。X 返回。A 檢視，檢視時按 S 開指南。左右翻頁，Z 返回，X 開啟離開確認。
 - 青色 Power 和橘色年齡都滿即可產出。SPIRA 需 16 點和兩晚，單採 19 光子。Helix 需 19 點和四晚，兩採各 19。Prime 需 32 點和四晚，兩次各產 4 Roe。Axon 保護上下左右。黎明檢視並確認移除成熟 Axon 可回收 1 Roe。

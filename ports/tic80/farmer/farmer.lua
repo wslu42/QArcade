@@ -490,7 +490,7 @@ function ui.click(left,right,changed)
    local t=ui.order[1+(ui.y-40)//24]
    if stage<2 or run~=1 then warn(stage<2 and "PREPLANTED" or "DAWN ONLY")
    elseif stage==2 and t==2 then warn("STAGE III")
-   else ui.seed=t blocked=nil end
+   else ui.seed=t ui.selectedAt=tick blocked=nil end
   end
  elseif hot(209,123,28,12) then focus("help")
  elseif hot(171,123,36,12) then
@@ -1012,7 +1012,7 @@ function ui.growth(t,y)
    local dots={}
    for j=0,23 do for i=0,23 do
     local c=peek4(0x8000+64*(tile+i//8+16*(j//8))+(j%8)*8+i%8)
-    if c~=1 then dots[(j*14//24)*12+i//2]=c end
+    if c~=1 then dots[(j//2)*12+i//2]=c end
    end end
    mini[n]=dots
   end
@@ -1028,16 +1028,21 @@ function ui.plantList()
    local hover=ui.pointer and ui.hot(170,y,68,23)
    rect(170,y,68,23,hover and 3 or 2)
    if stage>=3 or stage==2 and k~=2 or stage==1 and (k==1 or k==3) or k==1 then
-    ui.growth(k,y+8) txt(names[k],173,y+2,clr[k])
+    ui.growth(k,y+9) txt(names[k],173,y+2,clr[k])
     txt(avail and cost[k].." ROE" or stage<2 and "PRESET" or "DAWN",212,y+2,avail and (roe>=cost[k] and 15 or 9) or 5)
    else txt("LOCKED",193,y+9,5) end
   end
   return
  end
  ui.button(171,41,66,11,"< ALL SPECIES",2,15)
- ui.growth(t,63) txt(names[t],173,55,clr[t]) txt(cost[t].." ROE",212,55,13)
- line(172,80,235,80,2)
- stat(84,"POWER",lvl[t][4],6) stat(93,"NIGHTS",nights[t],11)
+ local s=(tick-ui.selectedAt)//60%5
+ txt(names[t],172,55,clr[t]) txt(cost[t].." ROE",214,55,13)
+ flower(t,s,183,75)
+ txt(stages[s+1],199,65,15)
+ txt((lvl[t][s] or 0).." POWER",199,74,6)
+ for k=0,4 do rect(199+7*k,83,5,2,k==s and clr[t] or 2) end
+ line(172,89,235,89,2)
+ txt("MATURE",172,93,15) txt(lvl[t][4].."P",207,93,6) txt(nights[t].."N",228,93,11)
  stat(102,t==4 and "ROE" or t==2 and "SHIELD" or "PHOTON",({"19x1","2/3/4","19x2","4x2"})[t],clr[t])
  local free=N-#L
  txt(free.." OPEN PODS",182,113,13)
