@@ -154,7 +154,10 @@ function tour.begin()
  end
  tour.done=n tour.page=n cq=0 focus("lesson")
 end
+local stats
 local function init()
+ stats={spira=0,helix=0,extra=0,roe=0,bonus=0,links=0,resonance=0,loss=0,
+        saved=0,peak=0,used=0,runs=0,planted=0}
  tour.done,tour.page,tour.next=0,1,false
  surface=nil
  stage=option-1
@@ -219,6 +222,7 @@ local targets,net,storm
 local function measure()
  local h,x=budget()
  if h>hb or x>xb then detail="GATE LIMIT" return end
+ stats.runs=stats.runs+1
  hb=hb-h xb=xb-x
  prob() counts={} targets={} net=0
  for i=0,N-1 do counts[i]=0 if P[addr[i+1]]>1e-7 then targets[#targets+1]=i end end
@@ -228,6 +232,7 @@ local function measure()
  end
  for _,o in ipairs(L) do
  o.before=o.e o.sent=o.out and 0 or counts[o.a] net=net+o.sent
+ stats.used=stats.used+math.min(o.sent,math.max(0,lvl[o.t][4]-o.e))
  end
  frame=1
 end
@@ -257,13 +262,16 @@ local function dusk()
  -- Rebuild the shield before its fade-in, after both deliveries and Reclaim.
  surface=nil
  paidP,paidR,ship=0,0,{}
+ local active=0
  for _,o in ipairs(L) do
+ if not o.out and o.e>0 then active=active+1 end
  local v=reward(o)
  if v>0 then
  local f={o=o,v=v,extra=o.n==2}
  ship[#ship+1]=f
  if left(o)==1 or not focusPod then focusPod=o.a end
  end end
+ stats.peak=math.max(stats.peak,active)
  for i,f in ipairs(ship) do f.start=79+(i-1)*40//math.max(1,#ship-1) end
 end
 local function payout()
@@ -272,7 +280,14 @@ local function payout()
  o.n=o.n+1 o.last=tick
  if left(o)==0 then o.out=true o.endAt=tick end
  elseif frame==f.start+34 then
- if o.t==4 then roe=roe+f.v paidR=paidR+f.v else score=score+f.v paidP=paidP+f.v end
+ if o.t==4 then
+  roe=roe+f.v paidR=paidR+f.v stats.roe=stats.roe+f.v
+  if f.extra then stats.bonus=stats.bonus+f.v end
+ else
+  score=score+f.v paidP=paidP+f.v
+  local k=o.t==1 and "spira" or f.extra and "extra" or "helix"
+  stats[k]=stats[k]+1
+ end
  end
  end
 end
@@ -287,12 +302,17 @@ local function nightLoss(o,w,s)
 end
 local function midnight()
  for j,p in ipairs(pending) do
- p.loss=interference(p) p.start=180+(j-1)*29 p.paid=0
+ p.loss=interference(p)
+ stats.links=stats.links+1
+ stats.loss=stats.loss+p.loss
+ if p.value==12 then stats.resonance=stats.resonance+1 end
+ p.start=180+(j-1)*29 p.paid=0
  end
  storm={}
  for i=0,N-1 do storm[i]=shield(i) end
  for _,o in ipairs(L) do
  o.loss=nightLoss(o,weather[day],storm[o.a])
+ stats.saved=stats.saved+nightLoss(o,weather[day],0)-o.loss
  end
 end
 local function night()
@@ -336,7 +356,7 @@ local function finish()
  end
  frame=0
  if seasonEnds() then
-  over=true
+  over=true stats.start=tick
   local slot=bestSlot()
   bestTick=nil
   if score>pmem(slot) then
@@ -462,6 +482,7 @@ end
 function ui.plant(i,t)
  if stage<2 or run~=1 or (t==2 and stage<3) or at(i) then return false end
  if roe<cost[t] then warn("NEED ROE") return false end
+ stats.planted=stats.planted+1
  L[#L+1]=fresh(i,t) roe=roe-cost[t] blocked=nil
  return true
 end
@@ -472,6 +493,12 @@ function ui.continueSeason()
  if day<days then ui.start()
  elseif guided and option<5 then option=option+1 ui.start()
  else menu=true end
+end
+function ui.resultAction(back)
+ if back then
+  if stats.report then stats.report=false else menu=true end
+ elseif stats.report then ui.continueSeason()
+ else stats.report=true end
 end
 function ui.confirmReclaim()
  local o=at(sel)
@@ -505,10 +532,8 @@ function ui.click(left,right,changed)
   return
  end
  if over then
-  if right or hot(95,75,56,13) and left then menu=true
-  elseif left and hot(17,75,76,13) then
-   ui.continueSeason()
-  end
+  if right or left and hot(6,117,stats.report and 76 or 64,14) then ui.resultAction(true)
+  elseif left and hot(stats.report and 155 or 74,117,stats.report and 79 or 160,14) then ui.resultAction(false) end
   return
  end
  if sub=="lesson" then
@@ -677,7 +702,7 @@ local function input()
   return
  end
  if over then
-  if a then ui.continueSeason() elseif b then menu=true end
+  if a or b then ui.resultAction(b) end
   return
  end
 
@@ -1676,8 +1701,159 @@ local function help()
   ui.button(157,115,70,14,"Z BACK",6,0)
  end
 end
+function ui.season()
+ local j=option
+ local c=courses[j]
+ local early=day<days
+ local action=early and "RETRY" or guided and j<5 and "STAGE "..courses[j+1].id.." >" or "TITLE"
+ local function mid(x,y,s,col) txt(s,x-#s*2,y,col) end
+ cls(0)
+ rect(0,0,240,14,1)
+ txt(stats.report and "FARM REPORT" or "SEASON RESULT",6,5,15)
+ mid(120,5,c.id.."  "..c.name,6)
+ txt("DAY "..day.."/"..days,199,5,15)
+ if stats.report then
+ local a,b,e=stats.spira,stats.helix,stats.extra
+ local l,r,loss=stats.links,stats.resonance,stats.loss
+ txt("PHOTON SOURCES",7,19,15)
+ star(205,21,12) txt(score,230-4*#tostring(score),19,12)
+ local rows=(stage==0 and 1 or 3)+(stage==4 and 1 or 0)+(e>0 and 1 or 0)
+ local pos=0
+ local function row(name,num,rate,ink)
+  local n=num*rate
+  local y=28+pos*(stage==0 and 16 or 50)//rows
+  pos=pos+1
+  local h=28+pos*(stage==0 and 16 or 50)//rows-y-1
+  rect(6,y,228,h,1)
+  local yy=y+(h-5)//2
+  txt(name,9,yy,ink) txt(num.." x "..rate,79,yy,15)
+  rect(113,yy,89,4,2) rect(113,yy,math.floor(89*n/math.max(1,score+loss)+.5),4,ink)
+  txt(n,230-#tostring(n)*4,yy,12)
+ end
+ row("SPIRA",a,19,15)
+ if stage==0 then
+  for k=1,8 do
+   local x=k*28-6
+   if k<=a then flower(1,4,x,58) else rectb(x-9,48,19,20,2) end
+   rect(x-8,71,16,1,k<=a and 6 or 2)
+  end
+  mid(120,79,a.." OF 8 SPIRA HARVESTED",6)
+ else
+  row("HELIX",b,19,11)
+  if e>0 then row("HELIX REBLOOM",e,11,9) end
+  row("BELL LINK",l,6,8)
+  if stage==4 then row("HELIX RESONANCE",r,6,12) end
+  if stage>=3 then
+   txt("LINK STORM LOSS",9,80,9) txt("-"..loss,79,80,9)
+   local z=l*6+r*6
+   txt("LINK NET",117,80,15)
+   local net=z.." - "..loss.." = "..(z-loss)
+   txt(net,230-#net*4,80,12)
+  elseif stage==2 then
+   gem(11,81,13) txt("PRIME",18,79,13) txt((stats.roe//4).." x 4 ROE",79,79,15)
+   txt("PLANTED",156,79,15) txt(stats.planted,219,79,13)
+  else
+   txt("LINKED RUNS",9,79,8)
+   for k=1,stats.runs do rect(79+(k-1)*7,79,5,5,k<=l and 8 or 2) end
+   txt(l.." / "..stats.runs,201,79,15)
+  end
+ end
+ line(6,88,233,88,2)
+ local efficiency=math.floor(100*stats.used/math.max(1,16*stats.runs)+.5).."%"
+ local vals={a+b+e,stage<2 and stats.runs or stats.roe,stage>=3 and stats.saved or efficiency,stats.peak.." / "..N}
+ for k,n in ipairs({"HARVEST",stage<2 and "RUNS" or "ROE GAIN",stage>=3 and "SHIELD SAVED" or "POWER EFF.","PEAK ACTIVE"}) do
+  local x=32+(k-1)*58
+  mid(x,92,n,k==3 and stage>=3 and 8 or 15)
+  if k==1 then star(x-10,103,12) elseif k==2 and stage>=2 then gem(x-10,103,13) elseif k==3 then bolt(x-12,101) end
+  mid(x+2,101,tostring(vals[k]),({12,13,6,15})[k])
+ end
+ if stats.bonus>0 then mid(90,109,"REBLOOM +"..stats.bonus,8) end
+ ui.button(6,117,76,14,"X  RESULT",2,15)
+ mid(120,121,"2 / 2",15)
+ ui.button(155,117,79,14,"Z  "..action,6,0)
+ return
+ end
+ local f=tick-stats.start
+ local function platform(x,y,w)
+  for j=0,10 do
+   local a=w-j*2
+   line(x-a,y+j,x+a,y+j,j==0 and 3 or j<3 and 2 or 1)
+   if j>4 then pix(x-a,y+j,3) end
+  end
+  line(x-w+3,y,x+w-3,y,6)
+  line(x-4,y+10,x+4,y+10,3)
+  pix(x,y+11,6)
+ end
+
+  for j=1,52 do
+   local x=j*71%240 local y=15+(j*17+j*j*5)%67
+   if math.abs(x-120)>48 then pix(x,y,(j*9+f)%80<9 and 15 or 2) end
+  end
+  for x=0,239 do
+   local y=math.floor(28+5*math.sin(x/18+f/43)+2*math.cos(x/7-f/35))
+   if x<72 or x>=168 then
+    for d=-9,6 do
+     local edge=math.abs(x-120)-48
+     if (d>-4 or x%3==0) and (edge>14 or (x*7+d*3)%15<edge) then pix(x,y+d,(d==0 and 6 or d==-1 and 13 or math.abs(d)<3 and 3 or math.abs(d)<5 and 2 or 1)) end
+    end
+   end
+  end
+  for _,x in ipairs({35,204}) do
+   platform(x,79,29)
+   line(x-15,80,x+15,80,7)
+  end
+  flower(1,4,22,66) flower(stage>=1 and 3 or 1,4,48,66)
+  flower(stage>=2 and 4 or 1,4,191,66) flower(stage>=3 and 2 or stage>=1 and 3 or 1,4,217,66)
+  for k,x in ipairs({22,48,191,217}) do
+   local t=(f+11*k)%54
+   local y=46-t*.38
+   local u=x+math.sin(t*.12+k)*3
+   if t<20 then star(u,y,12) elseif t<42 then token(u,y,12) else pix(u,y,11) end
+   if f>8 and f<93 then
+    local p=(f+8*k)%32/32
+    local xx=x+(120-x)*p
+    local yy=57-20*math.sin(p*3.14)-9*p
+    if math.abs(xx-120)>31 then token(xx,yy,12) end
+   end
+  end
+  mid(120,22,early and "SEASON ENDED" or "SEASON COMPLETE",early and 11 or 13)
+  local u=math.min(1,math.max(0,(f-10)/79))
+  local sc=tostring(score-math.ceil(score*(1-u)^2))
+  local xx=122-10*#sc
+  print(sc,xx,37,3,true,5,true)
+  print(sc,xx,35,f>=89 and f<96 and 15 or 12,true,5,true)
+  star(111-10*#sc,47,12) star(129+10*#sc,47,12)
+  mid(120,67,"COHERENT PHOTON",12)
+  if f>=94 then
+  if bestTick then
+  for h=0,1 do
+   for k=0,10 do
+    local t=f-94-k%3*3
+    if t>=0 and t<48 then
+     local x=120+(2*h-1)*(43+t*(.4+(k%4)*.25))
+     local y=86-t*(k*.18)+.025*t*t
+     if y<98 and y>38 then
+      if k%4==0 and t<25 then star(x,y,12) else pix(x,y,t<26 and 12 or 11) end
+     end
+    end
+   end
+  end
+  end
+  rect(79,80,82,13,bestTick and f<104 and 12 or 2)
+  mid(120,84,(bestTick and "NEW BEST   " or "BEST   ")..pmem(bestSlot()),bestTick and f<104 and 0 or 15) end
+  line(6,99,233,99,2)
+  txt(guided and "GUIDED TOUR" or "FREE PLAY",7,106,6)
+  mid(120,106,"1 / 2",15)
+  local hint=early and "NO ROE / EMPTY FIELD" or "NEXT  "..action
+  txt(hint,234-#hint*4,106,15)
+  ui.button(6,117,64,14,"X  TITLE",2,15)
+  ui.button(74,117,160,14,"Z  FARM REPORT  >",12,0)
+
+end
+
 local function draw()
  if menu then showMenu() return end
+ if over then ui.season() return end
  cls(0)
  local dark=frame>=163 or over
  sky(dark and 4 or 1)
@@ -1718,24 +1894,6 @@ local function draw()
  elseif sub=="quit" then
   rect(38,49,164,35,0) rectb(38,49,164,35,9)
   label("END THIS SEASON?",85,56,15) ui.button(42,66,77,15,"Z TITLE",9,0) ui.button(121,66,77,15,"X RESUME",2,15)
- end
- if over then
-  rect(12,47,144,43,0) rectb(12,47,144,43,6)
-  local early=day<days
-  if early then
-   label("SEASON ENDED",60,51,6)
-   label("NO ROE  /  EMPTY FIELD",40,59,15)
-  else label("STAGE "..courses[option].id.." COMPLETE",49,54,6) end
-  local result="SCORE "..score..(bestTick and "   NEW BEST " or "   BEST ")..pmem(bestSlot())
-  label(result,84-2*#result,67,12)
-  if bestTick and tick-bestTick<42 then
-   local t=tick-bestTick
-   for j=0,7 do
-    local side=j%2==0 and -1 or 1
-    pix(84+side*(56+j%4+t//5),69-(j//2+1)*t//5+t*t//85,12)
-   end
-  end
-  ui.button(17,75,76,12,early and "Z RETRY" or guided and option<5 and "Z NEXT" or "Z TITLE",6,0) ui.button(95,75,56,12,"X TITLE",2,15)
  end
 
 end

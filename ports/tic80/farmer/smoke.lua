@@ -30,7 +30,10 @@ local function seasonTest()
     until frame==0
    end
   end
-  assert(over and pmem(10+s)==score) draw()
+  assert(over and pmem(10+s)==score)
+  assert(score==19*(stats.spira+stats.helix)+11*stats.extra+6*(stats.links+stats.resonance)-stats.loss)
+  assert(stats.runs==2*days)
+  draw() tick=tick+110 draw() stats.report=true draw()
  end
  -- Two links on the same endpoints with a mature Helix.
  for _,s in ipairs({3,4}) do
@@ -151,7 +154,10 @@ local function pointerTest()
    runDay()
 
   end
-  assert(over) draw() click(41,81)
+  assert(over) draw()
+  click(165,124) assert(stats.report) draw()
+  click(40,124,true) assert(not stats.report)
+  click(165,124) click(189,124)
  end
  assert(menu)
  click(74,54) click(42,67) click(72,129)
@@ -180,6 +186,19 @@ local function pointerTest()
  assert(ui.scan==0 and budget()==0 and not ui.kb)
  click(228,45) key(7) assert(sub=="help")
  key(4) key(0) assert(ui.scan>0 and ui.kb)
+ while ui.scan>0 or frame>0 do step() end
+ option=3 guided=false init() day=3 roe=0 finish()
+ assert(over and not stats.report)
+ key(4) assert(stats.report) draw()
+ key(5) assert(not stats.report and over)
+ key(4) key(4) assert(not over and day==1 and roe==8 and not guided)
+ day=days finish()
+ key(4) key(4) assert(menu)
+ guided=true option=4 init() day=days finish()
+ key(4) key(4) assert(stage==4 and sub=="lesson")
+ guided=false option=4 init() roe=0 finish()
+ click(122,125) click(203,124) assert(not over and day==1)
+ day=days finish() click(30,125) assert(menu)
 end
 
 
@@ -195,7 +214,7 @@ local function endTest()
  frame=72
  repeat tick=tick+1 progress() until frame==0
  assert(over and day==7 and #L==0 and score==182 and pmem(12)==182 and pmem(2)==3)
- draw() ui.continueSeason()
+ draw() ui.resultAction(false) draw() ui.resultAction(false)
  assert(not over and day==1 and option==3 and roe==8)
  roe=0 score=7 finish()
  assert(over and pmem(12)==182)
@@ -353,8 +372,26 @@ local function bestTest()
  end
 end
 
+local function reportTest()
+ option=5 guided=true init() day=days run=2 weather[day]=4
+ local function plant(i,t,e,n)
+  local o=fresh(i,t)
+  o.e=e o.age=nights[t] o.n=n or 0 o.re=n==2
+  advance(o) L[#L+1]=o
+ end
+ plant(5,2,16) plant(1,3,3) plant(4,1,9) plant(7,4,10)
+ plant(0,3,19,2) plant(10,4,32,2)
+ pending={{4,6,value=12},{4,6,value=6}}
+ frame=72
+ repeat progress() until frame==0
+ assert(over and score==21 and stats.loss==8 and stats.resonance==1)
+ assert(stats.saved==8 and stats.extra==1 and stats.bonus==1 and stats.roe==1)
+ stats.report=true draw()
+ init() assert(stats.saved==0 and stats.extra==0 and stats.bonus==0)
+end
+
 function TIC()
- local ok,msg=pcall(function() seasonTest() pointerTest() endTest() demandTest() lessonTest() for i=1,4 do shieldFade(i) end recoveryTest() bestTest() end)
+ local ok,msg=pcall(function() seasonTest() pointerTest() endTest() demandTest() lessonTest() for i=1,4 do shieldFade(i) end recoveryTest() bestTest() reportTest() end)
  trace(ok and "PASS_FARMER" or tostring(msg))
  exit()
 end
