@@ -118,7 +118,12 @@ local function pointerTest()
   if s<2 then
    click(185,46) assert(not ui.seed)
   else
-   click(200,73) click(28,39,true)
+   click(200,73)
+   for i=0,5 do
+    tick=ui.selectedAt+i*60 draw()
+    assert(pix(199+7*(i%5),83)==clr[3])
+   end
+   click(28,39,true)
    assert(not ui.seed and #L==0)
    click(200,73) click(28,39) click(28,39) click(68,39)
    assert(#L==2 and roe==courses[option].roe-4)
