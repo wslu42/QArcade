@@ -254,6 +254,8 @@ local function inject()
 end
 
 local function dusk()
+ -- Rebuild the shield before its fade-in, after both deliveries and Reclaim.
+ surface=nil
  paidP,paidR,ship=0,0,{}
  for _,o in ipairs(L) do
  local v=reward(o)
@@ -287,7 +289,7 @@ local function midnight()
  for j,p in ipairs(pending) do
  p.loss=interference(p) p.start=180+(j-1)*29 p.paid=0
  end
- storm={} surface=nil
+ storm={}
  for i=0,N-1 do storm[i]=shield(i) end
  for _,o in ipairs(L) do
  o.loss=nightLoss(o,weather[day],storm[o.a])
@@ -319,6 +321,11 @@ local function seasonEnds()
  end
  return true
 end
+-- Keep the legacy save ID and all five existing records in Guided Tour.
+local function bestSlot()
+ return (guided and 10 or 15)+option-1
+end
+local bestTick
 local function finish()
  links={} pending={} bell=nil
  for i=#L,1,-1 do
@@ -330,7 +337,12 @@ local function finish()
  frame=0
  if seasonEnds() then
   over=true
-  pmem(10+stage,math.max(score,pmem(10+stage)))
+  local slot=bestSlot()
+  bestTick=nil
+  if score>pmem(slot) then
+   pmem(slot,score)
+   bestTick=tick
+  end
   if guided and day==days then pmem(2,math.max(pmem(2),math.min(5,option+1))) end
   return
  end
@@ -809,7 +821,7 @@ local function showMenu()
  if option>=4 then flower(2,4,219,58) end
  txt(option<3 and "3Q  4 LAYERS" or "4Q  5 LAYERS",175,74,15)
  txt("H"..c.h.."  X"..c.x.."  "..c.roe.."R",175,86,6)
- txt("BEST "..pmem(9+option),175,101,12)
+ txt("BEST "..pmem(bestSlot()),175,101,12)
  txt(ui.kb and "KB ON" or "Z+X ENABLE KB",175,109,ui.kb and 6 or 5)
  txt(guided and "NEXT STAGE" or "SINGLE STAGE",175,118,5)
 end
@@ -1714,7 +1726,15 @@ local function draw()
    label("SEASON ENDED",60,51,6)
    label("NO ROE  /  EMPTY FIELD",40,59,15)
   else label("STAGE "..courses[option].id.." COMPLETE",49,54,6) end
-  label("SCORE "..score.."   BEST "..pmem(10+stage),32,67,12)
+  local result="SCORE "..score..(bestTick and "   NEW BEST " or "   BEST ")..pmem(bestSlot())
+  label(result,84-2*#result,67,12)
+  if bestTick and tick-bestTick<42 then
+   local t=tick-bestTick
+   for j=0,7 do
+    local side=j%2==0 and -1 or 1
+    pix(84+side*(56+j%4+t//5),69-(j//2+1)*t//5+t*t//85,12)
+   end
+  end
   ui.button(17,75,76,12,early and "Z RETRY" or guided and option<5 and "Z NEXT" or "Z TITLE",6,0) ui.button(95,75,56,12,"X TITLE",2,15)
  end
 
