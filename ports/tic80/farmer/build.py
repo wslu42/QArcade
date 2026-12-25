@@ -18,8 +18,8 @@ def build(smoke=False):
         code += "\n" + (HERE / "smoke.lua").read_text(encoding="utf-8")
     cart = chunk(17, b"") + chunk(1, tiles)
     data = code.encode()
-    # TIC-80 joins code banks in descending order. Keep the release single-bank.
-    if smoke and len(data) >= 65536:
+    # TIC-80 joins code banks in descending order. Split on a complete line.
+    if len(data) >= 65536:
         cut = data.rindex(b"\n", 0, 60000) + 1
         cart += chunk(5 | (1 << 5), data[:cut])
         data = data[cut:]
