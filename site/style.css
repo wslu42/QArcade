@@ -93,3 +93,13 @@ article{padding:16px}dialog{padding:10px}dialog h2{font-size:14px}
   .switcher button:not([data-slide]){font-size:17px}
 }
 @media(prefers-reduced-motion:reduce){.reel{transition:none}}
+
+#featureFarmer h1{text-shadow:0 5px #249994,0 10px #174164}
+#featureFarmer strong{color:var(--mint)}
+@media(max-width:520px){
+  .switcher{display:grid;grid-template-columns:repeat(4,1fr)}
+  .switcher button{padding:8px 0;letter-spacing:0;white-space:nowrap}
+  #back,#rotation,#forward{grid-row:2}
+  #rotation{grid-column:2/4}
+  #forward{grid-column:4}
+}

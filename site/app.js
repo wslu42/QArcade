@@ -184,6 +184,7 @@ featured.addEventListener('focusin',schedule)
 featured.addEventListener('focusout',()=>setTimeout(schedule,0))
 document.addEventListener('visibilitychange',schedule)
 window.onhashchange=()=>{route();schedule()}
+illustrate($('#featureFarmer canvas'),'farmSky')
 minerArt($('#feature4 canvas'),true)
 minerArt($('#feature3 canvas'),false)
 illustrate($('#sky'),'sky')
