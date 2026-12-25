@@ -258,8 +258,103 @@ local function lessonTest()
  end
 end
 
+-- Exercise the previous night's cached geometry through the next dusk.
+local function shieldFade(test,capture)
+ guided=false option=5 math.randomseed(42) ui.start()
+ day=6 weather[6]=0 weather[7]=4
+ local function add(i,t,e)
+  local o=fresh(i,t) L[#L+1]=o o.e=e o.age=nights[t] advance(o)
+ end
+ if test~=2 then add(5,2,16) end
+ if test==4 then add(7,2,16) end
+ for _,i in ipairs({0,1,3,4,6,9,11,12,14}) do add(i,i%2==0 and 4 or 3,14) end
+ dusk() midnight() frame=260 draw()
+ local old=surface
+ if capture then capture(0) end
+ finish()
+ if test==1 or test==4 then
+  sel=5 ui.confirmReclaim() assert(at(5).out)
+ else
+  assert(ui.plant(test==2 and 5 or 7,2))
+ end
+ pin(at(0),0) measure()
+ repeat progress() until frame==0
+ local grow=test==2 and 5 or test==3 and 7
+ if grow then
+  pin(at(grow),0) pin(at(14),1) wire(0,1)
+  for seed=1,100 do
+   math.randomseed(seed) measure()
+   if counts[grow]==8 then break end
+   hb=hb+1
+  end
+  assert(counts[grow]==8)
+ else pin(at(14),0) measure() end
+ local cache
+ while frame<282 do
+  progress() tick=tick+1
+  if frame>=73 and (capture or frame>=142 and frame<=164) then
+   draw()
+   if frame>=142 then
+    if not cache then cache=surface end
+    assert(surface~=old and surface==cache,"stale shield or rebuild during fade")
+    for i=0,15 do
+     local x,y=point(i)
+     local a=test==3 and 4 or test==2 and 2 or 0
+     local b=test==3 and 2 or test==4 and 4 or 0
+     local v=math.max(near(i,5) and a or 0,near(i,7) and b or 0)
+     local visible=v>0 or i==5 and a>0 or i==7 and b>0
+     assert((surface.map[(y-8)*256+x] or false)==visible,"wrong shield footprint")
+     if frame>=163 then assert(storm[i]==v) end
+    end
+   end
+   if capture then capture(frame) end
+  end
+ end
+end
+
+-- A zero-Roe farm with two mature AXON can restart its PRIME supply.
+local function recoveryTest()
+ guided=false option=5 init() day=11 score=296 roe=0
+ for _,i in ipairs({7,9}) do
+  local o=fresh(i,2)
+  o.e=16 o.age=3 advance(o) L[#L+1]=o
+ end
+ assert(not seasonEnds())
+ for _,i in ipairs({7,9}) do sel=i ui.confirmReclaim() end
+ assert(roe==2 and not ui.plant(7,4) and ui.plant(0,4))
+ assert(roe==0 and not seasonEnds())
+ finish()
+ assert(not over and #L==1 and at(0).t==4 and score==296)
+end
+
+local function bestTest()
+ mem={}
+ for i=1,5 do
+  option=i guided=true
+  pmem(9+i,100+i)
+  assert(pmem(bestSlot())==100+i)
+  guided=false
+  assert(pmem(bestSlot())==0)
+  init() day=days score=10+i finish()
+  assert(bestTick and pmem(14+i)==10+i) draw()
+  init() day=days score=10+i finish()
+  assert(not bestTick)
+  guided=true init() day=days score=20 finish()
+  assert(not bestTick and pmem(bestSlot())==100+i)
+ end
+ option=4 guided=false init() day=7 roe=0 score=182 finish()
+ assert(over and bestTick and pmem(18)==182 and pmem(13)==104)
+ guided=true init() day=days score=372 finish()
+ assert(bestTick and pmem(13)==372 and pmem(18)==182)
+ BOOT()
+ for i=1,5 do
+  option=i guided=true assert(pmem(bestSlot())==(i==4 and 372 or 100+i))
+  guided=false assert(pmem(bestSlot())==(i==4 and 182 or 10+i))
+ end
+end
+
 function TIC()
- local ok,msg=pcall(function() seasonTest() pointerTest() endTest() demandTest() lessonTest() end)
+ local ok,msg=pcall(function() seasonTest() pointerTest() endTest() demandTest() lessonTest() for i=1,4 do shieldFade(i) end recoveryTest() bestTest() end)
  trace(ok and "PASS_FARMER" or tostring(msg))
  exit()
 end
