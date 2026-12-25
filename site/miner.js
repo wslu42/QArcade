@@ -7,7 +7,8 @@ const mineTiles=[
   ["0000000001110000","000000011d761000","0000011633665100","0000173333151000","00017d31d3100000","0016dd3336100000","0016d51d66310000","01765101d3331000","01d510001d333100","0165100001d33310","01710000001d3361","016100000001d661","0110000000001110","0000000000000000","0000000000000000","0000000000000000"],
   ["0000000000000000","0000000111110000","00000116766d1110","000016d333337661","00017dd31d336651","00176d5133315510","0176d51d66610000","01d55101d3310000","17510001d3310000","16100001d3310000","11000001d3310000","00000001d3310000","00000001d3310000","00000001d3310000","0000000166610000","0000000011100000"]
 ]
-function minerArt(canvas,four){
+function galleryArt(canvas,game){
+  const four=game==='miner4',mine=game!=='farmer'
   const c=canvas.getContext('2d'),w=canvas.width,h=canvas.height
   const palette=['000000','1d2b53','7e2553',four?'29adff':'ff77a8','ab5236','5f574f','c2c3c7','fff1e8','ff004d','ffa300','ffec27','00e436','29adff','83769c','ff77a8','ffccaa']
   function box(x,y,a,b,color){
@@ -20,53 +21,78 @@ function minerArt(canvas,four){
       if(n!=='0')box(x+scale*(flip?row.length-1-i:i),y+scale*j,scale,scale,'#'+palette[parseInt(n,16)])
     }))
   }
-  const g=c.createRadialGradient(270,84,2,270,84,160)
-  g.addColorStop(0,four?'#8239a2':'#166f9a')
-  g.addColorStop(.6,four?'#321958':'#142958')
-  g.addColorStop(1,'#120f24')
+  const teal='#80ffe2',gold='#ffce83',ice='#ebfafa',tone=four?gold:teal
+  let seed=17
+  function rand(){seed=seed*16807%2147483647;return seed/2147483647}
+  const g=c.createRadialGradient(567,155,4,567,155,308)
+  ;[mine?(four?'#be7d86':'#49a7b5'):'#ffac88',mine?(four?'#593565':'#224670'):'#685297',mine?'#13162f':'#133052','#11122a'].forEach((v,i)=>g.addColorStop([0,.33,.75,1][i],v))
   box(0,0,w,h,g)
-  for(let i=0;i<34;i++){
-    const x=i*13,y=9+(i*37)%25
-    for(let j=0;j<y;j++)box(x+j*.23,j,Math.max(1,15-j*.46),1,'#16132f')
-    const height=(i*73)%41
-    for(let j=0;j<height;j++)box(x+j*.22,112-j,17-j*.43,1,'#21183c')
-  }
-  for(let x=0;x<w;x++){
-    const y=7+Math.sin(x*.07)*3+Math.cos(x*.31)*2
-    box(x,0,1,y,'#0d0c20')
-    const floor=104+6*Math.sin(x*.07)+3*Math.cos(x*.21)
-    box(x,floor,1,48,'#100d21')
-    box(x,floor,1,4,four?'#a361b9':'#667dcd')
-    box(x,floor+4,1,4+(x*19%9),'#452958')
-  }
-  for(let i=1;i<194;i++){
-    const x=i*97%384,y=i*i*47%138
-    box(x,y,1,1,i%3?'#fff5dc62':'#a26ce5')
-    if(i%17===0){
-      box(x-1,y,3,1,'#ffeea1')
-      box(x,y-2,1,5,'#ffeea1')
+  for(let i=0;i<380;i++)box(rand()*w,rand()*h,1,1,rand()>.9?ice:'#ffffff66')
+  if(!mine){
+    for(let x=0;x<w;x++){
+      let y=44+16*Math.sin(x/80)+10*Math.cos(x/37)
+      for(let j=0;j<32;j++)box(x,y-j,1,1,'rgba(70,246,207,'+(.38*(1-j/32)**3)+')')
     }
+    for(let y=-26;y<=26;y++){let r=Math.floor(Math.sqrt(676-y*y));box(639-r,65+y,2*r,1,y<-8?'#ffeab4':y<8?'#ffa58c':'#d37992')}
+    for(let j=-50;j<=50;j++)box(639+j,65-j*.28,1,1,ice)
   }
-  if(four){
-    for(let i=0;i<108;i++){
-      const y=44+26*((i-54)/54)**2
-      for(const j of [-1,1])box(208+i,y+j*3*Math.sin(i*.25),2,1,j>0?'#ffad26':'#fff080')
+  for(let z=0;z<4;z++){
+    let n=0
+    for(let x=0;x<w;x++){
+      n=n*.96+rand()*3-1.5
+      let y=Math.floor(151+z*33+17*Math.sin(x/51+z*7)+9*Math.sin(x/18+z)+n)
+      let color=['#29245155','#21214199','#171831','#0e1128'][z]
+      box(x,y,1,h,color)
+      if(mine){
+        let t=25-z*14+Math.abs(x-560)*.32+13*Math.sin(x/38+z*2)+n+Math.abs(20-x%40)*.8
+        box(x,0,1,t,color)
+      }
+    }}
+  for(let i=0;i<65;i++)box(390+rand()*340,80+rand()*134,2,1,tone)
+  function pad(x,y){box(x-27,y,54,5,'#101129');box(x-19,y,38,1,tone);box(x-23,y+5,46,8,'#111425')}
+  if(mine){
+
+    // Bell ore (sprite 3) and same-row path samples from the Miner cartridges.
+    const crystal=mineTiles[2]
+    const pathX=[55,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59]
+    const pathY=[55,22,20,19,17,16,15,14,14,13,12,12,11,11,11,11,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,11,11,11,11,12,12,13,14,14,15,16,17,19,20,22]
+    const wave=[2,1,1,1,0,0,0,0,0,1,1,1,2,3,3,3,4,4,4,4,4,3,3,3]
+    const outward=[10,10,10,10,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4]
+    const inward=[7,7,7,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9]
+    // Addresses 0 and 3 differ by two bits in both Gray-code layouts.
+    const width=four?60:64,base=560-width,y=154,t=7
+    const dot=(x,v,k)=>box(base+2*x,y+2*v,2,2,'#'+palette[k])
+    for(let side=0;side<2;side++){
+      const x=side*width
+      pad(base+2*x,y+2)
+      crystal.forEach((row,j)=>[...row].forEach((n,i)=>{if(n!=='0')dot(x+(side?23-i:i)-12,j-22,parseInt(n,16))}))
     }
-    tile(2,181,61,2)
-    tile(2,288,57,2,true)
-    tile(0,226,31,3)
-    tile(1,334,73,2)
-    tile(4,287,8,3)
+    for(let i=1;i<=(four?width-9:pathX[0]);i++){
+      if(four){
+        const x=i+4,h=Math.round(-22+12*((x-width/2)/(width/2-5))**4)
+        const m=i-Math.floor((width-9)/2),d=Math.round(1.65*Math.sin(m*.32-t*Math.PI/12))
+        dot(x,h-d,(m+t+48)%24<4?10:4)
+        dot(x,h+d,(m-t+48)%24<3?7:9)
+      }else{
+        const x=pathX[i],h=pathY[i]-32,p=(i-t+24)%24,d=wave[p]-2
+        dot(x,h-d,outward[(i+t)%24])
+        dot(x,h+d,inward[p])
+      }
+    }
+    for(const [x,v,k] of [[439,191,0],[four?560:592,221,1],[four?680:656,191,0]]){
+      pad(x,v);tile(k,x-12,v-22,1)
+    }
+    tile(four?4:5,544,47,2)
   }else{
-    tile(0,186,68,2)
-    tile(1,243,36,3,true)
-    tile(3,322,59,2)
-    tile(5,287,14,3)
-  }
-  for(let x=0;x<w;x++){
-    const y=116+8*Math.cos(x*.08)+3*Math.sin(x*.23)
-    box(x,y,1,40,'#100e21')
-    box(x,y,1,2,'#493260')
-    if(x%15<3)box(x,y+6,1,x%3*4+3,'#312345')
+    for(const [x,y,hgt] of [[422,184,25],[492,204,43],[560,171,55],[626,205,43],[689,184,25]]){
+      pad(x,y)
+      for(let i=0;i<hgt;i++){
+        let d=Math.sin(i/5)*7
+        box(x+d,y-i,2,1,x===560?gold:ice)
+        if(x===560){box(x-d,y-i,2,1,'#ff9148');if(i%6===0)box(x-Math.abs(d),y-i,Math.abs(d)*2,1,gold)}
+      }
+      for(let j=-8;j<=8;j++){let r=9-Math.abs(j);box(x-j,y-hgt-j,1,1,teal);box(x+j,y-hgt-j,1,1,teal);box(x+j,y-hgt-Math.floor(r*r/18),1,Math.ceil(r*r/9),x===560?gold:ice)}
+    }
+    for(let i=0;i<134;i++)for(let j of [-1,1])box(492+i,161-7*Math.sin(i/43)+j*3*Math.cos(i/5),1,1,j>0?teal:ice)
   }
 }
