@@ -85,6 +85,9 @@ local function pointerTest()
    end
    assert(seen[layers+1] and frame==1)
    while frame>0 do step() end
+   while sub=="lesson" do
+    draw() click(190,120)
+   end
    if r==1 and day==1 then
     click(204,33) click(181,49) assert(not ui.seed)
     click(182,31)
@@ -112,7 +115,9 @@ local function pointerTest()
   click(229,107,true) assert(#gates[1]==0)
   click(177,45) click(229,107)
   click(210,45) click(229,97) click(201,97)
-  click(228,45) click(215,97)
+  click(228,45) assert(ui.kb and not ui.tool)
+  click(228,45) assert(not ui.kb)
+  click(215,97,true)
   assert(#gates[2]==0 and #gates[1]==1)
   click(203,29) draw()
   if s<2 then
@@ -124,7 +129,9 @@ local function pointerTest()
     assert(pix(199+7*(i%5),83)==clr[3])
    end
    click(28,39,true)
-   assert(not ui.seed and #L==0)
+   assert(not ui.seed and #L==0 and sub=="place")
+   click(28,39,true) assert(sub=="grid")
+   click(203,29)
    click(200,73) click(28,39) click(28,39) click(68,39)
    assert(#L==2 and roe==courses[option].roe-4)
    click(68,39,true) click(191,121)
@@ -134,7 +141,8 @@ local function pointerTest()
     click(222,30) click(107,39)
     mx=151 step() assert(sel==3 and ui.pin)
     click(201,129) assert(sub=="reclaim")
-    click(186,62) assert(at(3).out)
+    click(186,62,true) assert(sub=="field" and not at(3).out)
+    click(201,129) click(186,62) assert(at(3).out)
    end
   end
   click(182,31)
@@ -149,14 +157,29 @@ local function pointerTest()
  click(74,54) click(42,67) click(72,129)
  assert(not guided and sub=="grid")
  click(158,18) assert(sub=="grid")
+ click(158,18,true) assert(sub=="quit")
+ click(158,18,true) assert(sub=="grid")
+ click(203,29) click(181,30) click(158,18,true) assert(sub=="place")
+ click(158,18,true) assert(sub=="grid")
+ click(28,39,true) assert(sub=="grid")
+ click(225,31) click(221,129) click(10,10,true) assert(sub=="field")
+ click(10,10,true) assert(sub=="grid")
  click(225,31) click(221,129) assert(sub=="help") click(47,122) click(75,72)
  assert(menu)
+ key(4) assert(menu and not ui.kb)
+ click(182,111) assert(not ui.kb)
+ keys[4]=true keys[5]=true step() step()
+ keys[5]=false step() keys[4]=false step()
+ assert(ui.kb and menu)
  key(4) key(4)
  assert(budget()==1)
  keys[5]=true step() key(2) keys[5]=false step()
  assert(gates[2][1].r==1)
  key(1) assert(#gates[1]==0 and #gates[2]==0)
- key(7) assert(ui.scan>0)
+ click(228,45) key(0) key(4)
+ assert(ui.scan==0 and budget()==0 and not ui.kb)
+ click(228,45) key(7) assert(sub=="help")
+ key(4) key(0) assert(ui.scan>0 and ui.kb)
 end
 
 
@@ -201,8 +224,42 @@ local function demandTest()
  end
 end
 
+local function lessonTest()
+ guided=true
+ for s=0,4 do
+  option=s+1 ui.start()
+  assert(sub=="lesson" and tour.page==1)
+  for j=1,3 do tour.page=j draw() end
+  if s==3 then assert(weather[1]==3 and weather[2]==2) end
+  if s==2 then L={fresh(7,4)} end
+  if s==3 then L={fresh(7,2),fresh(6,3)} L[1].sent=16 end
+  if s==4 then
+   L={fresh(1,3),fresh(3,1),fresh(5,1)}
+   day=5 L[1].age=4 L[1].e=19 advance(L[1])
+  else run=2 end
+  remap() tour.begin()
+  assert(tour.page==2)
+  if s==1 then
+   assert(addr[4]==0 and addr[3]==5)
+   day=2 run=1 remap() tour.begin()
+   assert(addr[4]==1 and addr[3]==2)
+  elseif s==2 then assert(addr[8]==1)
+  elseif s==3 then assert(addr[7]==1)
+  elseif s==4 then
+   tour.nav(false)
+   assert(tour.page==3 and addr[6]==0 and addr[4]==3)
+   tour.nav(false) tour.begin() assert(sub=="grid")
+  end
+  local seen={}
+  for _,id in ipairs(addr) do assert(not seen[id]) seen[id]=true end
+  guided=false ui.start() assert(sub=="grid")
+  run=2 tour.begin() assert(sub=="grid" and tour.done==0)
+  guided=true
+ end
+end
+
 function TIC()
- local ok,msg=pcall(function() seasonTest() pointerTest() endTest() demandTest() end)
+ local ok,msg=pcall(function() seasonTest() pointerTest() endTest() demandTest() lessonTest() end)
  trace(ok and "PASS_FARMER" or tostring(msg))
  exit()
 end

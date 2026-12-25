@@ -6,7 +6,7 @@
 
 [Play online](https://wslu42.github.io/QArcade/play/farmer/) · [Download the cartridge](../../../play/farmer/cart.tic)
 
-Click the player. Choose Guided Tour or Free Play with left/right, a stage with up/down and confirm with Z. Guided Tour starts at any selected stage, shows a lesson and offers the next stage after the final night. Free Play returns to the title. There is no score gate. The cartridge uses separate local best scores for each stage.
+Click the player. Keyboard controls start off. Hold Z and X together on the title to enable them. Release both before choosing a stage. Click KB in CIRC to toggle. Choose Guided Tour or Free Play with left/right, a stage with up/down and confirm with Z. Guided Tour starts at any selected stage, shows three illustrated lessons as you play and offers the next stage after the final night. Free Play returns to the title. There is no score gate. The cartridge uses separate local best scores for each stage.
 
 | Stage | Days | Daily H / X | Lesson |
 | --- | ---: | --- | --- |
@@ -16,12 +16,14 @@ Click the player. Choose Guided Tour or Free Play with left/right, a stage with 
 | III | 16 | 2 / 2 | Start with 12 Roe. Five storms, five-night forecast and Axon. |
 | IV | 32 | 2 / 2 | Start with 14 Roe. Ten storms and a first-Link bonus. |
 
+Guided Tour pauses before the first three runs of stages 0–III. Stage IV waits for HELIX to age four nights, then demonstrates resonance when a mature HELIX, two SPIRA and an unused H are available before the first successful Link of the day. Free Play keeps random weather and addresses. Revisit the diagrams in INFO → GUIDE. Right-click to go back one level in PLANT or INFO, then back to CIRC. Outside the composer and pods, right-click in CIRC to return to the previous tab or open the exit confirmation.
+
 The first two stages use 3 qubits and 4 layers, later stages use 4 qubits and 5 layers. Each day has two runs of 16 shots. Glyphs read from high to low bit, tall for 1. Addresses change after each run.
 
 - Click through the title and lessons. In CIRC, pick a gate and click a cell. For CX, click the control then the target on the same row. Right-click cancels a pending placement. With no tool selected, right-click a gate or CX wire to delete the gate. Gold pod glyphs show possible outputs. RUN plays the circuit from bottom to top.
 - At dawn from Stage II, review the five growth stages in PLANT, choose a species and click an empty pod. The preview cycles through full-size sprites every second with their Power thresholds. Mature Power and nights stay visible. In INFO, click a pod to pin its details and click again to release. Open INFO and click GUIDE. If both Power and nights are missing, the pod alternates between them every three seconds.
-- Left/right selects a qubit. Release Z for H or X for a bit flip. Hold X, move sideways and release to add CX. Down clears the selected wire. S runs.
-- From II, press Up at dawn to plant. Pick a pod with arrows, press Z, choose a species and confirm with Z. X returns. Press A to inspect and S from inspection to read the guide. Left/right turns pages. Z returns. X opens the exit prompt.
+- Left/right selects a qubit. Release Z for H or X for a bit flip. Hold X, move sideways and release to add CX. Down clears the selected wire. Up launches the circuit.
+- From II, press S at dawn to plant. Pick a pod with arrows, press Z, choose a species and confirm with Z. X returns. Press A to inspect and S from inspection to read the guide. Left/right turns pages. Z returns. X opens the exit prompt.
 - DAY shows the current day and stage length. If no Roe and no plants remain after night settlement and replanting, the season ends early. Your score counts toward the stage best. Retry or return to the title.
 - Fill cyan Power and orange age. SPIRA needs 16 Power and two nights for 19 photons once. Helix needs 19 and four nights for 19 twice. Prime needs 32 and four nights for 4 Roe twice. Axon shields orthogonal neighbors. Inspect an Axon at dawn and confirm removal to reclaim 1 Roe if mature.
 - From I, target exactly two SPIRA addresses differing by two or more bits. Both must receive counts. Each Link pays 6 at night minus exposure at the less protected endpoint. In IV the first successful Link pays 12 before damage if a Helix is mature at delivery. The second always starts at 6.
@@ -43,7 +45,9 @@ The QDAV prototype uses original AI-assisted Lua, sprite and sky artwork and the
 
 [線上試玩](https://wslu42.github.io/QArcade/play/farmer/) · [下載卡匣](../../../play/farmer/cart.tic)
 
-點播放器後，左右選循序引導或自由試玩，上下選關，Z 確認。循序引導可從任一關開始，先看教學，最後一晚結算後可前往下一關。自由試玩結束後回首頁。無分數門檻，各關分別記錄本機最高分。
+第 0～III 關在前三次 RUN 前分頁引導。第 IV 關等 HELIX 滿四晚，再於成熟、有兩株 SPIRA 且當日尚有 H、尚未成功連線時示範共振。自由試玩保留隨機天氣與地址。從 INFO → GUIDE 可重看圖解。PLANT 與 INFO 內右鍵逐層返回，頂層回到 CIRC。在 CIRC 的電路與培養槽以外按右鍵回上個分頁，沒有上一頁時先確認是否離開。
+
+鍵盤預設關閉，首頁同時按 Z 和 X 啟用，放開兩鍵後選關。CIRC 的 KB 可切換並維持狀態。點播放器後，左右選循序引導或自由試玩，上下選關，Z 確認。循序引導可從任一關開始，依遊玩進度顯示三頁圖解，最後一晚結算後可前往下一關。自由試玩結束後回首頁。無分數門檻，各關分別記錄本機最高分。
 
 | 關卡 | 天數 | 每日 H / X | 學習內容 |
 | --- | ---: | --- | --- |
@@ -57,8 +61,8 @@ The QDAV prototype uses original AI-assisted Lua, sprite and sky artwork and the
 
 - 首頁與引導都可點選。CIRC 先選閘再點格子，CX 依序點同列的控制位與目標位。右鍵取消放置。沒有選取工具時，右鍵點閘或 CX 連線可刪除整個閘。金色地址代表可能的量測結果，按 RUN 由下往上播放電路。
 - 第 II 關起，黎明可在 PLANT 查看五個生長階段，選物種後點空槽種植。詳情每秒輪播一階原尺寸圖像與 Power 門檻，並固定顯示成熟所需 Power 和晚數。INFO 點培養槽可固定詳情，再點一次解除。點 INFO 的 GUIDE 查看指南。若同時缺少 Power 和晚數，培養槽會每三秒切換一次剩餘需求。
-- 左右選位。放開 Z 放 H，放開 X 翻轉。按住 X 左右移動後放開加入 CX。下清除該線，S 執行。
-- 第 II 關起黎明按上種植。方向鍵選槽，Z 選物種，再按 Z 確認。X 返回。A 檢視，檢視時按 S 開指南。左右翻頁，Z 返回，X 開啟離開確認。
+- 左右選位。放開 Z 放 H，放開 X 翻轉。按住 X 左右移動後放開加入 CX。下清除該線，上鍵執行。
+- 第 II 關起黎明按 S 種植。方向鍵選槽，Z 選物種，再按 Z 確認。X 返回。A 檢視，檢視時按 S 開指南。左右翻頁，Z 返回，X 開啟離開確認。
 - DAY 顯示當日與該關總天數。每晚結算及補種後，若 Roe 歸零且全場空槽，當季提前結束。分數照常列入該關最高分紀錄，可重試或回首頁。
 - 青色 Power 和橘色年齡都滿即可產出。SPIRA 需 16 點和兩晚，單採 19 光子。Helix 需 19 點和四晚，兩採各 19。Prime 需 32 點和四晚，兩次各產 4 Roe。Axon 保護上下左右。黎明檢視並確認移除成熟 Axon 可回收 1 Roe。
 - 第 I 關起，電路只指向兩個位元差至少兩位的 SPIRA 地址，且兩端都收到 Power 即建立連線。夜間每條 6 光子，依防護較弱端扣損。第 IV 關每日首條成功連線若配送時已有成熟 Helix，扣損前為 12，第二條仍為 6。
