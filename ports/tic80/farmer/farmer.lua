@@ -448,7 +448,13 @@ function ui.click(left,right,changed)
   end
   return
  end
- if right then ui.cancel() blocked=nil target=nil hq=nil return end
+ if right then
+  if ui.tab()==1 and not ui.tool then
+   local q,d=ui.cell()
+   if q and ui.owner(d,q) then ui.tool=4 ui.place(q,d) return end
+  end
+  ui.cancel() blocked=nil target=nil hq=nil return
+ end
  local i=ui.pod()
  if i and changed and not ui.pin then sel=i end
  if not left then return end
@@ -769,7 +775,7 @@ local function help()
  txt("STAGE "..c.id.."   /   "..c.name.."   /   "..c.days.." DAYS",12,10,12)
  for j,s in ipairs(lessons[page]) do txt(ui.pointer and mouseTips[page][j] or s,12,14+j*10,j==1 and 6 or 15) end
  txt("2 RUNS x 16    H"..c.h.." X"..c.x.." DAILY   ORANGE AGE  CYAN POWER",12,95,11)
- txt(ui.pointer and "GATE THEN CELL   RIGHT CLICK CANCEL   INFO PIN" or "L/R Q   Z H   X FLIP   X + L/R CX   DOWN CLEAR",12,105,6)
+ txt(ui.pointer and "GATE THEN CELL   RMB CANCEL/DELETE   INFO PIN" or "L/R Q   Z H   X FLIP   X + L/R CX   DOWN CLEAR",12,105,6)
  local lesson=sub=="lesson"
  ui.button(11,115,65,14,lesson and "X TITLE" or "X EXIT",2,15)
  if not lesson then
@@ -994,6 +1000,25 @@ end
 local function stat(y,k,v,c)
  v=tostring(v) txt(k,171,y,15) txt(v,237-4*#v,y,c)
 end
+-- Cache compact growth strips from the cartridge sprites. Keep thin stems
+-- visible by skipping transparent pixels when reducing each 24px tile.
+local mini={}
+function ui.growth(t,y)
+ for s=0,4 do
+  local n=(t-1)*6+s
+  if s==4 and tick//20%2==1 then n=n+1 end
+  if not mini[n] then
+   local tile=n//5*48+n%5*3
+   local dots={}
+   for j=0,23 do for i=0,23 do
+    local c=peek4(0x8000+64*(tile+i//8+16*(j//8))+(j%8)*8+i%8)
+    if c~=1 then dots[(j*14//24)*12+i//2]=c end
+   end end
+   mini[n]=dots
+  end
+  for k,c in pairs(mini[n]) do pix(172+13*s+k%12,y+k//12,c) end
+ end
+end
 function ui.plantList()
  local t=ui.seed
  if not t then
@@ -1003,14 +1028,14 @@ function ui.plantList()
    local hover=ui.pointer and ui.hot(170,y,68,23)
    rect(170,y,68,23,hover and 3 or 2)
    if stage>=3 or stage==2 and k~=2 or stage==1 and (k==1 or k==3) or k==1 then
-    flower(k,4,183,y+12) txt(names[k],198,y+5,clr[k])
-    txt(avail and cost[k].." ROE" or stage<2 and "PRESET" or "DAWN",198,y+14,avail and (roe>=cost[k] and 15 or 9) or 5)
+    ui.growth(k,y+8) txt(names[k],173,y+2,clr[k])
+    txt(avail and cost[k].." ROE" or stage<2 and "PRESET" or "DAWN",212,y+2,avail and (roe>=cost[k] and 15 or 9) or 5)
    else txt("LOCKED",193,y+9,5) end
   end
   return
  end
  ui.button(171,41,66,11,"< ALL SPECIES",2,15)
- flower(t,4,184,66) txt(names[t],201,59,clr[t]) txt(cost[t].." ROE",201,69,13)
+ ui.growth(t,63) txt(names[t],173,55,clr[t]) txt(cost[t].." ROE",212,55,13)
  line(172,80,235,80,2)
  stat(84,"POWER",lvl[t][4],6) stat(93,"NIGHTS",nights[t],11)
  stat(102,t==4 and "ROE" or t==2 and "SHIELD" or "PHOTON",({"19x1","2/3/4","19x2","4x2"})[t],clr[t])
