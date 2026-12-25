@@ -302,11 +302,14 @@ local function move()
  return dx,dy
 end
 local target,moved,hq,lock,blocked,untilTick
+-- Mouse and gamepad share the circuit, selected pod and modal actions.
+local ui={x=-1,y=-1,scan=0,order={1,3,4,2},tools={"H","X","CX","DEL"}}
 focus=function(s)
+ ui.cancel()
  if s=="help" then guidePage=stage+1 end
  sub=s target=nil moved=false hq=nil lock=true detail="" blocked=nil
 end
-local function depth(q,r)
+local function depthFor(q,r)
  local lo,hi=math.min(q,r or q),math.max(q,r or q)
  for d,row in ipairs(gates) do
  local ok=true
@@ -320,12 +323,202 @@ local function warn(s)
  blocked=s untilTick=tick+55
 end
 local function append(q,k,r)
- local d=depth(q,r)
+ local d=depthFor(q,r)
  local h,x=budget()
  if not d then warn("DEPTH FULL")
  elseif k=="H" and h>=hb or k=="X" and x>=xb then warn("GATE LIMIT")
  else gate(d,q,k,r) prob() blocked=nil end
 end
+function ui.hot(x,y,w,h)
+ return ui.x>=x and ui.x<x+w and ui.y>=y and ui.y<y+h
+end
+function ui.button(x,y,w,h,s,b,c)
+ rect(x,y,w,h,b)
+ txt(s,x+(w-#s*4)//2+1,y+(h-5)//2,c)
+ if ui.pointer and ui.hot(x,y,w,h) then line(x,y+h-1,x+w-1,y+h-1,15) end
+end
+function ui.cancel()
+ ui.pin=nil ui.tool=nil ui.control=nil ui.seed=nil ui.layer=nil
+end
+function ui.tab()
+ return sub=="place" and 2 or sub=="field" and 3 or 1
+end
+function ui.pod()
+ if not ui.hot(2,30,164,N//4*26) then return end
+ return 4*gr[(ui.y-30)//26+1]+gr[(ui.x-2)//41+1]
+end
+function ui.cell()
+ if not ui.hot(181+(4-Q)*14,121-layers*10,Q*14,10*layers) then return end
+ return 3-(ui.x-181)//14,1+(120-ui.y)//10
+end
+function ui.scanStart()
+ local h,x=budget()
+ if h>hb or x>xb then warn("GATE LIMIT") return end
+ ui.cancel() target=nil hq=nil blocked=nil
+ ui.scan=1
+end
+function ui.owner(d,q)
+ for j,g in ipairs(gates[d]) do
+  if q>=math.min(g.q,g.r or g.q) and q<=math.max(g.q,g.r or g.q) then return j end
+ end
+end
+function ui.place(q,d)
+ local t=ui.tool
+ if not t then cq=q return end
+ local j=ui.owner(d,q)
+ if t==4 then
+  if not j then warn("EMPTY CELL") return end
+  table.remove(gates[d],j)
+ else
+  if j then warn("OCCUPIED") return end
+  local h,x=budget()
+  if t==1 and h>=hb or t==2 and x>=xb then warn("GATE LIMIT") return end
+  if t==3 then
+   local u=ui.control
+   if not u then ui.control=q ui.layer=d blocked=nil return end
+   if d~=ui.layer then warn("SAME LAYER") return end
+   if u==q then warn("OTHER QUBIT") return end
+   for r=math.min(u,q),math.max(u,q) do
+    if ui.owner(d,r) then warn("WIRE BLOCKED") return end
+   end
+   gate(d,u,"C",q)
+  else gate(d,q,ui.tools[t]) end
+ end
+ prob() ui.cancel() blocked=nil
+end
+function ui.plant(i,t)
+ if stage<2 or run~=1 or (t==2 and stage<3) or at(i) then return false end
+ if roe<cost[t] then warn("NEED ROE") return false end
+ L[#L+1]=fresh(i,t) roe=roe-cost[t] blocked=nil
+ return true
+end
+function ui.start()
+ init() focus(guided and "lesson" or "grid")
+end
+function ui.confirmReclaim()
+ local o=at(sel)
+ if run==1 and o and o.t==2 and not o.out then
+  if o.s==4 then roe=roe+1 end
+  o.out=true
+ end
+ focus("field")
+end
+function ui.click(left,right,changed)
+ local hot=ui.hot
+ if menu then
+  if left then
+   if hot(6,48,155,14) then guided=not guided
+   elseif hot(6,64,155,60) then option=1+(ui.y-64)//12
+   elseif hot(6,124,155,12) then ui.start() end
+  end
+  return
+ end
+ if over then
+  if right or hot(95,75,56,13) and left then menu=true
+  elseif left and hot(17,75,76,13) then
+   if guided and option<5 then option=option+1 ui.start() else menu=true end
+  end
+  return
+ end
+ if sub=="lesson" or sub=="help" then
+  if right or left and hot(157,115,70,15) then focus("grid")
+  elseif left and hot(11,115,65,15) then
+   if sub=="lesson" then menu=true else focus("quit") end
+  elseif sub=="help" and left and hot(77,115,79,15) then
+   guidePage=(guidePage-1+(ui.x<116 and -1 or 1))%(stage+1)+1
+  end
+  return
+ end
+ if sub=="quit" then
+  if right or left and hot(121,66,77,15) then focus("grid")
+  elseif left and hot(42,66,77,15) then menu=true end
+  return
+ end
+ if sub=="reclaim" then
+  if right or left and hot(204,57,35,19) then focus("field")
+  elseif left and hot(170,57,33,19) then ui.confirmReclaim() end
+  return
+ end
+ if sub=="seed" then
+  if right then focus("place")
+  elseif left and hot(170,21,68,40) then
+   local t=1+(ui.y-21)//10
+   if (stage>=3 or t~=2) and ui.plant(sel,t) then focus("place") end
+  end
+  return
+ end
+ if right then ui.cancel() blocked=nil target=nil hq=nil return end
+ local i=ui.pod()
+ if i and changed and not ui.pin then sel=i end
+ if not left then return end
+ if hot(151,10,16,16) then focus("help") return end
+ if hot(168,26,72,12) then
+  focus(({"grid","place","field"})[1+(ui.x-168)//24]) return
+ end
+ local tab=ui.tab()
+ if i then
+  if tab==3 then ui.pin=not ui.pin or sel~=i end
+  sel=i
+  if tab==2 and ui.seed then
+   if at(i) then warn("OCCUPIED")
+   elseif ui.plant(i,ui.seed) and roe<cost[ui.seed] then ui.cancel() end
+  end
+  return
+ end
+ if tab==1 then
+  if hot(170,40,68,13) then
+   local t=1+(ui.x-170)//17
+   local old=ui.tool
+   ui.cancel() blocked=nil
+   if t~=old then ui.tool=t end
+  elseif hot(170,122,69,14) then
+   if ui.tool then ui.cancel() blocked=nil else ui.scanStart() end
+  else
+   local q,d=ui.cell()
+   if q then ui.place(q,d) end
+  end
+ elseif tab==2 then
+  if ui.seed then
+   if hot(170,40,68,13) then ui.cancel() blocked=nil end
+  elseif hot(170,40,68,96) then
+   local t=ui.order[1+(ui.y-40)//24]
+   if stage<2 or run~=1 then warn(stage<2 and "PREPLANTED" or "DAWN ONLY")
+   elseif stage==2 and t==2 then warn("STAGE III")
+   else ui.seed=t blocked=nil end
+  end
+ elseif hot(170,122,68,14) then
+  local o=at(sel)
+  if o and not o.out and o.t==2 and run==1 then focus("reclaim")
+  elseif not o and stage>=2 and run==1 then focus("place")
+  elseif not o or o.out then focus("help") end
+ end
+end
+function ui.poll()
+ local x,y,l,m,r=mouse()
+ local left,right=l and not ui.l,r and not ui.r
+ local changed=x~=ui.x or y~=ui.y
+ ui.x,ui.y,ui.l,ui.r=x,y,l,r
+ if ui.scan>0 then
+  ui.scan=ui.scan+1
+  if ui.scan>layers*6+4 then
+   ui.scan=0 measure() sub="field"
+  end
+  return true
+ end
+ if not menu and not over and frame>0 then return false end
+ for i=0,7 do
+  if btn(i) or target or hq then
+   if ui.pointer then ui.cancel() end
+   ui.pointer=false return false
+  end
+ end
+ if left or right or changed then
+  ui.pointer=true ui.click(left,right,changed)
+  return left or right
+ end
+ return false
+end
+
 local function compose()
  local z,x=btn(4),btn(5)
  if z and x then focus("grid") return end
@@ -346,20 +539,20 @@ local function compose()
  end
  if hq and not z then if not x then append(hq,"H") end hq=nil end
  if not x and not z and btnp(7) then
- hq=nil blocked=nil measure()
- if frame>0 then sub="field" else warn(detail) end
+ ui.scanStart()
  elseif not x and btnp(1) then
  for d=1,layers do gate(d,cq,nil) end
  prob() blocked=nil
  end
 end
 local function input()
+ if ui.poll() then return end
  local dx,dy=move()
  local a,b,x,y=btnp(4),btnp(5),btnp(6),btnp(7)
  if menu then
   if dy~=0 then option=(option-1+dy)%5+1 end
   if dx~=0 then guided=not guided end
-  if a then init() focus(guided and "lesson" or "grid") end
+  if a then ui.start() end
   return
  end
  if over then
@@ -388,12 +581,11 @@ local function input()
   return
  end
  if sub=="reclaim" then
- if b then focus("field") elseif a then local o=at(sel) if o.s==4 then roe=roe+1 end o.out=true focus("field") end return end
+ if b then focus("field") elseif a then ui.confirmReclaim() end return end
  if sub=="seed" then
  repeat kind=(kind-1+dx+dy)%4+1 until stage~=2 or kind~=2
  if b then focus("place") elseif x or y then focus("grid") elseif a and roe>=cost[kind] then
- L[#L+1]={a=sel,t=kind,s=0,age=0,n=0,e=0}
- roe=roe-cost[kind] focus("place")
+ ui.plant(sel,kind) focus("place")
  end return end
  local i,j=xy(sel)
  sel=4*gr[(j+dy)%(N//4)+1]+gr[(i+dx)%4+1]
@@ -493,15 +685,15 @@ local function showMenu()
  txt("Q D A V    /    F I E L D   L A B",14,2,6)
  print("QUANTUM FARMER",17,35,15,true,2,true)
  local c=courses[option]
- txt("<  "..(guided and "GUIDED TOUR" or "FREE PLAY  ").."  >",48,52,12)
+ ui.button(6,48,155,13,guided and "<  GUIDED TOUR  >" or "<  FREE PLAY  >",2,12)
  for j,v in ipairs(courses) do
   local y=55+j*12
-  if option==j then rect(6,y-3,155,11,3) end
+  rect(6,y-3,155,11,option==j and 3 or ui.pointer and ui.hot(6,y-3,155,12) and 2 or 1)
   txt(v.id,11,y,option==j and 12 or 5)
   txt(v.name,32,y,option==j and 15 or 6)
   txt(v.days.." DAYS",127,y,15)
  end
- txt("UP/DOWN STAGE   Z START",31,126,15)
+ ui.button(6,124,155,12,"Z   START   >",6,0)
  txt("STAGE "..c.id,178,8,6)
  flower(1,4,186,33)
  if option>=2 then flower(3,4,219,33) end
@@ -514,34 +706,7 @@ local function showMenu()
 end
 
 local label=txt
-local function grid()
- local h,x=budget()
- local active=sub=="grid" and frame==0
- label("RUN "..run,171,87,6) label("16",171,96) label("SHOTS",171,103,5)
- label("H "..h.."/"..(frame>0 and hb+h or hb),171,115,6)
- label("X "..x.."/"..(frame>0 and xb+x or xb),171,124,8)
- local function col(q)return 232-8*q end
- local function cy(d)return 126-8*d end
- local function plus(x,y,c)
- circb(x,y,3,c) line(x-2,y,x+2,y,c) line(x,y-2,x,y+2,c)
- end
- local function cx(q,r,d,c)
- local x,u,y=col(q),col(r),cy(d)
- line(x,y,u,y,c) circ(x,y,1,c) plus(u,y,c)
- end
- for d=1,layers do local y=cy(d)
- label(d,198,y-2,5)
- for i=4-Q,3 do rect(205+8*i,y-3,7,7,i%2==0 and 2 or 3) end
- for _,g in ipairs(gates[d]) do local x=col(g.q)
- if g.r then cx(g.q,g.r,d,6)
- elseif g.k=="H" then rect(x-3,y-3,7,7,6) label("H",x-1,y-2,0)
- else plus(x,y,6) end end end
- for i=4-Q,3 do label("Q"..(3-i),202+9*i,128,active and i==3-cq and 12 or 15) end
- if active then
- local a=col(cq) pix(a,123,12) line(a-1,124,a+1,124,12) line(a-2,125,a+2,125,12) pix(a,126,12)
- if target and target~=cq then local d=depth(cq,target)
- if d then cx(cq,target,d,12) else label("FULL",172,104,10) end end end
-end
+
 local stages={"SEED","SPROUT","BRANCH","BLOOM","MATURE"}
 local function glyph(id,x,y,c)
  for k=0,Q-1 do local on=(id>>(Q-1-k))&1==1 rect(x+2*k,y+(on and 0 or 2),1,on and 3 or 1,c) end
@@ -586,17 +751,32 @@ local lessons={
  "Budget both runs together. Keep PRIME producing.",
  "Your final night's photons count too."}
 }
+local mouseTips={
+ {[4]="Click RUN with no gates to send 16 to 000.",
+  [6]="Pick H or X, then click a cell. Start at layer 1."},
+ {[5]="For 000 + 011 place H on Q0 at layer 1.",
+  [6]="Pick CX. Click Q0 then Q1 in the second layer."},
+ {[2]="At dawn click PLANT, then choose a species.",
+  [3]="Click empty pods to plant. Right-click to cancel."},
+ {[7]="INFO: click AXON to pin it. Reclaim at dawn."},
+ {}
+}
 local function help()
  local page=sub=="help" and guidePage or stage+1
  local c=courses[page]
  panel(5,3,230,130,0) rectb(5,3,230,130,6)
  txt("STAGE "..c.id.."   /   "..c.name.."   /   "..c.days.." DAYS",12,10,12)
- for j,s in ipairs(lessons[page]) do txt(s,12,14+j*10,j==1 and 6 or 15) end
+ for j,s in ipairs(lessons[page]) do txt(ui.pointer and mouseTips[page][j] or s,12,14+j*10,j==1 and 6 or 15) end
  txt("2 RUNS x 16    H"..c.h.." X"..c.x.." DAILY   ORANGE AGE  CYAN POWER",12,95,11)
- txt("L/R Q   Z H   X FLIP   X + L/R CX   DOWN CLEAR",12,105,6)
- txt(sub=="lesson" and "Z BEGIN    X TITLE    S RUN    A FIELD" or "L/R PAGES      Z BACK      X EXIT MENU",12,119,12)
+ txt(ui.pointer and "GATE THEN CELL   RIGHT CLICK CANCEL   INFO PIN" or "L/R Q   Z H   X FLIP   X + L/R CX   DOWN CLEAR",12,105,6)
+ local lesson=sub=="lesson"
+ ui.button(11,115,65,14,lesson and "X TITLE" or "X EXIT",2,15)
+ if not lesson then
+  ui.button(78,115,37,14,"< PREV",2,6)
+  ui.button(117,115,37,14,"NEXT >",2,6)
+ end
+ ui.button(157,115,70,14,lesson and "Z BEGIN" or "Z BACK",6,0)
 end
-
 local function nightfx()
  local w=weather[day]
  clip(0,31,168,105)
@@ -749,6 +929,146 @@ local function bellPhotons()
  end end end end
 end
 
+function ui.circuit()
+ local depth=ui.scan>0 and (ui.scan-1)//6+1 or 0
+ local h,x=budget()
+ for i,s in ipairs(ui.tools) do
+  local chosen=ui.tool==i
+  ui.button(171+(i-1)*17,41,15,11,s,chosen and 6 or 2,chosen and 0 or 15)
+ end
+ txt("H "..h.."/"..hb,171,55,6) txt("X "..x.."/"..xb,216,55,8)
+ local function col(q) return 229-q*14 end
+ local function cx(q,r,y,c)
+  local u,v=col(q),col(r)
+  line(u,y,v,y,c) circ(u,y,2,c) circb(v,y,3,c) line(v,y-3,v,y+3,c)
+  line(v-3,y,v+3,y,c)
+ end
+ for q=0,Q-1 do txt("Q"..q,col(q)-3,63,not ui.pointer and cq==q and 12 or 15) end
+ line(171,123-layers*10,171,116,3)
+ for d=1,layers do
+  local y=125-d*10
+  local c=d==math.max(1,depth) and 12 or d<depth and 6 or 3
+  line(169,y,171,y-2,c) line(171,y-2,173,y,c)
+  if c==12 then line(171,y-1,171,y+3,c) end
+  txt(d,176,y-2,c==3 and 5 or c)
+  for q=0,Q-1 do
+   rect(col(q)-6,y-4,13,9,d==depth and 3 or 2)
+   pix(col(q),y,3)
+  end
+  for _,g in ipairs(gates[d]) do
+   if g.r then cx(g.q,g.r,y,6)
+   else ui.button(col(g.q)-6,y-4,13,9,g.k,g.k=="H" and 6 or 8,0) end
+  end
+  if d==depth then rectb(col(Q-1)-7,y-5,Q*14+1,11,12) end
+ end
+ if depth==0 then line(col(Q-1)-6,120,235,120,12) end
+ if not ui.pointer and depth==0 then
+  local u=col(cq)
+  line(u-2,70,u,68,12) line(u,68,u+2,70,12)
+  if target and target~=cq then
+   local d=depthFor(cq,target)
+   if d then cx(cq,target,125-10*d,12) end
+  end
+ end
+ local q,d=ui.cell()
+ if ui.control then circ(col(ui.control),125-ui.layer*10,2,12) end
+ if q and ui.tool then
+  local y=125-10*d
+  local legal=ui.tool==4 and ui.owner(d,q) or ui.tool~=4 and not ui.owner(d,q)
+  if ui.control then
+   legal=d==ui.layer and q~=ui.control
+   for r=math.min(q,ui.control),math.max(q,ui.control) do
+    if ui.owner(d,r) then legal=false end
+   end
+   if legal then cx(ui.control,q,y,6) end
+  elseif legal and ui.tool~=4 then txt(ui.tool==3 and "C" or ui.tools[ui.tool],col(q)-1,y-2,6) end
+  rectb(col(q)-6,y-4,13,9,legal and 6 or 9)
+ end
+ local msg="RUN "..run.."  16 SHOTS"
+ if ui.tool then msg=ui.control and "TARGET / CANCEL" or "RMB CANCEL"
+ elseif depth>layers then msg="MEASURE 16"
+ elseif depth>0 then msg="LAYER "..depth.." / "..layers end
+ ui.button(171,123,66,12,msg,depth>0 and 6 or 12,0)
+end
+local function stat(y,k,v,c)
+ v=tostring(v) txt(k,171,y,15) txt(v,237-4*#v,y,c)
+end
+function ui.plantList()
+ local t=ui.seed
+ if not t then
+  for j,k in ipairs(ui.order) do
+   local y=40+(j-1)*24
+   local avail=stage>=2 and run==1 and (stage>=3 or k~=2)
+   local hover=ui.pointer and ui.hot(170,y,68,23)
+   rect(170,y,68,23,hover and 3 or 2)
+   if stage>=3 or stage==2 and k~=2 or stage==1 and (k==1 or k==3) or k==1 then
+    flower(k,4,183,y+12) txt(names[k],198,y+5,clr[k])
+    txt(avail and cost[k].." ROE" or stage<2 and "PRESET" or "DAWN",198,y+14,avail and (roe>=cost[k] and 15 or 9) or 5)
+   else txt("LOCKED",193,y+9,5) end
+  end
+  return
+ end
+ ui.button(171,41,66,11,"< ALL SPECIES",2,15)
+ flower(t,4,184,66) txt(names[t],201,59,clr[t]) txt(cost[t].." ROE",201,69,13)
+ line(172,80,235,80,2)
+ stat(84,"POWER",lvl[t][4],6) stat(93,"NIGHTS",nights[t],11)
+ stat(102,t==4 and "ROE" or t==2 and "SHIELD" or "PHOTON",({"19x1","2/3/4","19x2","4x2"})[t],clr[t])
+ local free=N-#L
+ txt(free.." OPEN PODS",182,113,13)
+ ui.button(171,123,66,12,roe<cost[t] and "NEED ROE" or free==0 and "FIELD FULL" or "PICK EMPTY POD",clr[t],0)
+end
+function ui.info(o)
+ local act="GUIDE"
+ if ui.pin then txt("*",232,43,12) end
+ if o and not o.out then
+  local t=o.t
+  flower(t,o.s,184,51) txt(names[t],201,44,clr[t]) txt(stages[o.s+1],201,54,15)
+  line(171,64,236,64,2)
+  stat(68,"POWER",o.e.."/"..lvl[t][4],6) stat(77,"AGE",o.age.."/"..nights[t],11)
+  if t==2 then
+   stat(86,"SHIELD",o.s>=2 and o.s or 0,8)
+   stat(95,"REFUND",o.s==4 and "1 ROE" or "0 ROE",13)
+   if run==1 then act="RECLAIM" end
+  else
+   stat(86,t==4 and "PAYOUT" or "HARVEST",o.n.."/"..(left(o)+o.n),15)
+   local value=t==4 and (o.n==2 and 1 or 4) or o.n==2 and 11 or 19
+   stat(95,t==4 and "NEXT ROE" or "NEXT", "+"..value,t==4 and 13 or 12)
+  end
+  local w,s=weather[day],shield(sel)
+  stat(104,"STORM",w==0 and "0" or "-"..w,11) stat(113,t==2 and "IMMUNE" or "SHIELD",t==2 and "YES" or "+"..s,8)
+  if t~=2 then
+   local loss=nightLoss(o,w,s)
+   stat(126,"NET LOSS",loss==0 and "0" or "-"..loss,loss==0 and 13 or 9) return
+  end
+ else
+  txt(o and "FREE AT DAWN" or "EMPTY POD",177,65,15)
+  if not o and stage>=2 and run==1 then act="PLANT" end
+ end
+ ui.button(171,123,66,12,act,8,0)
+end
+function ui.panel()
+ rect(168,0,72,136,1)
+ local pp,rr=forecast()
+ txt("DUSK",170,2,15) token(192,4,12) txt("+"..pp,197,2,12) token(220,4,13) txt("+"..rr,225,2,13)
+ for j=0,4 do local v=weather[day+j]
+  if v then rect(171+13*j,10,11,3,({[0]=2,[2]=8,[3]=11,[4]=9})[v]) end
+ end
+ local o=at(sel)
+ txt(bin(addr[sel+1]),170,17,15)
+ if o and not o.out then
+  local need=math.max(0,lvl[o.t][4]-o.e)
+  txt(names[o.t],189,17,clr[o.t])
+  txt("+"..need.."P",211,17,6) txt(remaining(o).."N",231,17,11)
+ else txt(o and "RESET" or "EMPTY",190,17,5) if not o then txt("OPEN",222,17,13) end end
+ local tab=ui.tab()
+ for j,s in ipairs({"CIRC","PLANT","INFO"}) do
+  ui.button(168+(j-1)*24,26,23,12,s,tab==j and ({6,13,8})[j] or 2,tab==j and 0 or 15)
+ end
+ if tab==1 then ui.circuit() elseif tab==2 then ui.plantList() else ui.info(o) end
+ if blocked and tick<untilTick then ui.button(170,15,69,9,blocked,0,9) end
+ ui.button(152,12,14,12,"?",2,6)
+end
+
 local function sidebar(i)
  local o=at(i) local id=addr[i+1]
  local p,r=forecast()
@@ -794,16 +1114,15 @@ local function sidebar(i)
  elseif frame>0 and bell then
  label(bell.value==12 and "LINK x2" or "SPIRA LINK",173,65,15) token(175,76,12) label("NIGHT +"..(bell.value-interference(bell)),181,74,12)
  elseif frame>0 then local re=0 for _,a in ipairs(L) do if a.spark and tick-a.spark<76 then re=re+1 end end label(re>0 and "REBLOOM x"..re or "DELIVERED",173,65,re>0 and 11 or 6) label(net.."/16 POWER",173,74)
- else
- if o and not o.out and o.s==4 and o.t~=2 then label(left(o)==1 and "RESET TONIGHT" or "AUTO AT DUSK",173,65,9)
- else label(sub=="grid" and (#L==0 and roe>0 and run==1 and "UP FIRST  PLANT" or "S FIRE  A FIELD") or (o and o.t==2 and run==1 and "Z RECLAIM" or o and "Z AIM" or run==1 and stage>=2 and "Z PLANT" or "EMPTY POD"),172,65,12) end
- if sub=="field" and o and not o.out and o.t~=2 then
- local v=weather[day] local n=shield(i)
- label("G"..math.max(0,v-1).." -"..v.." S"..n.." NET -"..nightLoss(o,v,n),172,74,8)
- else label(sub=="grid" and (run==1 and stage>=2 and "UP PLANT" or "UP HELP") or sub=="place" and "X BACK" or "X BACK  S HELP",172,74,13) end
  end
- rect(172,82,65,1,3) grid()
- if blocked and tick<untilTick then rect(171,63,66,18,0) label(blocked,174,69,10) end
+ for d=1,layers do
+  for q=0,Q-1 do rect(224-12*q,129-9*d,11,8,2) end
+  for _,g in ipairs(gates[d]) do
+   local x,y=229-g.q*12,133-9*d
+   if g.r then line(x,y,229-g.r*12,y,6) circ(x,y,1,6) circb(229-g.r*12,y,3,6)
+   else txt(g.k,x-1,y-2,6) end
+  end
+ end
 end
 local dim=false
 
@@ -874,8 +1193,11 @@ local function readouts()
  local x,b=point(i) local l=x-18 local y=b-20 local id=addr[i+1] local o=at(i)
  local hit=not over and frame<73 and P[id]>1e-7
  if hit and not main then main=i end
- local c=i==main and 6 or 12
- rect(l-1,y,9,4,bg) glyph(id,l,y,rising()>.94 and 1 or rising()>.86 and 3 or hit and c or dim and 5 or 15)
+ if hit then
+  rect(l-1,y,10,5,12) glyph(id,l,y+1,0)
+ else
+  rect(l-1,y,9,4,bg) glyph(id,l,y,rising()>.94 and 1 or rising()>.86 and 3 or dim and 5 or 15)
+ end
  if o and o.out and (frame>=163 or not o.endAt) then
  if rising()<.79 then rect(x-11,b-13,23,7,bg) label(o.collapse and "LOST" or "RESET",x-10,b-12,rising()>.68 and 2 or 5) end
  elseif o then
@@ -914,21 +1236,20 @@ local function readouts()
  else circ(l+2,b-7,2,11) circ(l+3,b-8,1,bg) label(n,l+6,b-9,11) end
  end end
  if hit and not inspect then
- if frame==0 then local pct=math.floor(P[id]*100+.5).."%" label(pct,x+19-4*#pct,b-16,12)
+ if frame==0 then local pct=math.floor(P[id]*100+.5).."%" rect(x+18-4*#pct,b-17,4*#pct+2,7,0) label(pct,x+19-4*#pct,b-16,12)
  elseif counts[i]>0 then local live=o and not o.out local str=(live and "+" or "-")..counts[i] rect(x+18-4*#str,b-13,4*#str+2,7,0) label(str,x+19-4*#str,b-12,live and 15 or 11) end end
  if frame>=209 and o and o.loss>0 then rect(x+10,b-15,10,7,0) label("-"..o.loss,x+11,b-14,9) end
 
- local pre=not inspect and hit and frame==0
  local on=not over and frame>0 and frame<73 and counts[i]>0
- local col=on and (o and not o.out and 6 or 11) or pre and 12 or dim and 1 or 2
+ local col=on and (o and not o.out and 6 or 11) or dim and 1 or 2
  local px=x+17 local py=b-1
  local function wire(z) return b-4+math.max(0,math.min(3,z-10)) end
  for z=7,15 do
   local yy=wire(z)
-  if pre or on then pix(x+z,yy-1,0) pix(x+z,yy+1,0) end
+  if on then pix(x+z,yy-1,0) pix(x+z,yy+1,0) end
   pix(x+z,yy,col)
  end
- if pre or on then
+ if on then
   rect(px-3,py-3,7,7,0)
   rectb(px-2,py-2,5,5,col)
   pix(px-3,py,col)
@@ -940,9 +1261,13 @@ local function readouts()
  else
   rect(px-2,py-2,5,5,bg) rectb(px-1,py-1,3,3,2) pix(px-2,py,2)
  end
- if inspect and i==sel then
- for _,z in ipairs({-1,1}) do for _,h in ipairs({-1,1}) do local u=x+19*z local v=h<0 and y or b+2
- line(u,v,u-z*3,v,c) line(u,v,u,v-h*2,c) end end end
+ if inspect and ui.seed and not o and roe>=cost[ui.seed] then
+  if i==ui.pod() then
+   rectb(x-19,y,39,23,clr[ui.seed]) flower(ui.seed,0,x,b-13)
+  else line(x-2,b-9,x+2,b-9,3) line(x,b-11,x,b-7,3) end
+ elseif inspect and not ui.pointer and i==sel then
+  tri(x+13,b-19,x+17,b-19,x+15,b-16,12)
+ end
  end
  return main or sel
 end
@@ -972,9 +1297,9 @@ local function draw()
   label(stage==0 and "SPIRA   16 POWER + 2 NIGHTS = 19" or "HELIX   19 POWER + 4 NIGHTS = 19 x2",6,88,12)
   label(stage==0 and "TALL 1   SHORT 0    Q2 Q1 Q0" or "H + CX   LINK TWO SPIRA FOR +6",6,98,15)
   label("ORANGE AGE    CYAN POWER",6,108,6)
-  label("S RUN   A FIELD   UP GUIDE",6,119,15)
+  label(ui.pointer and "CLICK GATE THEN CELL    ? GUIDE" or "S RUN   A FIELD   UP GUIDE",6,119,15)
  end
- sidebar(main)
+ if frame==0 and not over then ui.panel() else sidebar(main) end
 
  if sub=="seed" then
  rect(169,13,71,69,1)
@@ -983,17 +1308,17 @@ local function draw()
  label(lvl[kind][4].."PWR "..nights[kind].."N",173,64)
  label(roe<cost[kind] and "NEED ROE" or ({"19 PHOTON x1","SHIELD 2/3/4","19 PHOTON x2","4 ROE x2"})[kind],173,74,roe<cost[kind] and 10 or 6)
  elseif sub=="reclaim" then
- rect(169,14,71,68,1) label("RECLAIM AXON?",172,23,12) label(at(sel).s==4 and "+1 ROE" or "NO REFUND",173,37,6) label("Z YES   X BACK",172,62)
+ rect(169,14,71,68,1) label("RECLAIM AXON?",172,23,12) label(at(sel).s==4 and "+1 ROE" or "NO REFUND",173,37,6) ui.button(170,57,33,17,"Z YES",12,0) ui.button(204,57,35,17,"X BACK",2,15)
  elseif sub=="help" or sub=="lesson" then help()
  elseif sub=="quit" then
   rect(38,49,164,35,0) rectb(38,49,164,35,9)
-  label("END THIS SEASON?",85,56,15) label("Z TITLE    X RESUME",80,70,12)
+  label("END THIS SEASON?",85,56,15) ui.button(42,66,77,15,"Z TITLE",9,0) ui.button(121,66,77,15,"X RESUME",2,15)
  end
  if over then
   rect(12,47,144,43,0) rectb(12,47,144,43,6)
   label("STAGE "..courses[option].id.." COMPLETE",49,54,6)
   label("SCORE "..score.."   BEST "..pmem(10+stage),32,67,12)
-  label(guided and option<5 and "Z NEXT   X TITLE" or "Z TITLE",53,79)
+  ui.button(17,75,76,12,guided and option<5 and "Z NEXT" or "Z TITLE",6,0) ui.button(95,75,56,12,"X TITLE",2,15)
  end
 
 end
@@ -1004,4 +1329,10 @@ function BOOT()
 end
 function TIC()
  tick=tick+1 input() draw()
+ if ui.pointer and (menu or over or frame==0) then
+  local x,y=ui.x,ui.y
+  tri(x,y,x,y+6,x+5,y+5,4)
+  tri(x,y,x,y+4,x+4,y+4,15)
+  line(x+2,y+4,x+4,y+7,15)
+ end
 end

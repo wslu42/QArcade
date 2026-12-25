@@ -21,6 +21,7 @@ const label=id=>games[id]?.[0]||(id==='pvp'?'3Qv PVP':id)
 const source=id=>id==='farmer'?'https://github.com/wslu42/QArcade/tree/main/ports/tic80/farmer':base+(games[id]?.[1]||'qilin-game-framework/framework/qilin_game_framework_'+(id==='pvp'?'3Qv_pvp':id)+'.p8')
 function controls(id){
   if(id==='farmer')return [
+    t('Click CIRC, PLANT or INFO · Right-click to cancel · ? for help','點選 CIRC、PLANT 或 INFO · 右鍵取消 · 點 ? 看指南'),
     t('←/→ Guided Tour or Free Play · ↑/↓ stage · Z confirm','←/→ 循序引導或自由試玩 · ↑/↓ 選關 · Z 確認'),
     t('←/→ qubit · Z H · X flip · hold X + ←/→ for CX','←/→ 選位 · Z 放 H · X 翻轉 · 按住 X 加 ←/→ 放 CX'),
     t('S run · ↓ clear · ↑ plant at dawn from II · A inspect, then S guide','S 執行 · ↓ 清除 · 第 II 關起黎明按 ↑ 種植 · A 檢視後按 S 看指南')
