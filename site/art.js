@@ -31,13 +31,23 @@ function illustrate(canvas,scene){
     const enemy=['001111100','012222210','122333221','123232321','122333221','013111310','031000130']
     for(const [x,y,end] of [[222,25,329],[251,54,308],[199,78,220],[339,87,0]]){
       if(end){box(x+7,y+4,end-x,4,'#00de7c');box(x+7,y+7,end-x,2,gold)}
-      for(const i of end?[x,end]:[x])sprite(i,y,enemy,['#00634e','#00ed88',gold],2)
+      for(const i of end?[x,end]:[x])sprite(i,y,enemy,['#00634e','#00ed88',gold],1)
     }
-    for(const x of [260,317]){
-      box(x-2,65,5,56,'#ff4579');box(x-1,65,3,56,'#ffad69');box(x,65,1,56,white)
-      for(let i=0;i<12;i++)box(x+Math.cos(i*5)*12,62+Math.sin(i*5)*11,2,2,white)
+    const ink='#100e21'
+    for(let x=0;x<w;x++){
+      const y=121+Math.floor(3*Math.cos((x-275)/25))
+      box(x,y,1,30,ink)
     }
-    sprite(273,99,['00000100000','00001210000','00012221000','00012321000','01013331010','01113331110','12221112221','13311111331','11004440011','00004540000','00000500000'],['#762155',pink,white,'#ff773e',gold],3)
+    for(let i=0;i<8;i++){
+      const x=199+i*23,y=121+Math.floor(3*Math.cos((x-275)/25))
+      if(i===3||i===6){
+        box(x-1,65,3,y-77,'#ff4579');box(x,65,1,y-77,white)
+        for(let k=0;k<9;k++)box(x+Math.cos(k*5)*6,65+Math.sin(k*5)*6,1,1,gold)
+      }
+      box(x-8,y-2,17,5,ink);box(x-6,y-4,13,3,ink)
+      box(x-5,y-7,11,4,ink);box(x-3,y-9,7,3,ink)
+      box(x-1,y-15,3,7,ink);box(x-2,y-16,5,3,ink)
+    }
   }else if(orchard){
     box(0,47,w,20,'#277356')
     for(const x of [10,64,119]){
@@ -45,37 +55,6 @@ function illustrate(canvas,scene){
       sprite(x,10,['0001111000','0112222110','0122222221','1223322321','1222222221','1122223221','0111111110'],['#005843','#0cd672','#ff395c'],3)
     }
     for(let i=0;i<40;i++)box(i*13%w,50+i*7%13,2,2,gold)
-  }else if(scene==='farmSky'){
-    for(let x=0;x<w;x++){
-      const y=22+7*Math.sin(x/23)+4*Math.cos(x/12)
-      box(x,y-9,1,12,'#305979')
-      box(x,y-4,1,6,'#258c99')
-      box(x,y,1,2,mint)
-      box(x,101+4*Math.sin(x/7),1,50,'#101733')
-    }
-    for(let i=-29;i<=29;i++){
-      const r=Math.round(Math.sqrt(841-i*i))
-      box(284-r,55+i,r*2,1,i<-13?'#ffa773':i<0?'#f77989':'#af559b')
-    }
-    for(let i=-48;i<=48;i++)box(284+i,56-i/4,1,2,gold)
-    for(const [x,n,col] of [[234,39,white],[334,39,white],[284,64,gold]]){
-      box(x-22,112,44,6,'#253a5f')
-      box(x-15,112,30,2,mint)
-      for(let i=0;i<n;i++){
-        const dx=10*Math.sin(i/5)
-        if(x===284){
-          if(i%5===0)box(x-Math.abs(dx),111-i,2*Math.round(Math.abs(dx)),1,'#ff934f')
-          box(x-dx-2,110-i,4,2,'#ff934f')
-        }
-        box(x+dx-2,110-i,4,2,col)
-      }
-      sprite(x-15,95-n,['00000100000','01001210010','01201210210','00122222100','00023232000','11223332211','00023232000','00122222100','01201210210','01001210010','00000100000'],[col,x===284?'#ff934f':'#54d9de',white],3)
-    }
-    for(let i=0;i<100;i++){
-      const x=234+i,y=61+5*Math.sin(i/5)
-      box(x,y,1,2,white)
-      box(x,122-y,1,1,mint)
-    }
   }else if(scene==='farmer'){
     for(let i=0;i<160;i++)box(i,9+4*Math.sin(i/13),1,2,mint)
     for(const x of [28,80,132]){

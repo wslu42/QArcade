@@ -20,7 +20,7 @@ b,strong,.guide,small{font:bold 14px var(--ui);letter-spacing:1px}
 h1{font:1000 clamp(68px,8vw,106px)/.97 Arial,sans-serif;letter-spacing:-.055em;margin:20px 0 6px;text-shadow:0 5px #ee6377,0 10px #842e5b}
 strong{display:block;color:#ffac69;font-size:clamp(22px,2.6vw,34px);letter-spacing:.19em;margin-top:12px}
 p{line-height:1.55;color:#ddd6ed;max-width:740px}
-.intro p{max-width:365px;margin:22px 0 26px;font-size:17px}
+.intro p{max-width:340px;margin:22px 0 26px;font-size:16px}
 .play{background:var(--mint);border:0;color:#0b2226;box-shadow:0 4px #208c81;padding:15px 24px;font-size:17px}
 .guide{margin-left:22px;letter-spacing:0}
 h2{font:bold 26px var(--ui);margin:40px 0 20px}
@@ -70,8 +70,10 @@ article{padding:16px}dialog{padding:10px}dialog h2{font-size:14px}
 .reel{display:flex;transition:transform .52s cubic-bezier(.2,.7,.2,1)}
 .reel .hero{flex:0 0 100%;min-width:0}
 .mine canvas{position:absolute;inset:0;height:100%;z-index:-2}
-.mine h1{font-size:clamp(54px,7.4vw,96px);text-shadow:0 5px #9762ef,0 10px #492775}
-#feature3 h1{text-shadow:0 5px #329ee7,0 10px #27357b}
+.mine .intro strong{font:500 23px/1.3 "Segoe UI",sans-serif;letter-spacing:.1em;margin-top:6px;color:var(--mint)}
+.mine .intro b{font:12px Consolas,monospace;letter-spacing:.16em;color:#afaacb}
+#feature4 strong{color:#ffc677}
+#feature3 strong{color:#a9ccff}
 .reel .intro{height:100%;display:flex;flex-direction:column;align-items:flex-start}
 .reel .intro p{flex:1}
 .intro .play{align-self:flex-start}
@@ -94,8 +96,6 @@ article{padding:16px}dialog{padding:10px}dialog h2{font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){.reel{transition:none}}
 
-#featureFarmer h1{text-shadow:0 5px #249994,0 10px #174164}
-#featureFarmer strong{color:var(--mint)}
 @media(max-width:520px){
   .switcher{display:grid;grid-template-columns:repeat(4,1fr)}
   .switcher button{padding:8px 0;letter-spacing:0;white-space:nowrap}
