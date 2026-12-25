@@ -347,9 +347,10 @@ function ui.pod()
  if not ui.hot(2,30,164,N//4*26) then return end
  return 4*gr[(ui.y-30)//26+1]+gr[(ui.x-2)//41+1]
 end
+local gridBottom=112 -- last input row, above the qubit labels
 function ui.cell()
- if not ui.hot(181+(4-Q)*14,121-layers*10,Q*14,10*layers) then return end
- return 3-(ui.x-181)//14,1+(120-ui.y)//10
+ if not ui.hot(181+(4-Q)*14,gridBottom+1-layers*10,Q*14,10*layers) then return end
+ return 3-(ui.x-181)//14,1+(gridBottom-ui.y)//10
 end
 function ui.scanStart()
  local h,x=budget()
@@ -447,11 +448,16 @@ function ui.click(left,right,changed)
   end
   return
  end
- if right then ui.cancel() blocked=nil target=nil hq=nil return end
+ if right then
+  if ui.tab()==1 and not ui.tool then
+   local q,d=ui.cell()
+   if q and ui.owner(d,q) then ui.tool=4 ui.place(q,d) return end
+  end
+  ui.cancel() blocked=nil target=nil hq=nil return
+ end
  local i=ui.pod()
  if i and changed and not ui.pin then sel=i end
  if not left then return end
- if hot(151,10,16,16) then focus("help") return end
  if hot(168,26,72,12) then
   focus(({"grid","place","field"})[1+(ui.x-168)//24]) return
  end
@@ -486,11 +492,12 @@ function ui.click(left,right,changed)
    elseif stage==2 and t==2 then warn("STAGE III")
    else ui.seed=t blocked=nil end
   end
- elseif hot(170,122,68,14) then
+ elseif hot(209,123,28,12) then focus("help")
+ elseif hot(171,123,36,12) then
   local o=at(sel)
   if o and not o.out and o.t==2 and run==1 then focus("reclaim")
   elseif not o and stage>=2 and run==1 then focus("place")
-  elseif not o or o.out then focus("help") end
+  end
  end
 end
 function ui.poll()
@@ -768,7 +775,7 @@ local function help()
  txt("STAGE "..c.id.."   /   "..c.name.."   /   "..c.days.." DAYS",12,10,12)
  for j,s in ipairs(lessons[page]) do txt(ui.pointer and mouseTips[page][j] or s,12,14+j*10,j==1 and 6 or 15) end
  txt("2 RUNS x 16    H"..c.h.." X"..c.x.." DAILY   ORANGE AGE  CYAN POWER",12,95,11)
- txt(ui.pointer and "GATE THEN CELL   RIGHT CLICK CANCEL   INFO PIN" or "L/R Q   Z H   X FLIP   X + L/R CX   DOWN CLEAR",12,105,6)
+ txt(ui.pointer and "GATE THEN CELL   RMB CANCEL/DELETE   INFO PIN" or "L/R Q   Z H   X FLIP   X + L/R CX   DOWN CLEAR",12,105,6)
  local lesson=sub=="lesson"
  ui.button(11,115,65,14,lesson and "X TITLE" or "X EXIT",2,15)
  if not lesson then
@@ -943,10 +950,10 @@ function ui.circuit()
   line(u,y,v,y,c) circ(u,y,2,c) circb(v,y,3,c) line(v,y-3,v,y+3,c)
   line(v-3,y,v+3,y,c)
  end
- for q=0,Q-1 do txt("Q"..q,col(q)-3,63,not ui.pointer and cq==q and 12 or 15) end
- line(171,123-layers*10,171,116,3)
+ for q=0,Q-1 do txt("Q"..q,col(q)-3,114,not ui.pointer and cq==q and 12 or 15) end
+ line(171,gridBottom+3-layers*10,171,gridBottom-4,3)
  for d=1,layers do
-  local y=125-d*10
+  local y=gridBottom+5-d*10
   local c=d==math.max(1,depth) and 12 or d<depth and 6 or 3
   line(169,y,171,y-2,c) line(171,y-2,173,y,c)
   if c==12 then line(171,y-1,171,y+3,c) end
@@ -961,19 +968,19 @@ function ui.circuit()
   end
   if d==depth then rectb(col(Q-1)-7,y-5,Q*14+1,11,12) end
  end
- if depth==0 then line(col(Q-1)-6,120,235,120,12) end
+ if depth==0 then line(col(Q-1)-6,gridBottom,235,gridBottom,12) end
  if not ui.pointer and depth==0 then
   local u=col(cq)
-  line(u-2,70,u,68,12) line(u,68,u+2,70,12)
+  line(u-2,122,u,120,12) line(u,120,u+2,122,12)
   if target and target~=cq then
    local d=depthFor(cq,target)
-   if d then cx(cq,target,125-10*d,12) end
+   if d then cx(cq,target,gridBottom+5-10*d,12) end
   end
  end
  local q,d=ui.cell()
- if ui.control then circ(col(ui.control),125-ui.layer*10,2,12) end
+ if ui.control then circ(col(ui.control),gridBottom+5-ui.layer*10,2,12) end
  if q and ui.tool then
-  local y=125-10*d
+  local y=gridBottom+5-10*d
   local legal=ui.tool==4 and ui.owner(d,q) or ui.tool~=4 and not ui.owner(d,q)
   if ui.control then
    legal=d==ui.layer and q~=ui.control
@@ -993,6 +1000,25 @@ end
 local function stat(y,k,v,c)
  v=tostring(v) txt(k,171,y,15) txt(v,237-4*#v,y,c)
 end
+-- Cache compact growth strips from the cartridge sprites. Keep thin stems
+-- visible by skipping transparent pixels when reducing each 24px tile.
+local mini={}
+function ui.growth(t,y)
+ for s=0,4 do
+  local n=(t-1)*6+s
+  if s==4 and tick//20%2==1 then n=n+1 end
+  if not mini[n] then
+   local tile=n//5*48+n%5*3
+   local dots={}
+   for j=0,23 do for i=0,23 do
+    local c=peek4(0x8000+64*(tile+i//8+16*(j//8))+(j%8)*8+i%8)
+    if c~=1 then dots[(j*14//24)*12+i//2]=c end
+   end end
+   mini[n]=dots
+  end
+  for k,c in pairs(mini[n]) do pix(172+13*s+k%12,y+k//12,c) end
+ end
+end
 function ui.plantList()
  local t=ui.seed
  if not t then
@@ -1002,14 +1028,14 @@ function ui.plantList()
    local hover=ui.pointer and ui.hot(170,y,68,23)
    rect(170,y,68,23,hover and 3 or 2)
    if stage>=3 or stage==2 and k~=2 or stage==1 and (k==1 or k==3) or k==1 then
-    flower(k,4,183,y+12) txt(names[k],198,y+5,clr[k])
-    txt(avail and cost[k].." ROE" or stage<2 and "PRESET" or "DAWN",198,y+14,avail and (roe>=cost[k] and 15 or 9) or 5)
+    ui.growth(k,y+8) txt(names[k],173,y+2,clr[k])
+    txt(avail and cost[k].." ROE" or stage<2 and "PRESET" or "DAWN",212,y+2,avail and (roe>=cost[k] and 15 or 9) or 5)
    else txt("LOCKED",193,y+9,5) end
   end
   return
  end
  ui.button(171,41,66,11,"< ALL SPECIES",2,15)
- flower(t,4,184,66) txt(names[t],201,59,clr[t]) txt(cost[t].." ROE",201,69,13)
+ ui.growth(t,63) txt(names[t],173,55,clr[t]) txt(cost[t].." ROE",212,55,13)
  line(172,80,235,80,2)
  stat(84,"POWER",lvl[t][4],6) stat(93,"NIGHTS",nights[t],11)
  stat(102,t==4 and "ROE" or t==2 and "SHIELD" or "PHOTON",({"19x1","2/3/4","19x2","4x2"})[t],clr[t])
@@ -1018,7 +1044,7 @@ function ui.plantList()
  ui.button(171,123,66,12,roe<cost[t] and "NEED ROE" or free==0 and "FIELD FULL" or "PICK EMPTY POD",clr[t],0)
 end
 function ui.info(o)
- local act="GUIDE"
+ local act=nil
  if ui.pin then txt("*",232,43,12) end
  if o and not o.out then
   local t=o.t
@@ -1038,13 +1064,14 @@ function ui.info(o)
   stat(104,"STORM",w==0 and "0" or "-"..w,11) stat(113,t==2 and "IMMUNE" or "SHIELD",t==2 and "YES" or "+"..s,8)
   if t~=2 then
    local loss=nightLoss(o,w,s)
-   stat(126,"NET LOSS",loss==0 and "0" or "-"..loss,loss==0 and 13 or 9) return
+   txt("LOSS "..(loss==0 and "0" or "-"..loss),172,126,loss==0 and 13 or 9)
   end
  else
   txt(o and "FREE AT DAWN" or "EMPTY POD",177,65,15)
   if not o and stage>=2 and run==1 then act="PLANT" end
  end
- ui.button(171,123,66,12,act,8,0)
+ if act then ui.button(171,123,36,12,act,8,0) end
+ ui.button(209,123,28,12,"GUIDE",2,6)
 end
 function ui.panel()
  rect(168,0,72,136,1)
@@ -1066,7 +1093,6 @@ function ui.panel()
  end
  if tab==1 then ui.circuit() elseif tab==2 then ui.plantList() else ui.info(o) end
  if blocked and tick<untilTick then ui.button(170,15,69,9,blocked,0,9) end
- ui.button(152,12,14,12,"?",2,6)
 end
 
 local function sidebar(i)
@@ -1232,7 +1258,8 @@ local function readouts()
  else
  rect(l,b-9,13,5,bg)
  if ready then label("S4",l,b-9,8)
- elseif en<m then bolt(l,b-9) label(m-en,l+5,b-9,dim and 5 or 6)
+ -- All pods share a 3 second phase at 60 Hz. A sole unmet need stays visible.
+ elseif en<m and (n==0 or tick%360<180) then bolt(l,b-9) label(m-en,l+5,b-9,dim and 5 or 6)
  else circ(l+2,b-7,2,11) circ(l+3,b-8,1,bg) label(n,l+6,b-9,11) end
  end end
  if hit and not inspect then
@@ -1297,7 +1324,7 @@ local function draw()
   label(stage==0 and "SPIRA   16 POWER + 2 NIGHTS = 19" or "HELIX   19 POWER + 4 NIGHTS = 19 x2",6,88,12)
   label(stage==0 and "TALL 1   SHORT 0    Q2 Q1 Q0" or "H + CX   LINK TWO SPIRA FOR +6",6,98,15)
   label("ORANGE AGE    CYAN POWER",6,108,6)
-  label(ui.pointer and "CLICK GATE THEN CELL    ? GUIDE" or "S RUN   A FIELD   UP GUIDE",6,119,15)
+  label(ui.pointer and "CLICK GATE THEN CELL   INFO GUIDE" or "S RUN   A FIELD   UP GUIDE",6,119,15)
  end
  if frame==0 and not over then ui.panel() else sidebar(main) end
 
