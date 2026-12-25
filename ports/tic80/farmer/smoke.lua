@@ -97,15 +97,15 @@ local function pointerTest()
   assert(stage==s and sub=="lesson" and not menu)
   draw() click(190,120)
   assert(sub=="grid")
-  click(177,45) click(229,116)
+  click(177,45) click(229,107)
   assert(gates[1][1].k=="H")
-  click(210,45) click(229,105) click(201,105,true)
+  click(210,45) click(229,97) click(201,97,true)
   assert(not ui.control and #gates[2]==0 and budget()==1)
-  click(210,45) click(229,105) click(201,95)
+  click(210,45) click(229,97) click(201,87)
   assert(ui.control==0 and #gates[2]==0)
-  click(201,105)
+  click(201,97)
   assert(gates[2][1].r==2 and P[5]>.49)
-  click(228,45) click(215,105)
+  click(228,45) click(215,97)
   assert(#gates[2]==0 and #gates[1]==1)
   click(203,29)
   if s<2 then
@@ -136,7 +136,8 @@ local function pointerTest()
  assert(menu)
  click(74,54) click(42,67) click(72,129)
  assert(not guided and sub=="grid")
- click(158,18) click(47,122) click(75,72)
+ click(158,18) assert(sub=="grid")
+ click(225,31) click(221,129) assert(sub=="help") click(47,122) click(75,72)
  assert(menu)
  key(4) key(4)
  assert(budget()==1)
@@ -147,8 +148,22 @@ local function pointerTest()
 end
 
 
+local function demandTest()
+ option=1 init() focus("grid")
+ L[2].age=2
+ L[3].e=16
+ for _,t in ipairs({0,179,180,359,360}) do
+  tick=t draw()
+  for i=0,2 do
+   local x,b=point(i)
+   local power=i==1 or (i==0 and t%360<180)
+   assert(pix(x-16,b-9)==(power and 6 or 11),"demand "..i.." tick "..t)
+  end
+ end
+end
+
 function TIC()
- local ok,msg=pcall(function() seasonTest() pointerTest() end)
+ local ok,msg=pcall(function() seasonTest() pointerTest() demandTest() end)
  trace(ok and "PASS_FARMER" or tostring(msg))
  exit()
 end
