@@ -86,7 +86,7 @@ local function pointerTest()
    assert(seen[layers+1] and frame==1)
    while frame>0 do step() end
    while sub=="lesson" do
-    draw() key(4)
+    draw() click(190,120)
    end
    if r==1 and day==1 then
     click(204,33) click(181,49) assert(not ui.seed)
@@ -115,7 +115,9 @@ local function pointerTest()
   click(229,107,true) assert(#gates[1]==0)
   click(177,45) click(229,107)
   click(210,45) click(229,97) click(201,97)
-  click(228,45) click(215,97)
+  click(228,45) assert(ui.kb and not ui.tool)
+  click(228,45) assert(not ui.kb)
+  click(215,97,true)
   assert(#gates[2]==0 and #gates[1]==1)
   click(203,29) draw()
   if s<2 then
@@ -164,12 +166,20 @@ local function pointerTest()
  click(10,10,true) assert(sub=="grid")
  click(225,31) click(221,129) assert(sub=="help") click(47,122) click(75,72)
  assert(menu)
+ key(4) assert(menu and not ui.kb)
+ click(182,111) assert(not ui.kb)
+ keys[4]=true keys[5]=true step() step()
+ keys[5]=false step() keys[4]=false step()
+ assert(ui.kb and menu)
  key(4) key(4)
  assert(budget()==1)
  keys[5]=true step() key(2) keys[5]=false step()
  assert(gates[2][1].r==1)
  key(1) assert(#gates[1]==0 and #gates[2]==0)
- key(7) assert(ui.scan>0)
+ click(228,45) key(0) key(4)
+ assert(ui.scan==0 and budget()==0 and not ui.kb)
+ click(228,45) key(7) assert(sub=="help")
+ key(4) key(0) assert(ui.scan>0 and ui.kb)
 end
 
 
