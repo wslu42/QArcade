@@ -102,6 +102,10 @@ local function climate()
  local gaps={}
  for i=0,days-#wind do gaps[i+1]=i end
  shuffle(gaps)
+ if guided and stage==3 then
+  sizes={2,3} wind={3,2,table.unpack(shuffle({2,3,4}))}
+  gaps={0,math.random(1,days-5)}
+ end
  local cuts={}
  for i=1,#sizes do cuts[i]=gaps[i] end
  table.sort(cuts)
@@ -110,7 +114,48 @@ local function climate()
   for j=1,size do used=used+1 weather[cuts[i]+used]=wind[used] end
  end
 end
+-- Guided demonstrations swap addresses only at a fresh run boundary.
+local focus
+local tour={}
+local function pin(o,id)
+ for j,v in ipairs(addr) do
+  if v==id then addr[j],addr[o.a+1]=addr[o.a+1],id return end
+ end
+end
+function tour.begin()
+ if not guided then return end
+ local n=2*(day-1)+run
+ if stage<4 and n>3 or stage==4 and tour.done==3 then return end
+ local a,b,prime,axon,helix,ready
+ for _,o in ipairs(L) do
+  if not o.out then
+   if o.t==1 then b=a a=o
+   elseif o.t==2 and (not axon or o.sent==16) then axon=o
+   elseif o.t==3 and o.age>=4 then helix=o ready=ready or o.s==4
+   elseif o.t==4 and (not prime or o.sent==16) then prime=o end
+  end
+ end
+ if stage==1 and n>1 then
+  pin(a,n==2 and 0 or 1) pin(b,n==2 and 5 or 2)
+ elseif stage==2 and n==2 and prime then pin(prime,1)
+ elseif stage==3 and n==2 and axon then
+  for _,o in ipairs(L) do
+   if o.t==3 and near(o.a,axon.a) then pin(o,1) break end
+  end
+ elseif stage==4 and n>1 then
+  if tour.done==1 and helix then
+   n=2
+   -- Show both steps before play when resonance is already possible.
+   tour.next=ready and b and #pending==0 and hb>0
+   if tour.next then pin(a,0) pin(b,3) end
+  elseif tour.done==2 and ready and b and #pending==0 and hb>0 then
+   n=3 pin(a,0) pin(b,3)
+  else return end
+ end
+ tour.done=n tour.page=n cq=0 focus("lesson")
+end
 local function init()
+ tour.done,tour.page,tour.next=0,1,false
  surface=nil
  stage=option-1
  local c=courses[option]
@@ -158,7 +203,7 @@ local function budget()
  end end
  return h,x
 end
-local focus,guidePage
+local guidePage
 
 local function reward(o)
  if o.out or o.s~=4 or o.t==2 or left(o)<=0 then return 0 end
@@ -299,12 +344,12 @@ local function progress()
  score=score+1 p.paid=p.paid+1
  end end end
  if frame<73 then inject()
- elseif frame==73 and run==1 then run=2 remap() frame=0 focus("grid")
+ elseif frame==73 and run==1 then run=2 remap() frame=0 focus("grid") tour.begin()
  elseif frame==73 then dusk()
  elseif frame<163 then payout()
  elseif frame==163 then midnight()
  elseif frame==225 then night()
- elseif frame==403 or (frame==307 and seasonEnds()) then finish() if not over then focus("grid") end end
+ elseif frame==403 or (frame==307 and seasonEnds()) then finish() if not over then focus("grid") tour.begin() end end
 end
 
 local function txt(s,x,y,c)print(s,x,y,c or 15,true,1,true)end
@@ -319,8 +364,9 @@ local target,moved,hq,lock,blocked,untilTick
 -- Mouse and gamepad share the circuit, selected pod and modal actions.
 local ui={x=-1,y=-1,scan=0,order={1,3,4,2},tools={"H","X","CX","DEL"}}
 focus=function(s)
+ if s=="quit" then ui.quitFrom=sub end
  ui.cancel()
- if s=="help" then guidePage=stage+1 end
+ if s=="help" then guidePage=stage*3+1 end
  sub=s target=nil moved=false hq=nil lock=true detail="" blocked=nil
 end
 local function depthFor(q,r)
@@ -408,7 +454,7 @@ function ui.plant(i,t)
  return true
 end
 function ui.start()
- init() focus(guided and "lesson" or "grid")
+ init() focus("grid") ui.previous=nil tour.begin()
 end
 function ui.continueSeason()
  if day<days then ui.start()
@@ -422,6 +468,14 @@ function ui.confirmReclaim()
   o.out=true
  end
  focus("field")
+end
+function tour.nav(back)
+ if back then
+  if tour.page==1 then menu=true else tour.page=tour.page-1 end
+ elseif tour.page<tour.done then tour.page=tour.page+1
+ elseif tour.next then
+  tour.next=false tour.done=3 tour.page=3
+ else focus("grid") end
 end
 function ui.click(left,right,changed)
  local hot=ui.hot
@@ -440,17 +494,24 @@ function ui.click(left,right,changed)
   end
   return
  end
- if sub=="lesson" or sub=="help" then
-  if right or left and hot(157,115,70,15) then focus("grid")
+ if sub=="lesson" then
+  if right or left and hot(5,117,54,14) then tour.nav(true)
+  elseif left and hot(181,117,54,14) then tour.nav(false) end
+  return
+ end
+ if sub=="help" then
+  if right then focus("field")
+  elseif left and hot(157,115,70,15) then focus("grid")
   elseif left and hot(11,115,65,15) then
-   if sub=="lesson" then menu=true else focus("quit") end
+   focus("quit")
   elseif sub=="help" and left and hot(77,115,79,15) then
-   guidePage=(guidePage-1+(ui.x<116 and -1 or 1))%(stage+1)+1
+   guidePage=(guidePage-1+(ui.x<116 and -1 or 1))%(3*option)+1
   end
   return
  end
  if sub=="quit" then
-  if right or left and hot(121,66,77,15) then focus("grid")
+  if right then focus(ui.quitFrom or "grid")
+  elseif left and hot(121,66,77,15) then focus("grid")
   elseif left and hot(42,66,77,15) then menu=true end
   return
  end
@@ -468,6 +529,13 @@ function ui.click(left,right,changed)
   return
  end
  if right then
+  if sub=="field" or sub=="place" and not ui.seed then ui.previous=sub focus("grid") return end
+  if sub=="grid" and not ui.pod() and not hot(168,39,72,97) then
+   local prev=ui.previous
+   ui.previous=nil
+   focus(prev or "quit")
+   return
+  end
   if ui.tab()==1 and not ui.tool then
    local q,d=ui.cell()
    if q and ui.owner(d,q) then ui.tool=4 ui.place(q,d) return end
@@ -478,6 +546,7 @@ function ui.click(left,right,changed)
  if i and changed and not ui.pin then sel=i end
  if not left then return end
  if hot(168,26,72,12) then
+  if ui.x<192 and sub~="grid" then ui.previous=sub end
   focus(({"grid","place","field"})[1+(ui.x-168)//24]) return
  end
  local tab=ui.tab()
@@ -525,7 +594,7 @@ function ui.poll()
  local changed=x~=ui.x or y~=ui.y
  ui.x,ui.y,ui.l,ui.r=x,y,l,r
  if ui.scan>0 then
-  ui.scan=ui.scan+1
+  ui.previous=nil ui.scan=ui.scan+1
   if ui.scan>layers*6+4 then
    ui.scan=0 measure() sub="field"
   end
@@ -593,11 +662,11 @@ local function input()
  if frame>0 then progress() return end
  if sub=="grid" then compose() return end
  if sub=="lesson" then
-  if a then focus("grid") elseif b then menu=true end
+  if a or b then tour.nav(b) end
   return
  end
  if sub=="help" then
-  guidePage=(guidePage-1+dx+dy)%(stage+1)+1
+  guidePage=(guidePage-1+dx+dy)%(3*option)+1
   if b then focus("quit") elseif a or x or y then focus("grid") end
   return
  end
@@ -738,69 +807,6 @@ local function glyph(id,x,y,c)
 end
 local function point(i)
  local x,y=xy(i) return 22+41*x,51+26*y
-end
-local lessons={
- {"Grow SPIRA and collect as many photons as you can.",
- "Each shot adds 1 Power to its measured pod.",
- "Match the glyph. Tall = 1. Short = 0. Q0 is right.",
- "Try S with no gates to send 16 to 000.",
- "The addresses shuffle after each run.",
- "Try Z for H to split shots. X flips a bit.",
- "SPIRA needs 16 Power and 2 nights. Dusk pays 19."},
- {"Four SPIRA and four HELIX regrow for free.",
- "HELIX needs 19 Power and 4 nights. Pays 19 twice.",
- "Link two SPIRA in one run for 6 more at night.",
- "Aim at just two glyphs differing in 2+ bits.",
- "Example 000 + 011. Select Q0 and tap Z for H.",
- "Hold X, move left to Q1, then release for CX.",
- "Both addresses must receive at least one shot."},
- {"Spend 8 Roe to start your own farm.",
- "At dawn press UP, choose a pod and press Z.",
- "Use arrows to pick a species. Z plants. X exits.",
- "SPIRA costs 1. HELIX and PRIME cost 2 each.",
- "Try one PRIME early. Give it 32 Power, 4 nights.",
- "It returns 4 Roe twice. Replant empty pods.",
- "Only photons count toward your score."},
- {"Read five nights of weather from left to right.",
- "Dark 0, violet 2, orange 3, pink 4 Power lost.",
- "AXON protects four direct neighbors, not diagonals.",
- "8/12/16 Power blocks 2/3/4. Full needs 3 nights.",
- "SPIRA loses 1 if exposed to 3+. Others risk loss.",
- "The weaker Link endpoint determines interference.",
- "A then Z on AXON reclaims it. Mature refunds 1."},
- {"Build a farm over 32 days. Score with both species.",
- "First Bell Link of the day with HELIX already",
- "mature earns 12 instead of 6 before storm loss.",
- "If the first misses this bonus, the second pays 6.",
- "Try maturing HELIX on Run 1, then linking on Run 2.",
- "Budget both runs together. Keep PRIME producing.",
- "Your final night's photons count too."}
-}
-local mouseTips={
- {[4]="Click RUN with no gates to send 16 to 000.",
-  [6]="Pick H or X, then click a cell. Start at layer 1."},
- {[5]="For 000 + 011 place H on Q0 at layer 1.",
-  [6]="Pick CX. Click Q0 then Q1 in the second layer."},
- {[2]="At dawn click PLANT, then choose a species.",
-  [3]="Click empty pods to plant. Right-click to cancel."},
- {[7]="INFO: click AXON to pin it. Reclaim at dawn."},
- {}
-}
-local function help()
- local page=sub=="help" and guidePage or stage+1
- local c=courses[page]
- panel(5,3,230,130,0) rectb(5,3,230,130,6)
- txt("STAGE "..c.id.."   /   "..c.name.."   /   "..c.days.." DAYS",12,10,12)
- for j,s in ipairs(lessons[page]) do txt(ui.pointer and mouseTips[page][j] or s,12,14+j*10,j==1 and 6 or 15) end
- txt("2 RUNS x 16    H"..c.h.." X"..c.x.." DAILY   ORANGE AGE  CYAN POWER",12,95,11)
- txt(ui.pointer and "GATE THEN CELL   RMB CANCEL/DELETE   INFO PIN" or "L/R Q   Z H   X FLIP   X + L/R CX   DOWN CLEAR",12,105,6)
- local lesson=sub=="lesson"
- ui.button(11,115,65,14,lesson and "X TITLE" or "X EXIT",2,15)
- if not lesson then
-  ui.button(78,115,37,14,"< PREV",2,6)
-  ui.button(117,115,37,14,"NEXT >",2,6)
- end
- ui.button(157,115,70,14,lesson and "Z BEGIN" or "Z BACK",6,0)
 end
 local function nightfx()
  local w=weather[day]
@@ -1243,10 +1249,11 @@ local function readouts()
  local x,b=point(i) local l=x-18 local y=b-20 local id=addr[i+1] local o=at(i)
  local hit=not over and frame<73 and P[id]>1e-7
  if hit and not main then main=i end
+ local top=y+(b==51 and 2 or 0)
  if hit then
-  rect(l-1,y,10,5,12) glyph(id,l,y+1,0)
+  rect(l-1,top,Q*2+1,5,12) glyph(id,l,top+1,0)
  else
-  rect(l-1,y,9,4,bg) glyph(id,l,y,rising()>.94 and 1 or rising()>.86 and 3 or dim and 5 or 15)
+  rect(l-1,top,Q*2+1,5,bg) glyph(id,l,top+1,rising()>.94 and 1 or rising()>.86 and 3 or dim and 5 or 15)
  end
  if o and o.out and (frame>=163 or not o.endAt) then
  if rising()<.79 then rect(x-11,b-13,23,7,bg) label(o.collapse and "LOST" or "RESET",x-10,b-12,rising()>.68 and 2 or 5) end
@@ -1266,6 +1273,7 @@ local function readouts()
  if ready and o.t~=2 then
  local count=left(o) local col=o.t==4 and 13 or 12
  if count>0 then
+ if b==51 then y=y+2 end
  rect(l,y+5,o.t==4 and 10 or 13,7,bg)
  for j=1,count do
  local special=hasRebloom(o) and j==count
@@ -1321,6 +1329,325 @@ local function readouts()
  end
  end
  return main or sel
+end
+local function moon(x,y)
+ circ(x+2,y+2,2,11) circ(x+3,y+1,1,1)
+end
+local function help()
+ local lesson=sub=="lesson"
+ local st=lesson and stage or (guidePage-1)//3
+ local i=lesson and tour.page or (guidePage-1)%3+1
+ local accent=({{6,8,6},{6,12,8},{13,6,12},{11,8,13},{13,11,12}})[st+1][i]
+ cls(0)
+ local copy
+ local function mid(x,y,s,c) txt(s,x-#s*2,y,c) end
+ local function tag(x,y,s,c) rect(x,y,#s*4+6,9,c) txt(s,x+3,y+2,0) end
+ local function arr(x,y)
+  line(x-5,y,x+4,y,3) line(x+1,y-3,x+4,y,6) line(x+1,y+3,x+4,y,6)
+ end
+ rect(0,0,240,15,1)
+ if st==0 then
+ tag(5,3,"0-"..({"A","B","C"})[i],accent)
+ txt(({"EMPTY CIRCUIT","X GATE","H GATE"})[i],29,5,15)
+ txt("4 DAYS   2 RUNS/DAY   H1 X2",127,5,6)
+ mid(120,19,({"Send all 16 shots to pod 000.","Flip Q0 to send all 16 shots to 001.","Give each shot two possible destinations."})[i],accent)
+ rect(5,29,230,39,1)
+ for d=1,4 do
+  local y=31+(4-d)*7
+  txt(d,10,y+1,d==1 and 12 or 5)
+  for q=0,2 do
+   local x=18+(2-q)*12
+   local active=q==0 and d==1 and i>1
+   rect(x,y,11,6,active and accent or 2)
+   if active then txt(i==2 and "X" or "H",x+4,y+1,0) else pix(x+5,y+3,3) end
+   if d==1 then txt("Q"..q,x+2,61,q==0 and i>1 and 12 or 15) end
+  end
+ end
+ line(18,59,52,59,12)
+ arr(62,48)
+ local function address(x,y,a,p)
+  rect(x,y,32,11,12)
+  for k=0,2 do
+   local bit=(a>>(2-k))&1
+   rect(x+3+k*4,y+7-4*bit,2,2+4*bit,0)
+  end
+  txt(a==0 and "000" or "001",x+17,y+3,0)
+  txt(p,x+36,y+3,12)
+ end
+ if i<3 then
+  address(74,43,i-1,"100%")
+  arr(137,48)
+  flower(1,3,157,48)
+  bolt(174,45)
+  txt("+16 POWER",182,45,6)
+ else
+  address(74,33,0,"50%") address(74,53,1,"50%")
+  arr(137,48)
+  mid(186,32,"EXAMPLE RUN",15)
+  bolt(153,42) txt("+9",160,42,6) rect(174,43,45,3,2) rect(174,43,27,3,6)
+  bolt(153,55) txt("+7",160,55,6) rect(174,56,45,3,2) rect(174,56,21,3,6)
+ end
+ copy={
+ {"Short bar = 0. Tall bar = 1. Each hit adds 1 Power.","SPIRA needs 16 Power and 2 nights to score 19 at dusk.","Leave CIRC empty. Click RUN. Find pod 000.","Leave the grid empty. Press S to run."},
+ {"Start empty. Q0 is the rightmost bit: 000 > 001.","Each run clears the grid and shuffles pod addresses.","Click X, then Q0 in row 1 (bottom). Click RUN.","Left/right to Q0. Tap X. Press S."},
+ {"H on Q0 gives 000 and 001 equal odds on every shot.","Only these two pods can get Power. Counts can vary.","Click H, then Q0 in row 1 (bottom). Click RUN.","Left/right to Q0. Tap Z for H. Press S."}}
+ elseif st==1 then
+ tag(5,3,"I-"..({"A","B","C"})[i],accent)
+ txt(({"CX GATE","BELL LINK","AFTER THE SHUFFLE"})[i],29,5,15)
+ txt("8 DAYS   2 RUNS/DAY   H2 X1",127,5,6)
+ mid(120,19,({"Let Q0 control Q1. Watch which bits change.","Link two SPIRA for 6 extra photons at night.","After the shuffle, use X to retarget the pair."})[i],accent)
+ rect(5,29,230,39,1)
+ local target=i==2 and 2 or 1
+ local function col(q) return 47-q*12 end
+ for d=1,4 do
+  local y=31+(4-d)*7
+  txt(d,10,y+1,d==(i==3 and 3 or 2) and 12 or 5)
+  for q=0,2 do
+   local x=col(q)-5
+   local g=q==0 and (d==1 and "H" or i==3 and d==3 and "X")
+   rect(x,y,11,6,g and (d==1 and 6 or 8) or 2)
+   if g then txt(g,x+4,y+1,0) else pix(x+5,y+3,3) end
+   if d==1 then txt("Q"..q,x+2,61,(q==0 or q==target) and 12 or 15) end
+  end
+ end
+ local x=col(target)
+ line(x,48,47,48,6) circ(47,48,2,6) circb(x,48,3,6) line(x,45,x,51,6) line(x-3,48,x+3,48,6)
+ line(18,59,52,59,12)
+ arr(62,48)
+ local function address(x,y,a)
+  rect(x,y,32,11,12)
+  for k=0,2 do
+   local bit=(a>>(2-k))&1
+   rect(x+3+k*4,y+7-4*bit,2,2+4*bit,0)
+   txt(bit,x+17+k*4,y+3,0)
+  end
+ end
+ if i==1 then
+  mid(89,33,"AFTER H",6) mid(153,33,"AFTER CX",6)
+  for r=0,1 do
+   local y=41+13*r
+   address(73,y,r) arr(120,y+5) address(137,y,3*r)
+   txt("50%",175,y+3,15)
+  end
+  txt("Q1 STAYS",195,44,15) txt("Q1 FLIPS",195,57,6)
+ else
+  local a,b=0,5
+  if i==3 then a,b=1,2 end
+  if i==2 then
+   address(74,34,a) address(74,52,b)
+   bolt(110,37) txt("9",116,37,6) bolt(110,55) txt("7",116,55,6)
+   arr(132,48)
+   for j=0,40 do
+    local d=math.floor(1.6*math.sin(j*.45)+.5)
+    pix(151+j,46+d,15) pix(151+j,46-d,5)
+   end
+   flower(1,3,150,44) flower(1,3,192,44)
+   mid(171,58,"SPIRA PAIR",15)
+   star(208,43,12) txt("+6",215,41,12) txt("NIGHT",205,53,12)
+  else
+   mid(91,33,"BEFORE X",15) mid(156,33,"AFTER X",8)
+   for r=0,1 do
+    local y=41+13*r
+    address(75,y,3*r) arr(123,y+5) address(140,y,3*r~1)
+    txt("50%",178,y+3,15)
+   end
+   flower(1,2,209,42) flower(1,2,222,54)
+  end
+ end
+ copy={
+ {"H on Q0 gives 000 or 001. Add CX in row 2.","CX flips Q1 only when Q0 is 1. Try it on any pods.","H on Q0 row 1. CX: Q0 then Q1 in row 2. RUN.","Q0: Z. Hold X, tap left, release X. S runs."},
+ {"Target only two SPIRA differing in at least 2 bits.","Both must get Power. Example: 000 and 101 split 9/7.","H on Q0 row 1. CX: Q0 then Q2 in row 2. RUN.","Q0: Z. Hold X, tap left twice, release X. S."},
+ {"Find two SPIRA again. Example: 001 and 010.","Check both gold glyphs land on SPIRA before RUN.","H on Q0. CX Q0 to Q1. X on Q0 in row 3. RUN.","Q0: Z. Hold X, left, release. Tap X. S."}}
+ elseif st==2 then
+ tag(5,3,"II-"..({"A","B","C"})[i],accent)
+ txt(({"SPEND ROE","GROW PRIME","PLAN YOUR FARM"})[i],33,5,15)
+ txt("12 DAYS   2 RUNS/DAY   H2 X2",123,5,6)
+ mid(120,19,({"Plant your first PRIME in pod 0000 at dawn.","Feed PRIME to earn Roe for more plants.","How would you spend 2 Roe to score photons?"})[i],accent)
+ rect(5,29,230,39,1)
+ if i==1 then
+  mid(28,36,"START",15) gem(14,52,13) txt("8 ROE",21,50,13)
+  arr(53,48)
+  flower(4,4,77,48) txt("PRIME",93,36,6) gem(96,52,13) txt("-2 ROE",102,50,13)
+  arr(127,48)
+  rect(139,33,36,30,0) rectb(139,33,36,30,6)
+  rect(142,36,30,8,12)
+  for a=0,3 do rect(144+3*a,40,2,2,0) end
+  txt("0000",156,38,0)
+  flower(4,0,157,50)
+  arr(184,48)
+  mid(212,36,"LEFT",15) gem(199,52,13) txt("6 ROE",206,50,13)
+ elseif i==2 then
+  bolt(12,37) txt("32 POWER",20,37,6)
+  circ(14,54,2,11) circ(15,53,1,1) txt("4 NIGHTS",20,52,11)
+  arr(63,48)
+  flower(4,4,83,47)
+  arr(104,48)
+  mid(132,36,"MATURE",15) gem(118,52,13) txt("+4 ROE",125,50,13)
+  arr(159,48)
+  mid(186,36,"NEXT DUSK",15) gem(172,52,13) txt("+4 ROE",179,50,13)
+  line(211,34,211,62,2) star(223,39,12) mid(223,50,"0",12)
+ else
+  flower(1,4,21,45) flower(1,4,47,45)
+  for a=26,41 do
+   local v=math.floor(math.sin(a*.6)*1.4+.5)
+   pix(a,44+v,15) pix(a,44-v,5)
+  end
+  mid(34,59,"2 SPIRA",15)
+  bolt(59,35) txt("16",65,35,6) moon(76,35) txt("2",83,35,11) txt("EACH",91,35,15)
+  star(64,47,12) txt("19 + 19",71,45,12)
+  star(64,58,12) txt("+6 / LINK",71,56,12)
+  line(120,32,120,64,3) tag(113,44,"OR",15)
+  flower(3,4,143,45) mid(143,59,"1 HELIX",11)
+  bolt(164,35) txt("19",170,35,6) moon(183,35) txt("4",190,35,11)
+  star(167,47,12) txt("19 + 19",174,45,12)
+  txt("TWO DUSKS",163,56,15)
+ end
+ copy={
+ {"Plant only at dawn. Roe pays for each new plant.","Run an empty circuit to send 16 Power to 0000.","PLANT > PRIME > pod 0000. CIRC > RUN.","Up. Find 0000. Z. Pick PRIME. Z. X then S."},
+ {"Check PRIME's new address. Gold marks possible hits.","Once mature, PRIME pays 4 Roe at two dusks in a row.","INFO > PRIME. CIRC > X on Q0 for 0001 > RUN.","A to inspect. X returns. Set gates. S runs."},
+ {"SPIRA costs 1 each. HELIX costs 2. Link for a bonus.","Replant at dawn. Empty field + 0 Roe ends the season.","PLANT > species > empty pod. CIRC to return.","Up > empty pod > Z > species > Z. X returns."}}
+ elseif st==3 then
+ tag(5,3,"III-"..({"A","B","C"})[i],accent)
+ txt(({"FORECAST","AXON SHIELD","RECLAIM"})[i],37,5,15)
+ txt("16 DAYS   2 RUNS/DAY   H2 X2",123,5,6)
+ mid(120,19,({"Read the next five nights before you plant.","Shield a HELIX from tonight's storm.","Check the refund before you remove AXON."})[i],accent)
+ rect(5,29,230,39,1)
+ if i==1 then
+  txt("TONIGHT",10,33,12)
+  line(41,35,89,35,3) line(87,33,89,35,6) line(87,37,89,35,6)
+  for j,w in ipairs(lesson and weather or {3,2,0,0,4}) do
+   if j>5 then break end
+   local x=12+(j-1)*16
+   local col=({[0]=2,[2]=8,[3]=11,[4]=9})[w]
+   rect(x,43,13,5,col)
+   txt(w,x+5,53,w==0 and 15 or col)
+  end
+  rectb(10,41,17,20,12)
+  line(97,33,97,63,2)
+  flower(2,3,118,45) mid(118,59,"AXON",8)
+  flower(3,3,147,45) mid(147,59,"HELIX",11)
+  rect(102,32,30,1,7) rect(134,32,28,1,7)
+  txt("AXON",174,34,8) gem(199,36,13) txt("1",205,34,13)
+  txt("HELIX",174,44,11) gem(199,46,13) txt("2",205,44,13)
+  txt("SIDE BY SIDE",174,56,15)
+ elseif i==2 then
+  for x=-1,1 do for y=-1,1 do
+   local u,v=32+x*14,48+y*12
+   rect(u-6,v-5,13,11,(x==0 or y==0) and 7 or 2)
+   if x*y==0 and x+y~=0 and x~=1 then rectb(u-3,v-3,7,7,8) end
+  end end
+  clip(0,0,1,1) ui.growth(2,38) ui.growth(3,38) clip()
+  for k,col in pairs(mini[9]) do pix(27+k%12,41+k//12,col) end
+  for k,col in pairs(mini[15]) do pix(41+k%12,41+k//12,col) end
+  line(57,33,57,63,2)
+  txt("AXON",64,33,8) txt("NEEDS",98,33,15) txt("SHIELD",138,33,8)
+  for j,st in ipairs({"BRANCH","BLOOM","MATURE"}) do
+    local y=34+j*8
+    txt(st,64,y,15) bolt(98,y) txt(({8,12,16})[j],104,y,6)
+    if j==3 then moon(116,y) txt("3",123,y,11) end
+    txt("+"..(j+1),146,y,8)
+  end
+  line(167,33,167,63,2)
+  txt("HELIX",175,33,11)
+  txt("STORM",175,42,15) txt("-3",219,42,11)
+  txt("SHIELD",175,50,15) txt("+3",219,50,8)
+  txt("LOSS",175,58,13) txt("0",223,58,13)
+ else
+  flower(2,3,22,47)
+  txt("BLOOM",38,34,8)
+  bolt(38,44) txt("16",44,44,6) moon(57,44) txt("1/3",64,44,11)
+  gem(40,58,13) txt("+0 ROE",47,56,15)
+  arr(88,48)
+  flower(2,4,108,47)
+  txt("MATURE",124,34,8)
+  bolt(124,44) txt("16",130,44,6) moon(143,44) txt("3/3",150,44,11)
+  gem(126,58,13) txt("+1 ROE",133,56,13)
+  line(171,33,171,63,2)
+  mid(203,34,"RECLAIM AXON?",15)
+  ui.button(176,46,25,14,"YES",2,15)
+  ui.button(203,46,28,14,"BACK",6,0)
+ end
+ copy={
+ {"Left = tonight. Dark = clear. Colors show strength.","AXON at 0000. HELIX next to it. Run with no gates.","PLANT > AXON > 0000. Add HELIX. CIRC > RUN.","Up > pod > Z > species > Z. Repeat. X then S."},
+ {"AXON protects up, down, left and right only.","Bloom blocks 3. Check LOSS, then power HELIX.","INFO > HELIX. CIRC > X on Q0 for 0001 > RUN.","A > arrows to HELIX. X returns. Set gates. S."},
+ {"Reclaim at dawn. Shield ends now. Replant next dawn.","Only mature AXON refunds Roe. Cancel to keep it.","INFO > click AXON > RECLAIM > BACK > CIRC.","A > arrows to AXON > Z. X cancels. X returns."}}
+ elseif st==4 then
+ tag(5,3,"IV-"..({"A","B","C"})[i],accent)
+ txt(({"MIXED FARM","RESONANCE","DOUBLE PAYOUT"})[i],33,5,15)
+ txt("32 DAYS   2 RUNS/DAY   H2 X2",123,5,6)
+ mid(120,19,({"Grow HELIX and PRIME. Save room for two SPIRA.","Mature a HELIX before your first link today.","Link two SPIRA while HELIX is mature."})[i],accent)
+ rect(5,29,230,39,1)
+ local function link(x,x2,y)
+  for a=x+4,x2-4 do
+   local v=math.floor(math.sin((a-x)*.49)*1.5+.5)
+   pix(a,y+v,15) pix(a,y-v,5)
+  end
+ end
+ if i==1 then
+  mid(23,36,"START",15) gem(14,52,13) txt("14",21,50,13)
+  arr(43,48)
+  flower(3,4,65,44) mid(65,59,"HELIX",11)
+  gem(80,42,13) txt("2",85,40,13)
+  line(94,34,94,62,2)
+  flower(4,4,110,44) mid(110,59,"PRIME",6)
+  gem(125,42,13) txt("2",130,40,13)
+  line(139,34,139,62,2)
+  flower(1,3,151,44) flower(1,3,171,44)
+  mid(161,59,"2 SPIRA",15)
+  gem(184,42,13) txt("2",189,40,13)
+  arr(200,48) mid(220,36,"LEFT",15) gem(214,52,13) txt("8",221,50,13)
+ elseif i==2 then
+  flower(3,3,20,48)
+  txt("BLOOM",37,34,11)
+  bolt(37,44) txt("16/19",44,44,6)
+  moon(37,55) txt("4/4",44,55,11)
+  arr(79,48) bolt(90,46) txt("+3",96,46,6)
+  arr(114,48)
+  flower(3,4,135,48)
+  txt("MATURE",152,34,11)
+  bolt(152,44) txt("19/19",159,44,6)
+  moon(152,55) txt("4/4",159,55,11)
+  line(185,34,185,62,2)
+  mid(210,35,"FIRST LINK",15)
+  star(194,49,12) txt("6 > 12",201,47,12)
+  mid(210,58,"READY",13)
+ else
+  flower(3,4,21,44) mid(21,59,"MATURE",11)
+  txt("+",39,43,15)
+  flower(1,3,57,44) flower(1,3,106,44)
+  link(57,106,43)
+  mid(81,34,"SPIRA",15)
+  mid(81,58,"FIRST LINK",12)
+  arr(123,48)
+  txt("BASE",137,34,15) txt("BONUS",137,45,11) txt("TOTAL",137,56,12)
+  star(165,36,12) txt("6",172,34,15)
+  star(165,47,12) txt("+6",172,45,11)
+  star(165,58,12) txt("12",172,56,12)
+  line(186,34,186,62,2)
+  mid(210,35,"2ND LINK",15)
+  star(202,48,12) txt("6",211,46,12)
+  mid(210,57,"BASE ONLY",5)
+ end
+ copy={
+ {"PRIME pays Roe. A mature HELIX boosts a SPIRA link.","Try this mix for 6 Roe. Have two SPIRA on day 5.","PLANT > species > pod. CIRC > feed HELIX.","Up > pod > Z > species > Z. Repeat. X exits."},
+ {"HELIX needs 19 Power and 4 nights to mature.","Link too soon and you miss the bonus for today.","INFO > HELIX. CIRC > aim at HELIX > RUN.","A > arrows to HELIX. X returns. Set gates. S."},
+ {"Aim only at two SPIRA differing in 2+ bits. Hit both.","Totals shown before storm damage at night.","H Q0. CX Q0 to Q1. Check 0000 + 0011. RUN.","Q0: Z. Hold X, left, release. S runs."}}
+ end
+ local b=copy[i]
+ txt(b[1],9,72,15) txt(b[2],9,81,15)
+ rect(5,90,230,23,1)
+ tag(8,92,"MOUSE",6) tag(8,102,"KEYS ",8)
+ txt(b[3],38,94,15) txt(b[4],38,104,15)
+ if lesson then
+  ui.button(5,117,54,14,i==1 and "X TITLE" or "X PREV",2,15)
+  mid(120,121,(st==4 and {"DAY 1  /  DAWN","AFTER 4 NIGHTS","HELIX MATURE"} or {"DAY 1  /  RUN 1","DAY 1  /  RUN 2","DAY 2  /  RUN 1"})[i],6)
+  ui.button(181,117,54,14,(i<tour.done or tour.next) and "Z NEXT >" or "Z TRY >",accent,0)
+ else
+  ui.button(11,115,65,14,"X EXIT",2,15)
+  ui.button(78,115,37,14,"< PREV",2,6)
+  ui.button(117,115,37,14,"NEXT >",2,6)
+  ui.button(157,115,70,14,"Z BACK",6,0)
+ end
 end
 local function draw()
  if menu then showMenu() return end

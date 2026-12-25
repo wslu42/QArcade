@@ -6,7 +6,7 @@
 
 [Play online](https://wslu42.github.io/QArcade/play/farmer/) · [Download the cartridge](../../../play/farmer/cart.tic)
 
-Click the player. Choose Guided Tour or Free Play with left/right, a stage with up/down and confirm with Z. Guided Tour starts at any selected stage, shows a lesson and offers the next stage after the final night. Free Play returns to the title. There is no score gate. The cartridge uses separate local best scores for each stage.
+Click the player. Choose Guided Tour or Free Play with left/right, a stage with up/down and confirm with Z. Guided Tour starts at any selected stage, shows three illustrated lessons as you play and offers the next stage after the final night. Free Play returns to the title. There is no score gate. The cartridge uses separate local best scores for each stage.
 
 | Stage | Days | Daily H / X | Lesson |
 | --- | ---: | --- | --- |
@@ -15,6 +15,8 @@ Click the player. Choose Guided Tour or Free Play with left/right, a stage with 
 | II | 12 | 2 / 2 | Spend 8 Roe. Grow Prime to replenish Roe. |
 | III | 16 | 2 / 2 | Start with 12 Roe. Five storms, five-night forecast and Axon. |
 | IV | 32 | 2 / 2 | Start with 14 Roe. Ten storms and a first-Link bonus. |
+
+Guided Tour pauses before the first three runs of stages 0–III. Stage IV waits for HELIX to age four nights, then demonstrates resonance when a mature HELIX, two SPIRA and an unused H are available before the first successful Link of the day. Free Play keeps random weather and addresses. Revisit the diagrams in INFO → GUIDE. Right-click to go back one level in PLANT or INFO, then back to CIRC. Outside the composer and pods, right-click in CIRC to return to the previous tab or open the exit confirmation.
 
 The first two stages use 3 qubits and 4 layers, later stages use 4 qubits and 5 layers. Each day has two runs of 16 shots. Glyphs read from high to low bit, tall for 1. Addresses change after each run.
 
@@ -43,7 +45,9 @@ The QDAV prototype uses original AI-assisted Lua, sprite and sky artwork and the
 
 [線上試玩](https://wslu42.github.io/QArcade/play/farmer/) · [下載卡匣](../../../play/farmer/cart.tic)
 
-點播放器後，左右選循序引導或自由試玩，上下選關，Z 確認。循序引導可從任一關開始，先看教學，最後一晚結算後可前往下一關。自由試玩結束後回首頁。無分數門檻，各關分別記錄本機最高分。
+第 0～III 關在前三次 RUN 前分頁引導。第 IV 關等 HELIX 滿四晚，再於成熟、有兩株 SPIRA 且當日尚有 H、尚未成功連線時示範共振。自由試玩保留隨機天氣與地址。從 INFO → GUIDE 可重看圖解。PLANT 與 INFO 內右鍵逐層返回，頂層回到 CIRC。在 CIRC 的電路與培養槽以外按右鍵回上個分頁，沒有上一頁時先確認是否離開。
+
+點播放器後，左右選循序引導或自由試玩，上下選關，Z 確認。循序引導可從任一關開始，依遊玩進度顯示三頁圖解，最後一晚結算後可前往下一關。自由試玩結束後回首頁。無分數門檻，各關分別記錄本機最高分。
 
 | 關卡 | 天數 | 每日 H / X | 學習內容 |
 | --- | ---: | --- | --- |
