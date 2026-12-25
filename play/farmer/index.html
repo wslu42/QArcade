@@ -13,6 +13,7 @@ button{background:#100f1d;color:#54f4cb;font:700 26px monospace;cursor:pointer}
 <button id="start" aria-label="Start Quantum Farmer">▶ QUANTUM FARMER</button>
 <script>
 const canvas=document.querySelector('canvas'),start=document.querySelector('#start')
+canvas.addEventListener('contextmenu',event=>event.preventDefault())
 var Module={canvas,arguments:['cart.tic']}
 start.onclick=()=>{
   const script=document.createElement('script')

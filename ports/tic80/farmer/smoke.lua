@@ -56,8 +56,99 @@ local function seasonTest()
  finish() assert(#L==8 and L[1].e==0 and L[1].age==0)
 end
 
+-- Replay input through the production polling path, including button releases.
+local function pointerTest()
+ local mx,my,ml,mr=-1,-1,false,false
+ local keys={}
+ function mouse() return mx,my,ml,false,mr end
+ function btn(i) return keys[i] or false end
+ function btnp(i) return btn(i) end
+ local function step()
+  tick=tick+1 input()
+ end
+ local function click(x,y,right)
+  mx,my,ml,mr=x,y,not right,right or false
+  step() ml=false mr=false step()
+ end
+ local function key(i)
+  keys[i]=true step() keys[i]=false step()
+ end
+ local function runDay()
+  for r=1,2 do
+   click(200,128)
+   assert(ui.scan>0 and frame==0,"scan before shots")
+   local seen={}
+   while ui.scan>0 do
+    local d=(ui.scan-1)//6+1
+    if not seen[d] then draw() seen[d]=true end
+    step()
+   end
+   assert(seen[layers+1] and frame==1)
+   while frame>0 do step() end
+   if r==1 and day==1 then
+    click(204,33) click(181,49) assert(not ui.seed)
+    click(182,31)
+   end
+  end
+ end
+ menu=true guided=true option=1
+ click(54,67) click(70,129)
+ for s=0,4 do
+  assert(stage==s and sub=="lesson" and not menu)
+  draw() click(190,120)
+  assert(sub=="grid")
+  click(177,45) click(229,116)
+  assert(gates[1][1].k=="H")
+  click(210,45) click(229,105) click(201,105,true)
+  assert(not ui.control and #gates[2]==0 and budget()==1)
+  click(210,45) click(229,105) click(201,95)
+  assert(ui.control==0 and #gates[2]==0)
+  click(201,105)
+  assert(gates[2][1].r==2 and P[5]>.49)
+  click(228,45) click(215,105)
+  assert(#gates[2]==0 and #gates[1]==1)
+  click(203,29)
+  if s<2 then
+   click(185,46) assert(not ui.seed)
+  else
+   click(200,73) click(28,39,true)
+   assert(not ui.seed and #L==0)
+   click(200,73) click(28,39) click(28,39) click(68,39)
+   assert(#L==2 and roe==courses[option].roe-4)
+   click(68,39,true) click(191,121)
+   if s==2 then assert(not ui.seed)
+   else
+    click(107,39) assert(at(3).t==2)
+    click(222,30) click(107,39)
+    mx=151 step() assert(sel==3 and ui.pin)
+    click(201,129) assert(sub=="reclaim")
+    click(186,62) assert(at(3).out)
+   end
+  end
+  click(182,31)
+  for d=1,days do
+   assert(day==d)
+   runDay()
+
+  end
+  assert(over) draw() click(41,81)
+ end
+ assert(menu)
+ click(74,54) click(42,67) click(72,129)
+ assert(not guided and sub=="grid")
+ click(158,18) click(47,122) click(75,72)
+ assert(menu)
+ key(4) key(4)
+ assert(budget()==1)
+ keys[5]=true step() key(2) keys[5]=false step()
+ assert(gates[2][1].r==1)
+ key(1) assert(#gates[1]==0 and #gates[2]==0)
+ key(7) assert(ui.scan>0)
+end
+
+
 function TIC()
- local ok,msg=pcall(seasonTest)
+ local ok,msg=pcall(function() seasonTest() pointerTest() end)
  trace(ok and "PASS_FARMER" or tostring(msg))
  exit()
 end
