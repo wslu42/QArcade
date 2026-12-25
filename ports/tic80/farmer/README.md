@@ -22,6 +22,7 @@ The first two stages use 3 qubits and 4 layers, later stages use 4 qubits and 5 
 - At dawn from Stage II, review the five growth stages in PLANT, choose a species and click an empty pod. The preview cycles through full-size sprites every second with their Power thresholds. Mature Power and nights stay visible. In INFO, click a pod to pin its details and click again to release. Open INFO and click GUIDE. If both Power and nights are missing, the pod alternates between them every three seconds.
 - Left/right selects a qubit. Release Z for H or X for a bit flip. Hold X, move sideways and release to add CX. Down clears the selected wire. S runs.
 - From II, press Up at dawn to plant. Pick a pod with arrows, press Z, choose a species and confirm with Z. X returns. Press A to inspect and S from inspection to read the guide. Left/right turns pages. Z returns. X opens the exit prompt.
+- DAY shows the current day and stage length. If no Roe and no plants remain after night settlement and replanting, the season ends early. Your score counts toward the stage best. Retry or return to the title.
 - Fill cyan Power and orange age. SPIRA needs 16 Power and two nights for 19 photons once. Helix needs 19 and four nights for 19 twice. Prime needs 32 and four nights for 4 Roe twice. Axon shields orthogonal neighbors. Inspect an Axon at dawn and confirm removal to reclaim 1 Roe if mature.
 - From I, target exactly two SPIRA addresses differing by two or more bits. Both must receive counts. Each Link pays 6 at night minus exposure at the less protected endpoint. In IV the first successful Link pays 12 before damage if a Helix is mature at delivery. The second always starts at 6.
 
@@ -58,6 +59,7 @@ The QDAV prototype uses original AI-assisted Lua, sprite and sky artwork and the
 - 第 II 關起，黎明可在 PLANT 查看五個生長階段，選物種後點空槽種植。詳情每秒輪播一階原尺寸圖像與 Power 門檻，並固定顯示成熟所需 Power 和晚數。INFO 點培養槽可固定詳情，再點一次解除。點 INFO 的 GUIDE 查看指南。若同時缺少 Power 和晚數，培養槽會每三秒切換一次剩餘需求。
 - 左右選位。放開 Z 放 H，放開 X 翻轉。按住 X 左右移動後放開加入 CX。下清除該線，S 執行。
 - 第 II 關起黎明按上種植。方向鍵選槽，Z 選物種，再按 Z 確認。X 返回。A 檢視，檢視時按 S 開指南。左右翻頁，Z 返回，X 開啟離開確認。
+- DAY 顯示當日與該關總天數。每晚結算及補種後，若 Roe 歸零且全場空槽，當季提前結束。分數照常列入該關最高分紀錄，可重試或回首頁。
 - 青色 Power 和橘色年齡都滿即可產出。SPIRA 需 16 點和兩晚，單採 19 光子。Helix 需 19 點和四晚，兩採各 19。Prime 需 32 點和四晚，兩次各產 4 Roe。Axon 保護上下左右。黎明檢視並確認移除成熟 Axon 可回收 1 Roe。
 - 第 I 關起，電路只指向兩個位元差至少兩位的 SPIRA 地址，且兩端都收到 Power 即建立連線。夜間每條 6 光子，依防護較弱端扣損。第 IV 關每日首條成功連線若配送時已有成熟 Helix，扣損前為 12，第二條仍為 6。
 
