@@ -45,6 +45,37 @@ function illustrate(canvas,scene){
       sprite(x,10,['0001111000','0112222110','0122222221','1223322321','1222222221','1122223221','0111111110'],['#005843','#0cd672','#ff395c'],3)
     }
     for(let i=0;i<40;i++)box(i*13%w,50+i*7%13,2,2,gold)
+  }else if(scene==='farmSky'){
+    for(let x=0;x<w;x++){
+      const y=22+7*Math.sin(x/23)+4*Math.cos(x/12)
+      box(x,y-9,1,12,'#305979')
+      box(x,y-4,1,6,'#258c99')
+      box(x,y,1,2,mint)
+      box(x,101+4*Math.sin(x/7),1,50,'#101733')
+    }
+    for(let i=-29;i<=29;i++){
+      const r=Math.round(Math.sqrt(841-i*i))
+      box(284-r,55+i,r*2,1,i<-13?'#ffa773':i<0?'#f77989':'#af559b')
+    }
+    for(let i=-48;i<=48;i++)box(284+i,56-i/4,1,2,gold)
+    for(const [x,n,col] of [[234,39,white],[334,39,white],[284,64,gold]]){
+      box(x-22,112,44,6,'#253a5f')
+      box(x-15,112,30,2,mint)
+      for(let i=0;i<n;i++){
+        const dx=10*Math.sin(i/5)
+        if(x===284){
+          if(i%5===0)box(x-Math.abs(dx),111-i,2*Math.round(Math.abs(dx)),1,'#ff934f')
+          box(x-dx-2,110-i,4,2,'#ff934f')
+        }
+        box(x+dx-2,110-i,4,2,col)
+      }
+      sprite(x-15,95-n,['00000100000','01001210010','01201210210','00122222100','00023232000','11223332211','00023232000','00122222100','01201210210','01001210010','00000100000'],[col,x===284?'#ff934f':'#54d9de',white],3)
+    }
+    for(let i=0;i<100;i++){
+      const x=234+i,y=61+5*Math.sin(i/5)
+      box(x,y,1,2,white)
+      box(x,122-y,1,1,mint)
+    }
   }else if(scene==='farmer'){
     for(let i=0;i<160;i++)box(i,9+4*Math.sin(i/13),1,2,mint)
     for(const x of [28,80,132]){
