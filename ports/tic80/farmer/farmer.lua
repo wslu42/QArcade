@@ -12,10 +12,10 @@ local day,score,roe,L,gates,deck,weather,archive,counts,P,mode,sub,first,kind,se
 local tick,menu,option=0,true,1
 local courses={
  {id="0",name="FIRST LIGHT",days=4,roe=0,h=1,x=2},
- {id="I",name="BELL LINK",days=8,roe=0,h=2,x=1},
- {id="II",name="ROE CYCLE",days=12,roe=8,h=2,x=2},
- {id="III",name="STORM FRONT",days=16,roe=12,h=2,x=2},
- {id="IV",name="COHERENCE",days=32,roe=14,h=2,x=2}
+ {id="1",name="BELL LINK",days=8,roe=0,h=2,x=1},
+ {id="2",name="ROE CYCLE",days=12,roe=8,h=2,x=2},
+ {id="3",name="STORM FRONT",days=16,roe=12,h=2,x=2},
+ {id="4",name="COHERENCE",days=32,roe=14,h=2,x=2}
 }
 -- Guided mode advances from the chosen course. Free play returns to the title.
 local guided,stage,days,Q,N,layers=true,0,4,3,8,4
@@ -332,7 +332,7 @@ local function rising()
  return math.max(0,math.min(1,(frame-307)/96))
 end
 -- Decide before animating the next dawn. Reset pods will be removed,
--- except in Stage I where they are automatically replanted.
+-- except in Stage 1 where they are automatically replanted.
 local function seasonEnds()
  if day==days then return true end
  if roe~=0 then return false end
@@ -619,7 +619,7 @@ function ui.click(left,right,changed)
   elseif hot(170,40,68,96) then
    local t=ui.order[1+(ui.y-40)//24]
    if stage<2 or run~=1 then warn(stage<2 and "PREPLANTED" or "DAWN ONLY")
-   elseif stage==2 and t==2 then warn("STAGE III")
+   elseif stage==2 and t==2 then warn("STAGE 3")
    else ui.seed=t ui.selectedAt=tick blocked=nil end
   end
  elseif hot(209,123,28,12) then focus("help")
@@ -1444,7 +1444,7 @@ local function help()
  {"Start empty. Q0 is the rightmost bit: 000 > 001.","Each run clears the grid and shuffles pod addresses.","Click X, then Q0 in row 1 (bottom). Click RUN.","Left/right to Q0. Tap X. Press UP."},
  {"H on Q0 gives 000 and 001 equal odds on every shot.","Only these two pods can get Power. Counts can vary.","Click H, then Q0 in row 1 (bottom). Click RUN.","Left/right to Q0. Tap Z for H. Press UP."}}
  elseif st==1 then
- tag(5,3,"I-"..({"A","B","C"})[i],accent)
+ tag(5,3,"1-"..({"A","B","C"})[i],accent)
  txt(({"CX GATE","BELL LINK","AFTER THE SHUFFLE"})[i],29,5,15)
  txt("8 DAYS   2 RUNS/DAY   H2 X1",127,5,6)
  mid(120,19,({"Let Q0 control Q1. Watch which bits change.","Link two SPIRA for 6 extra photons at night.","After the shuffle, use X to retarget the pair."})[i],accent)
@@ -1511,7 +1511,7 @@ local function help()
  {"Target only two SPIRA differing in at least 2 bits.","Both must get Power. Example: 000 and 101 split 9/7.","H on Q0 row 1. CX: Q0 then Q2 in row 2. RUN.","Q0: Z. Hold X, tap left twice, release X. UP."},
  {"Find two SPIRA again. Example: 001 and 010.","Check both gold glyphs land on SPIRA before RUN.","H on Q0. CX Q0 to Q1. X on Q0 in row 3. RUN.","Q0: Z. Hold X, left, release. Tap X. UP."}}
  elseif st==2 then
- tag(5,3,"II-"..({"A","B","C"})[i],accent)
+ tag(5,3,"2-"..({"A","B","C"})[i],accent)
  txt(({"SPEND ROE","GROW PRIME","PLAN YOUR FARM"})[i],33,5,15)
  txt("12 DAYS   2 RUNS/DAY   H2 X2",123,5,6)
  mid(120,19,({"Plant your first PRIME in pod 0000 at dawn.","Feed PRIME to earn Roe for more plants.","How would you spend 2 Roe to score photons?"})[i],accent)
@@ -1559,7 +1559,7 @@ local function help()
  {"Check PRIME's new address. Gold marks possible hits.","Once mature, PRIME pays 4 Roe at two dusks in a row.","INFO > PRIME. CIRC > X on Q0 for 0001 > RUN.","A to inspect. X returns. Set gates. UP runs."},
  {"SPIRA costs 1 each. HELIX costs 2. Link for a bonus.","Replant at dawn. Empty field + 0 Roe ends the season.","PLANT > species > empty pod. CIRC to return.","S > empty pod > Z > species > Z. X returns."}}
  elseif st==3 then
- tag(5,3,"III-"..({"A","B","C"})[i],accent)
+ tag(5,3,"3-"..({"A","B","C"})[i],accent)
  txt(({"FORECAST","AXON SHIELD","RECLAIM"})[i],37,5,15)
  txt("16 DAYS   2 RUNS/DAY   H2 X2",123,5,6)
  mid(120,19,({"Read the next five nights before you plant.","Shield a HELIX from tonight's storm.","Check the refund before you remove AXON."})[i],accent)
@@ -1624,7 +1624,7 @@ local function help()
  {"AXON protects up, down, left and right only.","Bloom blocks 3. Check LOSS, then power HELIX.","INFO > HELIX. CIRC > X on Q0 for 0001 > RUN.","A > arrows to HELIX. X returns. Set gates. UP."},
  {"Reclaim at dawn. Shield ends now. Replant next dawn.","Only mature AXON refunds Roe. Cancel to keep it.","INFO > click AXON > RECLAIM > BACK > CIRC.","A > arrows to AXON > Z. X cancels. X returns."}}
  elseif st==4 then
- tag(5,3,"IV-"..({"A","B","C"})[i],accent)
+ tag(5,3,"4-"..({"A","B","C"})[i],accent)
  txt(({"MIXED FARM","RESONANCE","DOUBLE PAYOUT"})[i],33,5,15)
  txt("32 DAYS   2 RUNS/DAY   H2 X2",123,5,6)
  mid(120,19,({"Grow HELIX and PRIME. Save room for two SPIRA.","Mature a HELIX before your first link today.","Link two SPIRA while HELIX is mature."})[i],accent)
@@ -1701,6 +1701,43 @@ local function help()
   ui.button(157,115,70,14,"Z BACK",6,0)
  end
 end
+-- Inclusive B, A, S cutoffs for each course, shared across modes.
+local cutoffs={{114,133,152},{220,280,340},{210,280,370},{330,420,500},{650,850,1000}}
+local function seasonRank(j,total)
+ local limits=cutoffs[j]
+ local r=1
+ while limits[r] and total>=limits[r] do r=r+1 end
+ return r,limits[r]
+end
+
+local function medal(x,y,r,t,col)
+ local glyph=({{15,16,16,16,16,16,15},{30,17,17,30,17,17,30},
+               {14,17,17,31,17,17,17},{15,16,16,14,1,1,30}})[r]
+ for dy=-14,14 do
+  local w=math.min(12,30-math.abs(dy)*2)
+  line(x-w,y+dy,x+w,y+dy,col)
+  if math.abs(dy)<13 then
+   line(x-w+1,y+dy,x+w-1,y+dy,1)
+   pix(x-w+1,y+dy,3)
+  end
+ end
+ for row,bits in ipairs(glyph) do
+  for k=0,4 do
+   if bits&(16>>k)~=0 then
+    rect(x-5+2*k,y-9+2*row,2,2,math.abs(t-9-row-k)<2 and 15 or col)
+   end
+  end
+ end
+ if t<28 then
+  for k=0,5 do
+   local a=k*math.pi/3
+   local d=14+t*.23
+   local u,v=x+d*math.cos(a),y+d*math.sin(a)
+   if t<14 then star(u,v,col) else pix(u,v,col) end
+  end
+ end
+end
+
 function ui.season()
  local j=option
  local c=courses[j]
@@ -1819,11 +1856,18 @@ function ui.season()
   mid(120,22,early and "SEASON ENDED" or "SEASON COMPLETE",early and 11 or 13)
   local u=math.min(1,math.max(0,(f-10)/79))
   local sc=tostring(score-math.ceil(score*(1-u)^2))
-  local xx=122-10*#sc
-  print(sc,xx,37,3,true,5,true)
-  print(sc,xx,35,f>=89 and f<96 and 15 or 12,true,5,true)
-  star(111-10*#sc,47,12) star(129+10*#sc,47,12)
-  mid(120,67,"COHERENT PHOTON",12)
+  local r,target=seasonRank(j,score)
+  local col=({5,13,8,12})[r]
+  local slide=math.max(0,math.min(1,(f-89)/14))
+  local xx=math.floor(122-8*#sc-17*slide)
+  print(sc,xx,40,3,true,4,true)
+  print(sc,xx,38,f>=89 and f<96 and 15 or 12,true,4,true)
+  if f<89 then
+   star(xx-10,47,12) star(xx+16*#sc+6,47,12)
+  else
+   medal(155,math.floor(47-8*(1-slide)^2),r,f-89,col)
+  end
+  mid(120,65,"COHERENT PHOTON",12)
   if f>=94 then
   if bestTick then
   for h=0,1 do
@@ -1839,8 +1883,18 @@ function ui.season()
    end
   end
   end
-  rect(79,80,82,13,bestTick and f<104 and 12 or 2)
-  mid(120,84,(bestTick and "NEW BEST   " or "BEST   ")..pmem(bestSlot()),bestTick and f<104 and 0 or 15) end
+  rect(79,74,82,10,bestTick and f<104 and 12 or 2)
+  mid(120,77,(bestTick and "NEW BEST   " or "BEST   ")..pmem(bestSlot()),bestTick and f<104 and 0 or 15)
+  if f>=110 then
+   if target then
+    local nextGrade=({"B","A","S"})[r]
+    mid(120,89,"NEXT "..nextGrade.." "..target.."   +"..(target-score),15)
+   else
+    mid(120,89,"MAX RANK",12)
+    star(96,91,12) star(144,91,12)
+   end
+  end
+  end
   line(6,99,233,99,2)
   txt(guided and "GUIDED TOUR" or "FREE PLAY",7,106,6)
   mid(120,106,"1 / 2",15)
