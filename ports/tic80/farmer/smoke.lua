@@ -390,8 +390,25 @@ local function reportTest()
  init() assert(stats.saved==0 and stats.extra==0 and stats.bonus==0)
 end
 
+local function rankTest()
+ for i,limits in ipairs({{114,133,152},{220,280,340},{210,280,370},{330,420,500},{650,850,1000}}) do
+  for r,v in ipairs(limits) do
+   local a,b=seasonRank(i,v-1)
+   assert(a==r and b==v)
+   a,b=seasonRank(i,v)
+   assert(a==r+1 and b==limits[r+1])
+  end
+ end
+ for _,mode in ipairs({false,true}) do
+  option=4 guided=mode init()
+  over=true day=3 score=372 stats.start=tick-160
+  draw()
+  assert(seasonRank(option,score)==2)
+ end
+end
+
 function TIC()
- local ok,msg=pcall(function() seasonTest() pointerTest() endTest() demandTest() lessonTest() for i=1,4 do shieldFade(i) end recoveryTest() bestTest() reportTest() end)
+ local ok,msg=pcall(function() seasonTest() pointerTest() endTest() demandTest() lessonTest() for i=1,4 do shieldFade(i) end recoveryTest() bestTest() reportTest() rankTest() end)
  trace(ok and "PASS_FARMER" or tostring(msg))
  exit()
 end

@@ -1701,6 +1701,43 @@ local function help()
   ui.button(157,115,70,14,"Z BACK",6,0)
  end
 end
+-- Inclusive B, A, S cutoffs for each course, shared across modes.
+local cutoffs={{114,133,152},{220,280,340},{210,280,370},{330,420,500},{650,850,1000}}
+local function seasonRank(j,total)
+ local limits=cutoffs[j]
+ local r=1
+ while limits[r] and total>=limits[r] do r=r+1 end
+ return r,limits[r]
+end
+
+local function medal(x,y,r,t,col)
+ local glyph=({{15,16,16,16,16,16,15},{30,17,17,30,17,17,30},
+               {14,17,17,31,17,17,17},{15,16,16,14,1,1,30}})[r]
+ for dy=-14,14 do
+  local w=math.min(12,30-math.abs(dy)*2)
+  line(x-w,y+dy,x+w,y+dy,col)
+  if math.abs(dy)<13 then
+   line(x-w+1,y+dy,x+w-1,y+dy,1)
+   pix(x-w+1,y+dy,3)
+  end
+ end
+ for row,bits in ipairs(glyph) do
+  for k=0,4 do
+   if bits&(16>>k)~=0 then
+    rect(x-5+2*k,y-9+2*row,2,2,math.abs(t-9-row-k)<2 and 15 or col)
+   end
+  end
+ end
+ if t<28 then
+  for k=0,5 do
+   local a=k*math.pi/3
+   local d=14+t*.23
+   local u,v=x+d*math.cos(a),y+d*math.sin(a)
+   if t<14 then star(u,v,col) else pix(u,v,col) end
+  end
+ end
+end
+
 function ui.season()
  local j=option
  local c=courses[j]
@@ -1819,11 +1856,18 @@ function ui.season()
   mid(120,22,early and "SEASON ENDED" or "SEASON COMPLETE",early and 11 or 13)
   local u=math.min(1,math.max(0,(f-10)/79))
   local sc=tostring(score-math.ceil(score*(1-u)^2))
-  local xx=122-10*#sc
-  print(sc,xx,37,3,true,5,true)
-  print(sc,xx,35,f>=89 and f<96 and 15 or 12,true,5,true)
-  star(111-10*#sc,47,12) star(129+10*#sc,47,12)
-  mid(120,67,"COHERENT PHOTON",12)
+  local r,target=seasonRank(j,score)
+  local col=({5,13,8,12})[r]
+  local slide=math.max(0,math.min(1,(f-89)/14))
+  local xx=math.floor(122-8*#sc-17*slide)
+  print(sc,xx,40,3,true,4,true)
+  print(sc,xx,38,f>=89 and f<96 and 15 or 12,true,4,true)
+  if f<89 then
+   star(xx-10,47,12) star(xx+16*#sc+6,47,12)
+  else
+   medal(155,math.floor(47-8*(1-slide)^2),r,f-89,col)
+  end
+  mid(120,65,"COHERENT PHOTON",12)
   if f>=94 then
   if bestTick then
   for h=0,1 do
@@ -1839,8 +1883,18 @@ function ui.season()
    end
   end
   end
-  rect(79,80,82,13,bestTick and f<104 and 12 or 2)
-  mid(120,84,(bestTick and "NEW BEST   " or "BEST   ")..pmem(bestSlot()),bestTick and f<104 and 0 or 15) end
+  rect(79,74,82,10,bestTick and f<104 and 12 or 2)
+  mid(120,77,(bestTick and "NEW BEST   " or "BEST   ")..pmem(bestSlot()),bestTick and f<104 and 0 or 15)
+  if f>=110 then
+   if target then
+    local nextGrade=({"B","A","S"})[r]
+    mid(120,89,"NEXT "..nextGrade.." "..target.."   +"..(target-score),15)
+   else
+    mid(120,89,"MAX RANK",12)
+    star(96,91,12) star(144,91,12)
+   end
+  end
+  end
   line(6,99,233,99,2)
   txt(guided and "GUIDED TOUR" or "FREE PLAY",7,106,6)
   mid(120,106,"1 / 2",15)

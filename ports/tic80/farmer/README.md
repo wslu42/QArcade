@@ -8,6 +8,8 @@
 
 Click the player. Keyboard controls start off. Hold Z and X together on the title to enable them. Release both before choosing a stage. Click KB in CIRC to toggle. Choose Guided Tour or Free Play with left/right, a stage with up/down and confirm with Z. Guided Tour starts at any selected stage, shows three illustrated lessons as you play and offers the next stage after the final night. Free Play returns to the title. There is no score gate. Each stage keeps separate local best scores for Guided Tour and Free Play. Older records stay in Guided Tour. Free Play starts at zero. Only a higher score earns NEW BEST.
 
+Both modes rank final Photon totals equally, including early endings. Stage 0 through IV require 114/133/152, 220/280/340, 210/280/370, 330/420/500 and 650/850/1000 for B/A/S respectively. Lower scores earn C. NEXT shows the next target and the Photon gap. S shows MAX RANK.
+
 | Stage | Days | Daily H / X | Lesson |
 | --- | ---: | --- | --- |
 | 0 | 4 | 1 / 2 | Eight SPIRA. Each measured shot sends one Power. |
@@ -49,6 +51,8 @@ The QDAV prototype uses original AI-assisted Lua, sprite and sky artwork and the
 第 0～III 關在前三次 RUN 前分頁引導。第 IV 關等 HELIX 滿四晚，再於成熟、有兩株 SPIRA 且當日尚有 H、尚未成功連線時示範共振。自由試玩保留隨機天氣與地址。從 INFO → GUIDE 可重看圖解。PLANT 與 INFO 內右鍵逐層返回，頂層回到 CIRC。在 CIRC 的電路與培養槽以外按右鍵回上個分頁，沒有上一頁時先確認是否離開。
 
 鍵盤預設關閉，首頁同時按 Z 和 X 啟用，放開兩鍵後選關。CIRC 的 KB 可切換並維持狀態。點播放器後，左右選循序引導或自由試玩，上下選關，Z 確認。循序引導可從任一關開始，依遊玩進度顯示三頁圖解，最後一晚結算後可前往下一關。自由試玩結束後回首頁。無分數門檻，各關依循序引導與自由試玩分別保存本機最高分。舊紀錄保留在循序引導，自由試玩從零開始。超越原紀錄才顯示 NEW BEST。
+
+兩種模式與提前結局都按最終 Photon 評級。第 0 至 IV 關的 B／A／S 最低分依序為 114／133／152、220／280／340、210／280／370、330／420／500、650／850／1000。未達 B 為 C。NEXT 顯示下一級門檻與尚缺分數，S 顯示 MAX RANK。
 
 | 關卡 | 天數 | 每日 H / X | 學習內容 |
 | --- | ---: | --- | --- |
