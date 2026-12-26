@@ -1952,12 +1952,50 @@ local function draw()
 
 end
 
+-- INCLUDE SCORE
+-- The tracker advances once per TIC. SFX voices are shared across cues.
+local bgm={volume=0, clocks={}, current=nil}
+function bgm.step()
+ local wanted=(menu or sub=="lesson" or sub=="help") and 1 or stage<3 and 2 or stage
+ if wanted~=bgm.target then bgm.target=wanted bgm.wait=12 end
+ if not bgm.current then bgm.current=wanted end
+ if wanted==bgm.current or bgm.wait>0 then
+  bgm.wait=math.max(0,bgm.wait-1)
+  bgm.volume=math.min(30,bgm.volume+1)
+ else
+  bgm.volume=math.max(0,bgm.volume-1)
+  if bgm.volume==0 then
+   for ch=0,3 do sfx(-1,0,0,ch) end
+   bgm.current=wanted
+  end
+ end
+ -- TIC-80 has already synthesized this frame's voice registers.
+ -- Scale both stereo nibbles before the mixer latches them.
+ if bgm.volume<30 then
+  for ch=0,3 do
+   local addr=0x14000+ch
+   local v=((peek(addr)&15)*bgm.volume+15)//30
+   poke(addr,v*17)
+  end
+ end
+ local song=scoreBank[bgm.current]
+ local clock=bgm.clocks[bgm.current]
+ if not clock then clock={f=0,i=1} bgm.clocks[bgm.current]=clock end
+ while song[clock.i] and song[clock.i][1]==clock.f do
+  local n=song[clock.i]
+  sfx(n[2],n[3],n[4],n[5],song.mix[n[6]//2])
+  clock.i=clock.i+1
+ end
+ clock.f=clock.f+1
+ if clock.f==song.frames then clock.f=0 clock.i=1 end
+end
+
 function BOOT()
  for i=0,47 do poke(0x3fc0+i,tonumber(palette:sub(2*i+1,2*i+2),16)) end
  option=math.max(1,math.min(5,pmem(2))) math.randomseed(tstamp())
 end
 function TIC()
- tick=tick+1 input() draw()
+ tick=tick+1 input() bgm.step() draw()
  if ui.pointer and (menu or over or frame==0) then
   local x,y=ui.x,ui.y
   tri(x,y,x,y+6,x+5,y+5,4)
