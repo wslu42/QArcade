@@ -407,8 +407,37 @@ local function rankTest()
  end
 end
 
+local function audioTest()
+ local original=sfx
+ local count=0
+ sfx=function(id,pitch,duration,ch,v)
+  if id<0 then return end
+  assert(id<8 and v>=1 and v<=15 and ch>=0 and ch<=3)
+  assert(duration>0 and pitch>=0 and pitch<96)
+  count=count+1
+ end
+ menu=false sub="grid"
+ for j,song in ipairs(scoreBank) do
+  stage=({0,2,3,4})[j]
+  sub=j==1 and "lesson" or "grid"
+  bgm.current=nil bgm.clocks={} count=0
+  for i=1,song.frames do bgm.step() end
+  assert(bgm.current==j and count==#song and bgm.clocks[j].f==0)
+ end
+ sub="help"
+ for i=1,10 do bgm.step() end
+ assert(bgm.current==4 and bgm.volume==30)
+ for i=1,62 do bgm.step() end
+ assert(bgm.current==1 and bgm.volume==30)
+ local at=bgm.clocks[4].f
+ sub="grid"
+ for i=1,42 do bgm.step() end
+ assert(bgm.current==4 and bgm.clocks[4].f==at+1)
+ sfx=original
+end
+
 function TIC()
- local ok,msg=pcall(function() seasonTest() pointerTest() endTest() demandTest() lessonTest() for i=1,4 do shieldFade(i) end recoveryTest() bestTest() reportTest() rankTest() end)
+ local ok,msg=pcall(function() seasonTest() pointerTest() endTest() demandTest() lessonTest() for i=1,4 do shieldFade(i) end recoveryTest() bestTest() reportTest() rankTest() audioTest() end)
  trace(ok and "PASS_FARMER" or tostring(msg))
  exit()
 end
