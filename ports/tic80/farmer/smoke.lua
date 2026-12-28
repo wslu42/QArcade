@@ -412,27 +412,40 @@ local function audioTest()
  local count=0
  sfx=function(id,pitch,duration,ch,v)
   if id<0 then return end
-  assert(id<8 and v>=1 and v<=15 and ch>=0 and ch<=3)
+  local n=theme[scoreBank[bgm.current].first+count]
+  assert(id==n[2] and pitch==n[3] and ch==n[5] and v==n[6])
+  assert(id<2 and v>=1 and v<=15 and ch>=0 and ch<=3)
   assert(duration>0 and pitch>=0 and pitch<96)
   count=count+1
  end
- menu=false sub="grid"
  for j,song in ipairs(scoreBank) do
-  stage=({0,2,3,4})[j]
-  sub=j==1 and "lesson" or "grid"
+  menu=j==2 guided=j~=1 stage=math.max(0,j-3) option=1
+  sub="lesson"
   bgm.current=nil bgm.clocks={} count=0
-  for i=1,song.frames do bgm.step() end
-  assert(bgm.current==j and count==#song and bgm.clocks[j].f==0)
+  assert(song.frames==(j==1 and 9604 or 1715))
+  for i=1,song.frames do
+   if i==50 then sub="grid" elseif i==100 then sub="help" end
+   bgm.step()
+  end
+  local after=theme[song.first+count]
+  assert(count>0 and (not after or after[1]>=song.start+song.frames))
+  assert(bgm.current==j and bgm.clocks[j].f==0 and bgm.clocks[j].i==song.first)
  end
- sub="help"
- for i=1,10 do bgm.step() end
- assert(bgm.current==4 and bgm.volume==30)
- for i=1,62 do bgm.step() end
- assert(bgm.current==1 and bgm.volume==30)
- local at=bgm.clocks[4].f
- sub="grid"
- for i=1,42 do bgm.step() end
- assert(bgm.current==4 and bgm.clocks[4].f==at+1)
+ sfx=function() end
+ menu=true option=1
+ for i=1,75 do bgm.step() end
+ assert(bgm.current==2)
+ for _,opt in ipairs({2,3,4,5,1}) do
+  option=opt
+  for i=1,75 do bgm.step() end
+  assert(bgm.current==opt+2)
+ end
+ menu=false guided=false
+ for stageId=0,4 do
+  stage=stageId
+  for i=1,75 do bgm.step() end
+  assert(bgm.current==1 and bgm.volume==30)
+ end
  sfx=original
 end
 

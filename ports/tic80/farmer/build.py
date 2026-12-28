@@ -17,11 +17,11 @@ def build(smoke=False):
     score = (HERE / "score.lua").read_text(encoding="utf-8")
     code = code.replace("-- INCLUDE SCORE", score)
     audio = bytes.fromhex((HERE / "audio.hex").read_text())
-    assert len(audio) == 8 * (16 + 66)
+    assert len(audio) == 2 * (16 + 66)
     if smoke:
         code += "\n" + (HERE / "smoke.lua").read_text(encoding="utf-8")
     cart = chunk(17, b"") + chunk(1, tiles)
-    cart += chunk(10, audio[:128]) + chunk(9, audio[128:])
+    cart += chunk(10, audio[:32]) + chunk(9, audio[32:])
     data = code.encode()
     # TIC-80 joins code banks in descending order. Split on a complete line.
     if len(data) >= 65536:
