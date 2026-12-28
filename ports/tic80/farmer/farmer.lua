@@ -1956,7 +1956,14 @@ end
 -- The tracker advances once per TIC. SFX voices are shared across cues.
 local bgm={volume=0, clocks={}, current=nil}
 function bgm.step()
- local wanted=(menu or sub=="lesson" or sub=="help") and 1 or stage<3 and 2 or stage
+ local wanted=guided and stage+3 or 1
+ if menu then
+  if bgm.option and option~=bgm.option then bgm.preview=true end
+  bgm.option=option
+  wanted=bgm.preview and option+2 or 2
+ else
+  bgm.option=nil bgm.preview=false
+ end
  if wanted~=bgm.target then bgm.target=wanted bgm.wait=12 end
  if not bgm.current then bgm.current=wanted end
  if wanted==bgm.current or bgm.wait>0 then
@@ -1980,14 +1987,14 @@ function bgm.step()
  end
  local song=scoreBank[bgm.current]
  local clock=bgm.clocks[bgm.current]
- if not clock then clock={f=0,i=1} bgm.clocks[bgm.current]=clock end
- while song[clock.i] and song[clock.i][1]==clock.f do
-  local n=song[clock.i]
-  sfx(n[2],n[3],n[4],n[5],song.mix[n[6]//2])
+ if not clock then clock={f=0,i=song.first} bgm.clocks[bgm.current]=clock end
+ while theme[clock.i] and theme[clock.i][1]==song.start+clock.f do
+  local n=theme[clock.i]
+  sfx(n[2],n[3],math.min(n[4],song.frames-clock.f),n[5],n[6])
   clock.i=clock.i+1
  end
  clock.f=clock.f+1
- if clock.f==song.frames then clock.f=0 clock.i=1 end
+ if clock.f==song.frames then clock.f=0 clock.i=song.first end
 end
 
 function BOOT()

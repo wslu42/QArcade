@@ -31,9 +31,9 @@ The first two stages use 3 qubits and 4 layers, later stages use 4 qubits and 5 
 - Fill cyan Power and orange age. SPIRA needs 16 Power and two nights for 19 photons once. Helix needs 19 and four nights for 19 twice. Prime needs 32 and four nights for 4 Roe twice. Axon shields orthogonal neighbors. Inspect an Axon at dawn and confirm removal to reclaim 1 Roe if mature.
 - From 1, target exactly two SPIRA addresses differing by two or more bits. Both must receive counts. Each Link pays 6 at night minus exposure at the less protected endpoint. In 4 the first successful Link pays 12 before damage if a Helix is mature at delivery. The second always starts at 6.
 
-The title and lesson pages share the tutorial loop. Stages 0–2 share one farm theme. Stages 3 and 4 each have their own theme. Music continues across runs and days. After a short debounce, cue changes fade out and back in over half a second each. Each cue resumes its own timeline.
+Aurora Garden (Tide) is the Farmer theme. Free Play loops all 56 bars in every stage. The title and Guided Tour stages 0–4 loop ten bars starting at bars 9, 1, 5, 19, 31 and 47 respectively. Changing the stage on the title previews its short loop. Lessons, help and day changes keep the music running. Cue changes fade out and in over half a second each.
 
-The build combines the supplied QDaV Composer arrangements in `score.lua` with eight waveforms and eight matching SFX in `audio.hex`. The four mixes use the original note timing at 60 Hz. Instrument slots 0–3 serve the tutorial and Stage 4, and 4–7 serve Stages 0–3.
+The Composer V22 B arrangement uses harp and lo-fi nylon at 84 BPM. The four source levels are 4/6/5/4. All cues reference one 60 Hz event list in `score.lua` with two waveforms and two SFX in `audio.hex`. Each two-bar pair lasts 343 frames.
 
 Build from the repository root. Run the test cart in TIC-80 with --skip --cli and look for PASS_FARMER.
 
@@ -77,9 +77,9 @@ The QDAV prototype uses original AI-assisted Lua, sprite and sky artwork and the
 - 青色 Power 和橘色年齡都滿即可產出。SPIRA 需 16 點和兩晚，單採 19 光子。Helix 需 19 點和四晚，兩採各 19。Prime 需 32 點和四晚，兩次各產 4 Roe。Axon 保護上下左右。黎明檢視並確認移除成熟 Axon 可回收 1 Roe。
 - 第 1 關起，電路只指向兩個位元差至少兩位的 SPIRA 地址，且兩端都收到 Power 即建立連線。夜間每條 6 光子，依防護較弱端扣損。第 4 關每日首條成功連線若配送時已有成熟 Helix，扣損前為 12，第二條仍為 6。
 
-首頁與教學頁共用教學曲。第 0～2 關共用農場曲，第 3、4 關各有一首。回合與日夜切換時音樂持續播放。換曲前短暫等待，淡出與淡入各半秒，返回時接續各曲的播放進度。
+Farmer 主題曲為《Aurora Garden · Tide》。自由遊玩各關皆循環播放完整 56 小節。片頭與引導模式第 0～4 關分別從第 9、1、5、19、31、47 小節開始，各循環 10 小節。在首頁切換關卡即可預聽該關短版。教學、說明與換日不中斷音樂，換曲淡出及淡入各半秒。
 
-建置時會合併 `score.lua` 中使用者提供的四首 QDaV Composer 編曲，以及 `audio.hex` 的八組波形與對應音效。四曲保留原始 60 Hz 音符時序。音色 0～3 用於教學與第 4 關，4～7 用於第 0～3 關。
+採用 Composer V22 B 版的豎琴與 Lo-fi 尼龍弦編曲，速度 84 BPM，四聲道原始音量為 4／6／5／4。各段共用 `score.lua` 的 60 Hz 音符表及 `audio.hex` 的兩組波形與音效，每兩小節為 343 幀。
 
 在儲存庫根目錄建置。用 TIC-80 加上 --skip --cli 執行測試卡匣，確認出現 PASS_FARMER。
 
